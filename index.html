@@ -126,11 +126,12 @@ const STICKER = ["🦊","🐼","🦁","🐯","🐨","🐸","🦄","🐙","🦋",
   "🐉","🦕","🐆","🦚","🐠","🦭","🐞","🦓","🦒","🐘","🦘","🐻‍❄️","🐲","🦦","🐇","🦀","🪼","🐊","🦫","🌟"];
 const LEVELS = ["Lern-Anfängerin","Entdeckerin","Wissens-Sammlerin","Rätsel-Profi","Schlaue Füchsin","Lern-Heldin","Superhirn","Lern-Champion"];
 
-let st = {xp:0, coins:0, streak:0, lastDay:"", dayXp:{}, goal:60, cards:{}, errors:[], stats:{}, mlevel:{}, stickers:[], mission:{}, minutes:{}};
+let st = {xp:0, coins:0, streak:0, lastDay:"", dayXp:{}, goal:60, cards:{}, errors:[], stats:{}, mlevel:{}, stickers:[], mission:{}, minutes:{},
+  challenge:{ziel:5, belohnung:"", gefeiert:""}, pin:"", probe:{}, haDone:{}};
 function load(){ try { const x = JSON.parse(localStorage.getItem(K)); if (x && typeof x === "object") st = Object.assign(st, x); } catch(e){} }
 function save(){ try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} }
 
-let D = {vokabeln:[], woerter:[], wortarten:[], quiz:[], mathe_themen:[], stand:""}, demo = false;
+let D = {vokabeln:[], woerter:[], wortarten:[], quiz:[], mathe_themen:[], probearbeiten:[], hausaufgaben:[], stand:""}, demo = false;
 
 /* ---------- Sound, Vibration, Konfetti, Sprache */
 let actx = null;
@@ -168,8 +169,13 @@ function addXp(n, fach){
   if (fach){ const m = st.mission[t] || (st.mission[t] = {}); m[fach] = (m[fach] || 0) + 1; }
   if (vorher < st.goal && st.dayXp[t] >= st.goal) { setTimeout(() => { toast("🎯 Tagesziel geschafft!"); confetti(); sWin(); }, 400); }
   if (level().l > lvVorher) setTimeout(() => { toast("⬆️ Neues Level: " + LEVELS[level().l]); confetti(); }, 900);
-  checkSticker(); save();
+  checkSticker(); checkChallenge(); save();
 }
+function montag(t){ const d = new Date(t + "T12:00:00"), wd = (d.getDay() + 6) % 7; return addDays(t, -wd); }
+function wochenTage(){ const m = montag(today()); return Array.from({length: 7}, (_, i) => addDays(m, i)).filter(t => (st.dayXp[t] || 0) >= st.goal).length; }
+function checkChallenge(){ const c = st.challenge, w = montag(today());
+  if (c.belohnung && wochenTage() >= c.ziel && c.gefeiert !== w){ c.gefeiert = w; save();
+    setTimeout(() => { $("#app").insertAdjacentHTML("afterbegin", `<div class="card done" id="chl"><div class="emo">🏆</div><div class="mid">Wochen-Challenge geschafft!</div><div class="muted">Deine Belohnung: <b>${esc(c.belohnung)}</b> 🎉 – zeig das deinen Eltern!</div></div>`); confetti(); sWin(); }, 1800); } }
 function stat(fach, ok){ const s = st.stats[fach] || (st.stats[fach] = {r:0, f:0}); ok ? s.r++ : s.f++; }
 function addError(e){ const k = e.key; const old = st.errors.find(x => x.key === k); if (old){ old.n = Math.min(3, old.n + 1); old.q = e.q; } else st.errors.push({key: k, n: 2, q: e.q, fach: e.fach}); if (st.errors.length > 150) st.errors.shift(); }
 function fixError(k){ const e = st.errors.find(x => x.key === k); if (e && --e.n <= 0) st.errors = st.errors.filter(x => x !== e); }
@@ -204,7 +210,7 @@ async function loadData(){
   if (d){ try { localStorage.setItem(K + "_data", JSON.stringify(d)); } catch(e){} }
   else { try { d = JSON.parse(localStorage.getItem(K + "_data")); } catch(e){} }
   if (!d){ d = DEMO; demo = true; }
-  D = Object.assign({vokabeln:[], woerter:[], wortarten:[], quiz:[], mathe_themen:[]}, d);
+  D = Object.assign({vokabeln:[], woerter:[], wortarten:[], quiz:[], mathe_themen:[], probearbeiten:[], hausaufgaben:[]}, d);
   D.vokabeln = (D.vokabeln || []).filter(v => v && v.en && v.de);
   D.woerter = (D.woerter || []).filter(w => w && w.wort);
   if (!D.woerter.length) D.woerter = DEMO.woerter;
@@ -219,7 +225,7 @@ function ringSvg(p){ const r = 38, c = 2 * Math.PI * r;
   <text x="46" y="44" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${Math.round(Math.min(1, p) * 100)}%</text>
   <text x="46" y="61" text-anchor="middle" font-size="10" fill="#fff">Tagesziel</text></svg>`; }
 function home(){
-  stopTimer();
+  stopTimer(); stopHoer();
   const t = today(), dx = st.dayXp[t] || 0, lv = level(), m = st.mission[t] || {};
   const streak = st.lastDay === t || st.lastDay === addDays(t, -1) ? st.streak : 0;
   const dueEn = D.vokabeln.filter(w => vcard(w).due <= t).length;
@@ -228,6 +234,9 @@ function home(){
     <div class="hrow">${ringSvg(dx / st.goal)}<div class="chips"><span class="chip">🔥 ${streak} ${streak === 1 ? "Tag" : "Tage"}</span>
       <span class="chip">⚡ ${dx} XP heute</span><span class="chip">🪙 ${st.coins}</span><span class="chip">🏅 ${st.stickers.length} Sticker</span></div></div></div>
   ${demo ? `<div class="note">Noch keine Inhalte aus der Schule geladen – zum Ausprobieren gibt es Beispiele.</div>` : ""}
+  ${hausaufgabenHtml()}
+  ${st.challenge.belohnung ? `<div class="sec">🏆 Wochen-Challenge</div><div class="mission"><div class="mi ${wochenTage() >= st.challenge.ziel ? "done" : ""}"><div class="ck">${wochenTage() >= st.challenge.ziel ? "✓" : "🎁"}</div><div class="bar">An ${st.challenge.ziel} Tagen das Tagesziel schaffen → <b>${esc(st.challenge.belohnung)}</b> <span class="muted">(${Math.min(wochenTage(), st.challenge.ziel)}/${st.challenge.ziel})</span><div class="pb"><i style="width:${Math.min(1, wochenTage() / st.challenge.ziel) * 100}%"></i></div></div></div></div>` : ""}
+  ${probeOffen().length ? `<div class="sec">📝 Probe-Klassenarbeit</div><div class="games">${probeOffen().map((x, i) => `<button class="g" onclick="probeStart(${i})"><span class="i">📝</span><span><b>${esc(x.fach)} – Probe ${x.nr} von ${x.gesamt}</b><small>Echte Arbeit am ${esc(x.datum_ka)} · 45 Minuten${st.probe[probeKey(x)] ? " · ✓ geschrieben: " + st.probe[probeKey(x)].punkte + "/" + st.probe[probeKey(x)].gesamt + " P." : ""}</small></span></button>`).join("")}</div>` : ""}
   <div class="sec">🎯 Tagesmission ${missionDone() ? "– geschafft! 🎉" : "(Belohnung: ein Sticker)"}</div>
   <div class="mission">${MISSION.map(x => { const v = Math.min(x.n, m[x.k] || 0);
     return `<div class="mi ${v >= x.n ? "done" : ""}"><div class="ck">${v >= x.n ? "✓" : x.i}</div><div class="bar">${x.t} <span class="muted">(${v}/${x.n})</span><div class="pb"><i style="width:${v / x.n * 100}%"></i></div></div></div>`; }).join("")}</div>
@@ -240,6 +249,7 @@ function home(){
     <button class="tile t-fe" onclick="startFehler()"><span class="badge">${st.errors.length}</span><div class="i">🎯</div><b>Fehler-Training</b><small>Bis es sitzt</small></button>
     <button class="tile t-st" onclick="album()"><div class="i">🏅</div><b>Sticker-Album</b><small>${st.stickers.length} von ${STICKER.length}</small></button>
   </div>
+  <div class="games" style="margin-top:10px"><button class="g" onclick="hoerMenu()"><span class="i">🎧</span><span><b>Hör-Modus für unterwegs</b><small>Kopfhörer rein – Vokabeln & Merkwörter anhören</small></span></button></div>
   <div style="text-align:center;margin-top:18px"><button class="back" onclick="eltern()">👨‍👩‍👧 Für Eltern: Statistik</button></div>`;
 }
 
@@ -630,6 +640,118 @@ function spiel(f, k){
   }
 }
 
+
+/* ===================================================================== HAUSAUFGABEN */
+function hausaufgabenHtml(){
+  const ha = (D.hausaufgaben || []).filter(h => h && h.aufgabe); if (!ha.length) return "";
+  return `<div class="sec">📌 Hausaufgaben aus WebUntis</div><div class="mission">${ha.map((h, i) => { const k = (h.fach || "") + "|" + h.aufgabe, d = !!st.haDone[k];
+    return `<div class="mi ${d ? "done" : ""}" onclick="haToggle(${i})" style="cursor:pointer"><div class="ck">${d ? "✓" : ""}</div><div class="bar"><b>${esc(h.fach)}</b>${h.faellig ? ` <span class="muted">bis ${esc(h.faellig)}</span>` : ""}<br><span style="${d ? "text-decoration:line-through;color:var(--muted)" : ""}">${esc(h.aufgabe)}</span></div></div>`; }).join("")}</div>`;
+}
+function haToggle(i){ const h = D.hausaufgaben[i], k = (h.fach || "") + "|" + h.aufgabe; if (st.haDone[k]) delete st.haDone[k]; else { st.haDone[k] = today(); sOk(); addXp(5, null); } save(); home(); }
+
+/* ===================================================================== HÖR-MODUS */
+let hoer = null;
+function hoerMenu(){
+  stopHoer();
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>🎧 Hör-Modus</b><span></span></div>
+  <div class="note">Kopfhörer rein und zuhören – im Bus, beim Spazieren oder vor dem Einschlafen. Sprich die Wörter in der Pause leise nach!</div><div style="height:12px"></div>
+  <div class="games">
+    <button class="g" onclick="hoerStart('neu')"><span class="i">✨</span><span><b>Neue Vokabeln</b><small>Englisch – Deutsch – Beispielsatz</small></span></button>
+    <button class="g" onclick="hoerStart('alle')"><span class="i">🇬🇧</span><span><b>Alle Vokabeln gemischt</b><small>Erst Deutsch, Pause zum Überlegen, dann Englisch</small></span></button>
+    <button class="g" onclick="hoerStart('fehler')"><span class="i">🎯</span><span><b>Meine schwierigen Wörter</b><small>Die Wörter aus dem Fehler-Training</small></span></button>
+    <button class="g" onclick="hoerStart('deutsch')"><span class="i">✍️</span><span><b>Merkwörter Deutsch</b><small>Wort, buchstabiert, Merkhilfe</small></span></button>
+  </div>`;
+}
+function hoerListe(art){
+  const L = [];
+  const en = w => { L.push({zeige: w.emoji + " " + w.en, sub: w.de, teile: [[w.en, "en-GB", 900], [w.de, "de-DE", 900], [w.en, "en-GB", 600], ...(w.satz ? [[w.satz, "en-GB", 1500]] : [])]}); };
+  const quiz = w => { L.push({zeige: w.emoji + " " + w.de, sub: "Wie heißt das auf Englisch?", teile: [[w.de, "de-DE", 3000]], dann: {zeige: w.emoji + " " + w.en, sub: w.de, teile: [[w.en, "en-GB", 700], [w.en, "en-GB", 1500]]}}); };
+  if (art === "neu") neueWoerter().forEach(en);
+  if (art === "alle") shuffle(D.vokabeln).slice(0, 25).forEach(quiz);
+  if (art === "fehler"){ const keys = st.errors.map(e => e.key); D.vokabeln.filter(w => keys.includes("en:" + w.en)).forEach(en);
+    D.woerter.filter(w => keys.includes("de:" + w.wort)).forEach(w => L.push(deHoer(w))); }
+  if (art === "deutsch") shuffle(D.woerter).slice(0, 20).forEach(w => L.push(deHoer(w)));
+  const flat = []; L.forEach(x => { flat.push(x); if (x.dann) flat.push(x.dann); }); return flat;
+}
+function deHoer(w){ const buchst = [...w.wort].map(c => c === "ß" ? "scharfes S" : c === c.toUpperCase() && c !== c.toLowerCase() ? "großes " + c : c).join(", ");
+  return {zeige: w.wort, sub: w.regel || "", teile: [[w.wort, "de-DE", 700], [buchst, "de-DE", 700], ...(w.regel ? [[w.regel, "de-DE", 700]] : []), [w.wort, "de-DE", 1500]]}; }
+async function hoerStart(art){
+  const liste = hoerListe(art);
+  if (!liste.length){ toast("Dazu gibt es gerade keine Wörter"); return; }
+  hoer = {liste, i: 0, t: 0, pause: false, lock: null};
+  try { hoer.lock = await navigator.wakeLock.request("screen"); } catch(e){}
+  hoerZeige(); hoerSprich();
+}
+function hoerZeige(){ const x = hoer.liste[hoer.i];
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="stopHoer();hoerMenu()">‹ Zurück</button><span class="muted">${hoer.i + 1} / ${hoer.liste.length}</span></div>
+  <div class="card q" style="min-height:300px"><div class="big">${esc(x.zeige)}</div><div class="muted" style="margin-top:10px;font-size:17px">${esc(x.sub)}</div></div>
+  <div class="row2"><button class="act gray" onclick="hoerSchritt(-1)">⏮</button><button class="act" id="pp" onclick="hoerPause()">${hoer.pause ? "▶ Weiter" : "⏸ Pause"}</button><button class="act gray" onclick="hoerSchritt(1)">⏭</button></div>`; }
+function hoerSprich(){
+  if (!hoer || hoer.pause) return;
+  const x = hoer.liste[hoer.i], teil = x.teile[hoer.t];
+  if (!teil){ hoer.t = 0; hoer.i++; if (hoer.i >= hoer.liste.length){ addXp(5, null); stopHoer(); $("#app").innerHTML = `<div class="card done"><div class="emo">🎧</div><div class="mid">Fertig gehört!</div><div class="row2"><button class="act gray" onclick="home()">Start</button><button class="act" onclick="hoerMenu()">Nochmal</button></div></div>`; return; } hoerZeige(); return hoerSprich(); }
+  const [text, lang, pause] = x.teile[hoer.t];
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = .85;
+    const vs = speechSynthesis.getVoices(), v = vs.find(v => v.lang.replace("_", "-") === lang) || vs.find(v => v.lang.toLowerCase().startsWith(lang.slice(0, 2))); if (v) u.voice = v;
+    const id = hoer; u.onend = () => { if (hoer !== id) return; hoer.timer = setTimeout(() => { if (hoer !== id || hoer.pause) return; hoer.t++; hoerSprich(); }, pause); };
+    speechSynthesis.speak(u); } catch(e){ hoer.t++; setTimeout(hoerSprich, 800); }
+}
+function hoerPause(){ if (!hoer) return; hoer.pause = !hoer.pause; clearTimeout(hoer.timer); speechSynthesis.cancel(); if (!hoer.pause){ hoer.t = 0; hoerSprich(); } $("#pp").textContent = hoer.pause ? "▶ Weiter" : "⏸ Pause"; }
+function hoerSchritt(d){ if (!hoer) return; clearTimeout(hoer.timer); speechSynthesis.cancel(); hoer.i = Math.max(0, Math.min(hoer.liste.length - 1, hoer.i + d)); hoer.t = 0; hoer.pause = false; hoerZeige(); setTimeout(hoerSprich, 200); }
+function stopHoer(){ if (!hoer) return; clearTimeout(hoer.timer); try { speechSynthesis.cancel(); } catch(e){} try { hoer.lock && hoer.lock.release(); } catch(e){} hoer = null; }
+
+/* ===================================================================== PROBE-KLASSENARBEIT AM HANDY */
+const probeKey = x => x.fach + "|" + x.datum_ka + "|" + x.nr;
+function probeOffen(){ return (D.probearbeiten || []).filter(x => x && x.datum_iso >= today() && (x.aufgaben || []).length).sort((a, b) => (a.datum_iso + a.nr).localeCompare(b.datum_iso + b.nr)); }
+let probe = null;
+function probeStart(i){
+  const x = probeOffen()[i]; if (!x) return;
+  const gesamt = x.aufgaben.reduce((s, a) => s + (+a.punkte || 0), 0);
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>📝 Probe ${x.nr}/${x.gesamt}</b><span></span></div>
+  <div class="card"><div class="mid">${esc(x.fach)} – Probe-Klassenarbeit</div><div class="muted">Echte Arbeit am ${esc(x.datum_ka)} · ${x.aufgaben.length} Aufgaben · ${gesamt} Punkte · 45 Minuten</div>
+  ${(x.lernzettel || []).length ? `<div class="expl" style="margin-top:12px"><b>📘 Das musst du können</b><ul style="margin:6px 0 0 18px;padding:0">${x.lernzettel.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}
+  <div class="note">So geht's: Leg Papier und Stift bereit. Schreib deine Lösungen auf Papier (oder ins Feld). Nach dem Abgeben vergleichst du mit der Lösung und vergibst dir selbst ehrlich die Punkte.</div>
+  <button class="act" onclick="probeLos(${i})">⏱ Start – 45 Minuten</button></div>`;
+}
+function probeLos(i){
+  const x = probeOffen()[i]; probe = {x, i: 0, ende: Date.now() + 45 * 60000, notiz: {}, punkte: {}};
+  stopTimer(); timerId = setInterval(() => { const el = $("#tm"); if (!probe) return; const s = Math.max(0, Math.round((probe.ende - Date.now()) / 1000));
+    if (el) el.textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); if (s <= 0){ stopTimer(); toast("⏰ Zeit ist um!"); probeKorrektur(); } }, 1000);
+  probeAufgabe();
+}
+function probeAufgabe(){
+  const a = probe.x.aufgaben[probe.i], n = probe.x.aufgaben.length;
+  $("#app").innerHTML = `<div class="hud"><button class="back" onclick="if(confirmAbbruch())home()">✕</button><div class="prog"><i style="width:${probe.i / n * 100}%"></i></div><span class="timer" id="tm">⏱</span></div>
+  <div class="card"><div class="muted">Aufgabe ${probe.i + 1} von ${n} · ${+a.punkte || 0} Punkte</div><div class="mid" style="margin-top:4px">${esc(a.titel)}</div>
+  ${a.emoji ? `<div class="emo" style="text-align:center">${esc(a.emoji)}</div>` : ""}${a.bild_im_pdf ? `<div class="note">📄 Zu dieser Aufgabe gehört ein Bild – schau ins PDF der Mail.</div>` : ""}
+  <ol type="a" style="margin:10px 0 0 22px;padding:0;font-size:17px;line-height:1.5">${(a.inhalt || []).map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+  <textarea id="nt" rows="4" style="width:100%;margin-top:12px;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px" placeholder="Platz für Notizen/Antworten (oder auf Papier)">${esc(probe.notiz[probe.i] || "")}</textarea>
+  <div class="row2"><button class="act gray" onclick="probeNav(-1)" ${probe.i ? "" : "disabled"}>‹ Zurück</button><button class="act" onclick="probeNav(1)">${probe.i + 1 < n ? "Weiter ›" : "Abgeben ✓"}</button></div></div>`;
+}
+function confirmAbbruch(){ return window.confirm ? confirm("Probearbeit wirklich abbrechen?") : true; }
+function probeNav(d){ probe.notiz[probe.i] = $("#nt").value; const n = probe.x.aufgaben.length;
+  if (probe.i + d >= n){ stopTimer(); probeKorrektur(); return; } probe.i = Math.max(0, probe.i + d); probeAufgabe(); }
+function probeKorrektur(){
+  const x = probe.x;
+  $("#app").innerHTML = `<div class="top"><span></span><b>✅ Selbst korrigieren</b><span></span></div><div class="note">Vergleiche ehrlich mit der Lösung und tippe an, wie viele Punkte du bekommst.</div>
+  ${x.aufgaben.map((a, k) => { const max = +a.punkte || 0; return `<div class="card" style="margin-top:12px"><div class="muted">Aufgabe ${k + 1} · ${esc(a.titel)}</div>
+    ${probe.notiz[k] ? `<div style="margin-top:6px;font-size:14px"><b>Deine Notiz:</b> ${esc(probe.notiz[k])}</div>` : ""}
+    <div class="expl"><b>Lösung:</b> ${esc((x.loesungen || {})[a.id] || "–")}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${Array.from({length: max + 1}, (_, p) => `<button class="lt" data-k="${k}" data-p="${p}" style="min-width:42px">${p}</button>`).join("")}</div></div>`; }).join("")}
+  <button class="act" onclick="probeErgebnis()">Ergebnis anzeigen</button>`;
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { probe.punkte[b.dataset.k] = +b.dataset.p;
+    document.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(e => { e.style.background = ""; e.style.color = ""; }); b.style.background = "var(--brand)"; b.style.color = "#fff"; });
+}
+function note(p, g){ const q = g ? p / g : 0; return q >= .87 ? "1" : q >= .73 ? "2" : q >= .59 ? "3" : q >= .45 ? "4" : q >= .18 ? "5" : "6"; }
+function probeErgebnis(){
+  const x = probe.x, g = x.aufgaben.reduce((s, a) => s + (+a.punkte || 0), 0), p = Object.values(probe.punkte).reduce((s, v) => s + v, 0), n = note(p, g);
+  st.probe[probeKey(x)] = {titel: x.fach + " Probe " + x.nr, datum: today(), punkte: p, gesamt: g, note: n}; addXp(20 + Math.round(p / Math.max(1, g) * 30), null); save();
+  if (+n <= 2){ confetti(); sWin(); }
+  $("#app").innerHTML = `<div class="card done"><div class="emo">${+n <= 2 ? "🏆" : +n <= 3 ? "🌟" : "💪"}</div><div class="mid">${p} von ${g} Punkten</div><div class="big">Note ${n}</div>
+    <div class="muted" style="margin-top:6px">${+n <= 2 ? "Super vorbereitet!" : +n <= 3 ? "Gut! Schau dir die Aufgaben mit wenig Punkten nochmal an." : "Gut, dass du jetzt übst – lies den Lernzettel nochmal und mach Fehler-Training."}</div>
+    <div class="muted" style="font-size:12px;margin-top:6px">Notenschlüssel zur Orientierung</div><button class="act" onclick="probe=null;home()">Fertig</button></div>`;
+}
+
 /* ===================================================================== Album & Eltern */
 function album(){
   $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>🏅 Sticker-Album</b><span>${st.stickers.length}/${STICKER.length}</span></div>
@@ -637,6 +759,17 @@ function album(){
   <div class="album">${STICKER.map(s => { const h = st.stickers.find(x => x.s === s); return `<div class="st ${h ? "" : "locked"}" title="${h ? h.d : ""}">${h ? s : "?"}</div>`; }).join("")}</div>`;
 }
 function eltern(){
+  if (st.pin && !elternOffen){
+    $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>👨‍👩‍👧 Für Eltern</b><span></span></div><div class="card q"><div class="mid">Eltern-PIN</div>
+      <input class="ans" id="pin" inputmode="numeric" maxlength="6" type="password" autocomplete="off"><button class="act" id="go">Öffnen</button><div class="fb" id="fb"></div></div>`;
+    $("#pin").focus(); const go = () => { if ($("#pin").value === st.pin){ elternOffen = true; eltern(); } else { $("#fb").className = "fb bad"; $("#fb").textContent = "Falsche PIN"; } };
+    $("#go").onclick = go; $("#pin").onkeydown = e => { if (e.key === "Enter") go(); }; return; }
+  elternSeite(); }
+let elternOffen = false;
+function elternSpeichern(){ const z = +$("#cz").value, b = $("#cb").value.trim(), pin = $("#cp").value.trim();
+  st.challenge.ziel = Math.max(1, Math.min(7, z || 5)); st.challenge.belohnung = b.slice(0, 60);
+  if (pin && /^\d{4,6}$/.test(pin)) st.pin = pin; save(); toast("✓ Gespeichert"); elternSeite(); }
+function elternSeite(){
   const tage = Array.from({length: 14}, (_, i) => addDays(today(), i - 13)), mx = Math.max(st.goal, ...tage.map(t => st.dayXp[t] || 0));
   const name = {en:"Englisch", de:"Deutsch", ma:"Mathe", qz:"Wissens-Quiz", fe:"Fehler-Training"};
   const zeilen = Object.entries(st.stats).map(([f, s]) => { const n = s.r + s.f, q = n ? Math.round(s.r / n * 100) : 0;
@@ -651,6 +784,13 @@ function eltern(){
     <div class="muted" style="margin-top:6px">Mathe-Stufen: ${Object.entries(st.mlevel).map(([t, l]) => esc(MATHE_NAMEN[t] || t) + " " + l).join(" · ") || "noch Stufe 1"}</div></div>
   <div style="height:12px"></div><div class="card"><b>Tagesziel</b><div class="row2" style="margin-top:8px">${[40, 60, 100, 150].map(g => `<button class="act ${st.goal === g ? "" : "gray"}" style="padding:10px" onclick="st.goal=${g};save();eltern()">${g} XP</button>`).join("")}</div>
     <div class="muted" style="margin-top:6px">60 XP ≈ 10–15 Minuten.</div></div>
+  <div style="height:12px"></div><div class="card"><b>🏆 Wochen-Challenge</b><div class="muted" style="margin:4px 0 8px">Belohnung, wenn sie an so vielen Tagen pro Woche (Mo–So) das Tagesziel schafft. Leer lassen = aus.</div>
+    <label>Tage pro Woche: <select id="cz" style="font-size:16px;padding:6px">${[3,4,5,6,7].map(n => `<option ${st.challenge.ziel === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+    <input class="ans" id="cb" style="font-size:17px;text-align:left" maxlength="60" placeholder="Belohnung, z. B. Kinoabend" value="${esc(st.challenge.belohnung)}">
+    <input class="ans" id="cp" style="font-size:17px;text-align:left" inputmode="numeric" maxlength="6" placeholder="${st.pin ? "Eltern-PIN ändern (4–6 Ziffern)" : "Eltern-PIN festlegen (4–6 Ziffern, optional)"}">
+    <button class="act" onclick="elternSpeichern()">Speichern</button>
+    <div class="muted" style="margin-top:6px">Diese Woche: ${wochenTage()} Tage mit Tagesziel.</div></div>
+  ${Object.keys(st.probe).length ? `<div style="height:12px"></div><div class="card"><b>📝 Probe-Klassenarbeiten</b><table class="stat">${Object.values(st.probe).map(r => `<tr><td>${esc(r.titel)}</td><td>${esc(r.datum)}</td><td><b>${r.punkte}/${r.gesamt} P.</b> · Note ${esc(r.note)}</td></tr>`).join("")}</table></div>` : ""}
   <div class="muted" style="text-align:center;margin-top:14px;font-size:12px">Inhalte vom ${esc(D.stand || "–")} · Fortschritt wird nur auf diesem Handy gespeichert.</div>`;
 }
 
