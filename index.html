@@ -3,237 +3,659 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4F46E5">
+<meta name="theme-color" content="#6D28D9">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Vokabel-Trainer</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234F46E5'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EEN%3C/text%3E%3C/svg%3E">
+<title>Lern-Abenteuer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236D28D9'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#F5F7FB;--card:#fff;--ink:#1f2937;--muted:#6b7280;--brand:#4F46E5;--brand2:#0EA5E9;--ok:#10B981;--bad:#EF4444;--line:#E5E7EB}
+:root{--bg:#F4F2FF;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#E5E7EB;--brand:#6D28D9;--en:#0EA5E9;--de:#E11D48;--ma:#F59E0B;--qz:#10B981;--ok:#10B981;--bad:#EF4444}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:520px;margin:0 auto;padding:16px 16px 90px}
-header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;padding:18px}
-header h1{margin:0;font-size:22px}
-.stats{display:flex;gap:8px;margin-top:12px}
-.stat{flex:1;background:rgba(255,255,255,.18);border-radius:12px;padding:8px;text-align:center}
-.stat b{display:block;font-size:20px}
-.stat span{font-size:12px;opacity:.9}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.mode{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;font-size:15px;color:var(--ink)}
-.mode .i{font-size:28px}
-.mode b{display:block;margin-top:4px}
-.mode small{color:var(--muted)}
-.mode:active{transform:scale(.98)}
-.box{background:var(--card);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none}
-.emoji{font-size:64px;line-height:1.1}
-.word{font-size:32px;font-weight:800;margin-top:10px;word-break:break-word}
-.sub{color:var(--muted);margin-top:8px}
-.hint{font-size:13px;color:var(--muted);margin-top:14px}
-.row{display:flex;gap:10px;margin-top:14px}
-button.big{flex:1;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;color:#fff}
-.b-ok{background:var(--ok)}.b-bad{background:var(--bad)}.b-main{background:var(--brand)}.b-gray{background:#9CA3AF}
-input.ans{width:100%;font-size:22px;padding:14px;border:2px solid var(--line);border-radius:14px;margin-top:14px;text-align:center}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:540px;margin:0 auto;padding:14px 16px 40px}
+.hero{background:linear-gradient(135deg,#6D28D9,#DB2777);color:#fff;border-radius:22px;padding:16px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:21px}
+.hero .lvl{font-size:13px;opacity:.95;margin-top:2px}
+.hrow{display:flex;align-items:center;gap:14px;margin-top:12px}
+.ring{width:92px;height:92px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.2);border-radius:99px;padding:6px 11px;font-weight:700;font-size:15px}
+.sec{font-weight:800;font-size:16px;margin:18px 2px 8px}
+.mission{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.mi{display:flex;align-items:center;gap:10px;padding:6px 0}
+.mi .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.mi.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.mi .bar{flex:1}
+.pb{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.pb i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:0;border-radius:18px;padding:14px;text-align:left;color:#fff;min-height:104px;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.tile .i{font-size:30px}.tile b{display:block;font-size:17px;margin-top:4px}.tile small{opacity:.92}
+.tile:active,.g:active,.opt:active{transform:scale(.97)}
+.badge{position:absolute;top:10px;right:10px;background:#fff;color:var(--ink);border-radius:99px;font-size:12px;font-weight:800;padding:2px 8px}
+.t-en{background:linear-gradient(135deg,#0EA5E9,#2563EB)}.t-de{background:linear-gradient(135deg,#F43F5E,#BE185D)}
+.t-ma{background:linear-gradient(135deg,#F59E0B,#EA580C)}.t-qz{background:linear-gradient(135deg,#10B981,#047857)}
+.t-fe{background:linear-gradient(135deg,#64748B,#334155)}.t-st{background:linear-gradient(135deg,#A855F7,#6D28D9)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.back{border:0;background:none;color:var(--brand);font-size:17px;font-weight:700;padding:6px 0}
+.games{display:grid;gap:10px}
+.g{display:flex;align-items:center;gap:12px;background:var(--card);border:0;border-radius:16px;padding:13px 14px;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.06);font-size:15px;color:var(--ink)}
+.g .i{font-size:30px;width:42px;text-align:center}.g b{display:block;font-size:16px}.g small{color:var(--muted)}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.q{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.big{font-size:34px;font-weight:800;word-break:break-word;line-height:1.2}
+.mid{font-size:22px;font-weight:700;line-height:1.35}
+.emo{font-size:58px;line-height:1.1}
+.muted{color:var(--muted)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 10px;font-size:19px;font-weight:600;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#ECFDF5}.opt.bad{border-color:var(--bad);background:#FEF2F2}
+input.ans{width:100%;font-size:24px;padding:13px;border:2px solid var(--line);border-radius:14px;margin-top:14px;text-align:center}
 input.ans:focus{outline:none;border-color:var(--brand)}
-.fb{margin-top:12px;font-size:17px;font-weight:700;min-height:24px}
+.act{width:100%;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:800;color:#fff;background:var(--brand);margin-top:12px}
+.act.gray{background:#9CA3AF}.act.ok{background:var(--ok)}.act.bad{background:var(--bad)}
+.row2{display:flex;gap:10px}.row2 .act{flex:1}
+.fb{margin-top:12px;font-size:17px;font-weight:700;text-align:center;min-height:22px}
 .fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
-.diff{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:1px}
-.diff .x{background:#FECACA;color:#991B1B;border-radius:3px}
-.speak{border:0;background:#EEF2FF;color:var(--brand);border-radius:99px;padding:8px 14px;font-size:16px;margin-top:12px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.back{border:0;background:none;color:var(--brand);font-size:16px;padding:8px 0}
-.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
-.prog i{display:block;height:100%;background:var(--ok);width:0}
-.list .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.list .it .e{font-size:26px;width:34px;text-align:center}
-.list .it .t{flex:1}
-.lv{font-size:12px;padding:2px 8px;border-radius:99px;background:#F3F4F6;color:var(--muted)}
-.empty{text-align:center;color:var(--muted);padding:30px 10px}
-.done{text-align:center;padding:24px 8px}
-.done .emoji{font-size:72px}
-.choices{display:grid;gap:10px;margin-top:14px}
-.choices button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-size:18px;color:var(--ink)}
-.choices button.ok{border-color:var(--ok);background:#ECFDF5}
-.choices button.bad{border-color:var(--bad);background:#FEF2F2}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.expl{margin-top:8px;background:#FFFBEB;border-radius:10px;padding:9px 12px;font-size:15px;text-align:left}
+.diff{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:1px}.diff .x{background:#FECACA;color:#991B1B;border-radius:4px}
+.spk{border:0;background:#EEF2FF;color:var(--brand);border-radius:99px;padding:9px 16px;font-size:17px;margin-top:10px;font-weight:700}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;flex:1}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.timer{font-weight:800;min-width:54px;text-align:right}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.lt{min-width:46px;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:700;color:var(--ink)}
+.lt.used{opacity:.25}
+.slot{min-height:56px;border:2px dashed #C4B5FD;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:12px;font-size:20px;font-weight:700}
+.slot .lt{border-color:#C4B5FD;background:#F5F3FF}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.match button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 6px;font-size:17px;font-weight:600;min-height:58px;color:var(--ink)}
+.match button.sel{border-color:var(--brand);background:#F5F3FF}
+.match button.gone{visibility:hidden}
+.match button.wrong{border-color:var(--bad);background:#FEF2F2}
+.done{text-align:center;padding:14px 4px}
+.done .emo{font-size:76px}
+.stars{font-size:34px;letter-spacing:4px;margin:6px 0}
+.album{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.st{aspect-ratio:1;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.st.locked{background:#E5E7EB;filter:grayscale(1);opacity:.4;font-size:22px}
+table.stat{width:100%;border-collapse:collapse;font-size:15px}
+table.stat td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:8px}
+.bars div{flex:1;background:#C4B5FD;border-radius:4px 4px 0 0;position:relative}
+.bars span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+.note{background:#FEF3C7;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:12px}
+.colsum{font-family:ui-monospace,Menlo,monospace;font-size:26px;text-align:right;display:inline-block;line-height:1.35}
+.colsum .ln{border-top:3px solid var(--ink)}
+input[type=range]{width:100%;margin-top:18px;accent-color:var(--brand);height:30px}
+.nl{position:relative;height:52px;margin:6px 8px 0}
+.nl .axis{position:absolute;top:22px;left:0;right:0;height:3px;background:var(--ink)}
+.nl .tk{position:absolute;top:14px;width:2px;height:19px;background:var(--ink)}
+.nl .lb{position:absolute;top:36px;font-size:13px;transform:translateX(-50%)}
+.nl .pin{position:absolute;top:0;font-size:22px;transform:translateX(-50%)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.sortbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sortbox button{border:0;border-radius:14px;padding:15px 4px;font-size:16px;font-weight:800;color:#fff}
 </style>
 </head>
 <body>
+<canvas id="confetti"></canvas>
 <div class="wrap" id="app"></div>
 <script>
-/* Vokabel-Trainer – Lernkartei mit 5 Fächern (Leitner). Fortschritt wird nur auf diesem Handy gespeichert. */
-const DEMO = [
-  {d:"2026-12-01",en:"dog",de:"Hund",emoji:"🐶"},{d:"2026-12-01",en:"kitchen",de:"Küche",emoji:"🍳"},
-  {d:"2026-12-02",en:"under",de:"unter",emoji:"⬇️"},{d:"2026-12-02",en:"behind",de:"hinter",emoji:"🔙"},
-  {d:"2026-12-02",en:"next to",de:"neben",emoji:"↔️"},{d:"2026-12-02",en:"between",de:"zwischen",emoji:"🥪"}];
-const INTERVAL = [0, 1, 2, 4, 8, 16];   // Tage bis zur nächsten Abfrage je Fach (1–5)
-const K = "vokabel_trainer_v1";
-let words = [], st = {cards:{}, streak:0, lastDay:"", today:0}, demo = false;
+"use strict";
+/* ===================================================================== Lern-Abenteuer
+   Englisch · Deutsch · Mathe · Wissens-Quiz. Inhalte kommen täglich aus lernen.json (vom Übungsblatt-Skript),
+   Mathe-Aufgaben erzeugt die App selbst (immer richtig). Fortschritt bleibt auf diesem Handy. */
 
+/* ---------- Grundlagen */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const todayStr = () => new Date().toLocaleDateString("sv-SE");
+const R = (a, b) => { a = Math.ceil(a); b = Math.floor(b); return a + Math.floor(Math.random() * (b - a + 1)); };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");          // 12345 -> 12 345
+const today = () => new Date().toLocaleDateString("sv-SE");
 const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
+const onlyNum = s => String(s).replace(/[\s.]/g, "").replace(",", ".");
+const K = "lern_abenteuer_v1";
 
-function load(){ try { const x = JSON.parse(localStorage.getItem(K)); if (x && x.cards) st = x; } catch(e){} }
+const STICKER = ["🦊","🐼","🦁","🐯","🐨","🐸","🦄","🐙","🦋","🐢","🦉","🐬","🦜","🐝","🦖","🐳","🦩","🐧","🦔","🐿️",
+  "🐉","🦕","🐆","🦚","🐠","🦭","🐞","🦓","🦒","🐘","🦘","🐻‍❄️","🐲","🦦","🐇","🦀","🪼","🐊","🦫","🌟"];
+const LEVELS = ["Lern-Anfängerin","Entdeckerin","Wissens-Sammlerin","Rätsel-Profi","Schlaue Füchsin","Lern-Heldin","Superhirn","Lern-Champion"];
+
+let st = {xp:0, coins:0, streak:0, lastDay:"", dayXp:{}, goal:60, cards:{}, errors:[], stats:{}, mlevel:{}, stickers:[], mission:{}, minutes:{}};
+function load(){ try { const x = JSON.parse(localStorage.getItem(K)); if (x && typeof x === "object") st = Object.assign(st, x); } catch(e){} }
 function save(){ try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} }
-function card(w){ return st.cards[w.en] || (st.cards[w.en] = {box:0, due:todayStr(), seen:0, right:0}); }
-function due(){ const t = todayStr(); return words.filter(w => card(w).due <= t); }
-function newToday(){ const max = words.reduce((m, w) => w.d > m ? w.d : m, ""); return words.filter(w => w.d === max); }
 
-async function fetchWords(){
-  try {
-    const r = await fetch("vokabeln.json?t=" + Date.now(), {cache:"no-store"});
-    if (!r.ok) throw 0;
-    const data = await r.json();
-    if (!Array.isArray(data) || !data.length) throw 0;
-    try { localStorage.setItem(K + "_words", JSON.stringify(data)); } catch(e){}
-    return data;
-  } catch(e) {
-    try { const c = JSON.parse(localStorage.getItem(K + "_words")); if (Array.isArray(c) && c.length) return c; } catch(e2){}
-    demo = true; return DEMO;
+let D = {vokabeln:[], woerter:[], wortarten:[], quiz:[], mathe_themen:[], stand:""}, demo = false;
+
+/* ---------- Sound, Vibration, Konfetti, Sprache */
+let actx = null;
+function tone(freqs, dur = .12){
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.type = "sine";
+      g.gain.setValueAtTime(.12, actx.currentTime + i * dur); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + (i + 1) * dur);
+      o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + i * dur); o.stop(actx.currentTime + (i + 1) * dur); });
+  } catch(e){}
+}
+const sOk = () => tone([660, 880]), sBad = () => { tone([220, 180], .15); try { navigator.vibrate && navigator.vibrate(120); } catch(e){} }, sWin = () => tone([523, 659, 784, 1047], .13);
+function say(text, lang = "en-GB"){
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = lang.startsWith("de") ? .8 : .85;
+    const vs = speechSynthesis.getVoices(), pre = lang.slice(0, 2);
+    const v = vs.find(v => v.lang.replace("_", "-") === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre)); if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){}
+}
+function confetti(){
+  const c = $("#confetti"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const P = Array.from({length: 140}, () => ({x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 4,
+    r: 4 + Math.random() * 5, c: pick(["#F59E0B","#10B981","#0EA5E9","#E11D48","#8B5CF6","#FACC15"]), a: Math.random() * 6}));
+  let t = 0; (function f(){ x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .1; x.fillStyle = p.c;
+    x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); x.restore(); });
+    if (++t < 160) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height); })();
+}
+function toast(t){ const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+
+/* ---------- Fortschritt */
+function level(){ let l = 0, need = 150, xp = st.xp; while (xp >= need && l < LEVELS.length - 1){ xp -= need; l++; need = Math.round(need * 1.35); } return {l, rest: xp, need}; }
+function addXp(n, fach){
+  const t = today();
+  if (st.lastDay !== t){ st.streak = st.lastDay === addDays(t, -1) ? st.streak + 1 : 1; st.lastDay = t; }
+  const vorher = st.dayXp[t] || 0, lvVorher = level().l;
+  st.xp += n; st.dayXp[t] = vorher + n; st.coins += Math.ceil(n / 5);
+  if (fach){ const m = st.mission[t] || (st.mission[t] = {}); m[fach] = (m[fach] || 0) + 1; }
+  if (vorher < st.goal && st.dayXp[t] >= st.goal) { setTimeout(() => { toast("🎯 Tagesziel geschafft!"); confetti(); sWin(); }, 400); }
+  if (level().l > lvVorher) setTimeout(() => { toast("⬆️ Neues Level: " + LEVELS[level().l]); confetti(); }, 900);
+  checkSticker(); save();
+}
+function stat(fach, ok){ const s = st.stats[fach] || (st.stats[fach] = {r:0, f:0}); ok ? s.r++ : s.f++; }
+function addError(e){ const k = e.key; const old = st.errors.find(x => x.key === k); if (old){ old.n = Math.min(3, old.n + 1); old.q = e.q; } else st.errors.push({key: k, n: 2, q: e.q, fach: e.fach}); if (st.errors.length > 150) st.errors.shift(); }
+function fixError(k){ const e = st.errors.find(x => x.key === k); if (e && --e.n <= 0) st.errors = st.errors.filter(x => x !== e); }
+const MISSION = [{k:"en", t:"10 Englisch-Aufgaben", n:10, i:"🇬🇧"}, {k:"ma", t:"10 Mathe-Aufgaben", n:10, i:"🔢"}, {k:"de", t:"10 Deutsch-Aufgaben", n:10, i:"✍️"}];
+function missionDone(){ const m = st.mission[today()] || {}; return MISSION.every(x => (m[x.k] || 0) >= x.n); }
+function checkSticker(){
+  const t = today();
+  if (missionDone() && !st.stickers.some(s => s.d === t)){
+    const neu = STICKER.find(s => !st.stickers.some(x => x.s === s)) || pick(STICKER);
+    st.stickers.push({s: neu, d: t}); save();
+    setTimeout(() => { $("#app").insertAdjacentHTML("afterbegin", `<div class="card done" id="stk"><div class="emo">${neu}</div><div class="mid">Neuer Sticker!</div><div class="muted">Tagesmission geschafft – schau in dein Album.</div></div>`); confetti(); sWin(); setTimeout(() => $("#stk") && $("#stk").remove(), 3500); }, 1300);
   }
 }
 
-function result(w, ok){
-  const c = card(w); c.seen++;
-  if (ok){ c.right++; c.box = Math.min(5, c.box + 1); } else { c.box = 1; }
-  c.due = addDays(todayStr(), ok ? INTERVAL[c.box] : 0);
-  const t = todayStr();
-  if (st.lastDay !== t){ st.streak = (st.lastDay === addDays(t, -1)) ? st.streak + 1 : 1; st.lastDay = t; st.today = 0; }
-  st.today++; save();
+/* ---------- Daten laden */
+const DEMO = {vokabeln:[{d:"2026-12-02",en:"the clue",de:"der Hinweis",emoji:"🔍",satz:"The detective finds a clue."},{d:"2026-12-02",en:"hidden",de:"versteckt",emoji:"🙈",satz:"The key is hidden under the stone."},
+  {d:"2026-12-02",en:"to solve",de:"lösen",emoji:"🧩",satz:"They solve the mystery together."},{d:"2026-12-02",en:"the footprint",de:"die Fußspur",emoji:"👣",satz:"We follow the footprint."},
+  {d:"2026-12-01",en:"under",de:"unter",emoji:"⬇️",satz:"The cat is under the bed."},{d:"2026-12-01",en:"behind",de:"hinter",emoji:"🔙",satz:"I am behind you."}],
+  woerter:[{wort:"Bäume",falsch:["Beume","Boime"],regel:"Baum → Bäume (äu von au)",luecke:{anzeige:"B__me",loesung:"äu",optionen:["äu","eu"]}},
+    {wort:"Fahrrad",falsch:["Farrad","Fahrad"],regel:"fahren + Rad",luecke:{anzeige:"Fa__rrad",loesung:"h",optionen:["h","–"]}},
+    {wort:"Straße",falsch:["Strasse","Strase"],regel:"langes a → ß",luecke:{anzeige:"Stra__e",loesung:"ß",optionen:["ß","ss"]}},
+    {wort:"Kälte",falsch:["Kelte","Kälde"],regel:"kalt → Kälte",luecke:{anzeige:"K__lte",loesung:"ä",optionen:["ä","e"]}}],
+  wortarten:[{wort:"springen",art:"Verb"},{wort:"Tisch",art:"Nomen"},{wort:"schnell",art:"Adjektiv"},{wort:"Freundschaft",art:"Nomen"},{wort:"leise",art:"Adjektiv"},{wort:"lachen",art:"Verb"}],
+  quiz:[{fach:"Erdkunde",frage:"Welcher Fluss fließt durch Köln?",antworten:["Rhein","Elbe","Donau","Main"],richtig:0,erklaerung:"Köln liegt am Rhein."}],
+  mathe_themen:["runden","abstand","plusminus"]};
+
+async function getJson(u){ const r = await fetch(u + "?t=" + Date.now(), {cache: "no-store"}); if (!r.ok) throw 0; return r.json(); }
+async function loadData(){
+  let d = null;
+  try { d = await getJson("lernen.json"); } catch(e){}
+  if (!d){ try { const v = await getJson("vokabeln.json"); if (Array.isArray(v) && v.length) d = {vokabeln: v}; } catch(e){} }
+  if (d){ try { localStorage.setItem(K + "_data", JSON.stringify(d)); } catch(e){} }
+  else { try { d = JSON.parse(localStorage.getItem(K + "_data")); } catch(e){} }
+  if (!d){ d = DEMO; demo = true; }
+  D = Object.assign({vokabeln:[], woerter:[], wortarten:[], quiz:[], mathe_themen:[]}, d);
+  D.vokabeln = (D.vokabeln || []).filter(v => v && v.en && v.de);
+  D.woerter = (D.woerter || []).filter(w => w && w.wort);
+  if (!D.woerter.length) D.woerter = DEMO.woerter;
+  if (!(D.wortarten || []).length) D.wortarten = DEMO.wortarten;
+  if (!D.vokabeln.length){ D.vokabeln = DEMO.vokabeln; demo = true; }
 }
 
-function say(text){
-  try {
-    const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = .85;
-    const v = speechSynthesis.getVoices().find(v => /^en(-|_)GB/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
-    if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch(e){}
-}
-const speakBtn = en => `<button class="speak" onclick="event.stopPropagation();say(${esc(JSON.stringify(en))})">🔊 Anhören</button>`;
-
-/* ---------- Startseite */
+/* ===================================================================== Startseite */
+function ringSvg(p){ const r = 38, c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="${r}" stroke="rgba(255,255,255,.25)" stroke-width="10" fill="none"/>
+  <circle cx="46" cy="46" r="${r}" stroke="#FDE047" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.min(1, p))}" transform="rotate(-90 46 46)"/>
+  <text x="46" y="44" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${Math.round(Math.min(1, p) * 100)}%</text>
+  <text x="46" y="61" text-anchor="middle" font-size="10" fill="#fff">Tagesziel</text></svg>`; }
 function home(){
-  const d = due().length, gelernt = words.filter(w => card(w).box >= 4).length;
+  stopTimer();
+  const t = today(), dx = st.dayXp[t] || 0, lv = level(), m = st.mission[t] || {};
+  const streak = st.lastDay === t || st.lastDay === addDays(t, -1) ? st.streak : 0;
+  const dueEn = D.vokabeln.filter(w => vcard(w).due <= t).length;
   $("#app").innerHTML = `
-  <header><h1>🔤 Mein Vokabel-Trainer</h1>
-    <div class="stats">
-      <div class="stat"><b>${d}</b><span>heute fällig</span></div>
-      <div class="stat"><b>${words.length}</b><span>Wörter</span></div>
-      <div class="stat"><b>${st.streak || 0}🔥</b><span>Tage am Stück</span></div>
-    </div></header>
-  ${demo ? `<div class="box" style="background:#FEF3C7">Noch keine Wörter aus der Schule geladen – hier sind Beispielwörter zum Ausprobieren.</div>` : ""}
-  <div class="modes">
-    <button class="mode" onclick="start('karten')"><div class="i">🃏</div><b>Karteikarten</b><small>Umdrehen & selbst prüfen</small></button>
-    <button class="mode" onclick="start('schreiben')"><div class="i">✍️</div><b>Schreiben</b><small>Englisch richtig schreiben</small></button>
-    <button class="mode" onclick="start('auswahl')"><div class="i">🎯</div><b>Quiz</b><small>Richtige Antwort tippen</small></button>
-    <button class="mode" onclick="start('hoeren')"><div class="i">🎧</div><b>Hören</b><small>Hören & aufschreiben</small></button>
-    <button class="mode" onclick="start('neu')"><div class="i">✨</div><b>Neue Wörter</b><small>Die Wörter von heute</small></button>
-    <button class="mode" onclick="liste()"><div class="i">📋</div><b>Alle Wörter</b><small>${gelernt} schon sicher</small></button>
+  <div class="hero"><h1>🚀 Lern-Abenteuer</h1><div class="lvl">Level ${lv.l + 1}: ${LEVELS[lv.l]} · noch ${lv.need - lv.rest} XP bis zum nächsten Level</div>
+    <div class="hrow">${ringSvg(dx / st.goal)}<div class="chips"><span class="chip">🔥 ${streak} ${streak === 1 ? "Tag" : "Tage"}</span>
+      <span class="chip">⚡ ${dx} XP heute</span><span class="chip">🪙 ${st.coins}</span><span class="chip">🏅 ${st.stickers.length} Sticker</span></div></div></div>
+  ${demo ? `<div class="note">Noch keine Inhalte aus der Schule geladen – zum Ausprobieren gibt es Beispiele.</div>` : ""}
+  <div class="sec">🎯 Tagesmission ${missionDone() ? "– geschafft! 🎉" : "(Belohnung: ein Sticker)"}</div>
+  <div class="mission">${MISSION.map(x => { const v = Math.min(x.n, m[x.k] || 0);
+    return `<div class="mi ${v >= x.n ? "done" : ""}"><div class="ck">${v >= x.n ? "✓" : x.i}</div><div class="bar">${x.t} <span class="muted">(${v}/${x.n})</span><div class="pb"><i style="width:${v / x.n * 100}%"></i></div></div></div>`; }).join("")}</div>
+  <div class="sec">📚 Fächer</div>
+  <div class="grid">
+    <button class="tile t-en" onclick="menu('en')"><span class="badge">${dueEn} fällig</span><div class="i">🇬🇧</div><b>Englisch</b><small>Vokabeln & Sätze</small></button>
+    <button class="tile t-de" onclick="menu('de')"><div class="i">✍️</div><b>Deutsch</b><small>Rechtschreibung</small></button>
+    <button class="tile t-ma" onclick="menu('ma')"><div class="i">🔢</div><b>Mathe</b><small>Rechnen & Knobeln</small></button>
+    <button class="tile t-qz" onclick="startQuiz()"><span class="badge">${quizHeute().length}</span><div class="i">🧠</div><b>Wissens-Quiz</b><small>Aus dem Unterricht</small></button>
+    <button class="tile t-fe" onclick="startFehler()"><span class="badge">${st.errors.length}</span><div class="i">🎯</div><b>Fehler-Training</b><small>Bis es sitzt</small></button>
+    <button class="tile t-st" onclick="album()"><div class="i">🏅</div><b>Sticker-Album</b><small>${st.stickers.length} von ${STICKER.length}</small></button>
   </div>
-  <footer>Heute geübt: ${st.lastDay === todayStr() ? st.today : 0} Karten · Tipp: jeden Tag 10 Minuten!</footer>`;
+  <div style="text-align:center;margin-top:18px"><button class="back" onclick="eltern()">👨‍👩‍👧 Für Eltern: Statistik</button></div>`;
 }
 
-/* ---------- Übungsrunde */
-let runde = [], pos = 0, modus = "", richtig = 0;
-function start(m){
-  modus = m;
-  let pool = m === "neu" ? newToday() : due();
-  if (!pool.length) pool = [...words].sort((a, b) => card(a).box - card(b).box).slice(0, 10);
-  runde = pool.sort(() => Math.random() - .5).slice(0, 15); pos = 0; richtig = 0;
-  if (!runde.length){ $("#app").innerHTML = `<div class="box empty">Noch keine Wörter vorhanden.</div>`; return; }
-  frage();
+/* ===================================================================== Menüs */
+function menu(f){
+  const M = {
+    en: ["🇬🇧 Englisch", [["🃏","Karteikarten","Umdrehen & selbst prüfen","karten"],["✍️","Schreiben","Englisch richtig schreiben","schreiben"],
+      ["🎧","Hören","Hören & aufschreiben","hoeren"],["🎯","Quiz","Richtige Antwort tippen","enquiz"],["🧩","Paare finden","Englisch ↔ Deutsch verbinden","paare"],
+      ["🔤","Buchstabensalat","Wort aus Buchstaben bauen","salat"],["🧱","Satz-Baukasten","Wörter zu einem Satz kombinieren","satz"],["⚡","Blitz-Runde","60 Sekunden, so viele wie möglich","enblitz"],
+      ["✨","Neue Wörter","Die Wörter von heute","neu"],["📋","Alle Wörter","Liste mit Anhören","liste"]]],
+    de: ["✍️ Deutsch", [["🎧","Wort-Diktat","Hören & richtig schreiben","diktat"],["✅","Richtig geschrieben?","Die richtige Schreibweise finden","richtig"],
+      ["🔎","Fehlender Buchstabe","Welche Buchstaben fehlen?","luecke"],["🗂️","Wortarten-Sortierer","Nomen, Verb oder Adjektiv?","wortarten"],
+      ["⚡","Blitz-Runde","60 Sekunden Rechtschreibung","deblitz"],["📖","Regeln & Wörter","Alle Merkwörter mit Regel","deliste"]]],
+    ma: ["🔢 Mathe", [["🎲","Gemischte Runde","Schulthemen gemischt","mix"],["⚡","Kopfrechen-Blitz","60 Sekunden Kopfrechnen","mablitz"],
+      ["📏","Zahlenstrahl-Schätzer","Schieb den Punkt an die richtige Stelle","zstrahl"],["🎯","Einmaleins-Meister","Mal & geteilt","einmaleins"],
+      ["🔁","Runden","Auf Zehner, Hunderter, Tausender","runden"],["🏛️","Stellenwerte","Große Zahlen verstehen","stellenwert"],
+      ["↔️","Abstände","Wie weit liegen Zahlen auseinander?","abstand"],["⚖️","Größer oder kleiner?","Zahlen vergleichen","vergleichen"],
+      ["🧮","Schriftlich rechnen","Plus & minus untereinander","schriftlich"],["( )","Klammer-Regeln","Punkt vor Strich","klammern"],
+      ["📐","Größen umrechnen","Längen, Gewichte, Geld","groessen"],["🕒","Uhr & Zeit","Uhrzeit lesen, Zeitspannen","zeit"]]]};
+  const [titel, items] = M[f];
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>${titel}</b><span></span></div>
+  ${f === "ma" && D.mathe_themen.length ? `<div class="note">In der Schule gerade dran: <b>${D.mathe_themen.map(t => esc(MATHE_NAMEN[t] || t)).join(", ")}</b> – kommt in der gemischten Runde öfter.</div><div style="height:10px"></div>` : ""}
+  <div class="games">${items.map(([i, b, s, k]) => `<button class="g" onclick="spiel('${f}','${k}')"><span class="i">${i}</span><span><b>${b}</b><small>${s}</small></span></button>`).join("")}</div>`;
 }
-function kopf(){
-  return `<div class="top"><button class="back" onclick="home()">‹ Zurück</button><span class="sub">${pos + 1} / ${runde.length}</span></div>
-  <div class="prog"><i style="width:${pos / runde.length * 100}%"></i></div>`;
+
+/* ===================================================================== Runden-Motor */
+let runde = null, timerId = null;
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+/* Eine Frage: {fach, key, typ:"mc"|"input"|"self"|"custom", html, optionen, antwort, akzeptiert(fn), erklaerung, sprechen, render(fn)} */
+function starteRunde(titel, fach, fragen, opts = {}){
+  stopTimer();
+  if (!fragen.length){ $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button></div><div class="card done"><div class="emo">🌱</div><div class="mid">Hier gibt es gerade nichts zu üben.</div></div>`; return; }
+  runde = {titel, fach, fragen, i: 0, r: 0, f: 0, zeit: opts.zeit || 0, ende: opts.zeit ? Date.now() + opts.zeit * 1000 : 0, zurueck: opts.zurueck || "home()", start: Date.now(), nachRunde: opts.nachRunde};
+  if (runde.zeit){ timerId = setInterval(() => { const s = Math.max(0, Math.ceil((runde.ende - Date.now()) / 1000)); const el = $("#tm"); if (el) el.textContent = "⏱ " + s; if (s <= 0){ stopTimer(); fertig(); } }, 250); }
+  zeige();
 }
-function weiter(){ pos++; pos < runde.length ? frage() : fertig(); }
-function fertig(){
-  const q = Math.round(richtig / runde.length * 100);
-  $("#app").innerHTML = `<div class="box done"><div class="emoji">${q >= 80 ? "🏆" : q >= 50 ? "💪" : "🌱"}</div>
-    <div class="word">${richtig} von ${runde.length} richtig</div>
-    <div class="sub">${q >= 80 ? "Super gemacht!" : q >= 50 ? "Gut! Die falschen Wörter kommen bald wieder." : "Nicht schlimm – Übung macht den Meister!"}</div>
-    <div class="row"><button class="big b-main" onclick="home()">Fertig</button></div></div>`;
+function hud(){
+  const q = runde, p = q.zeit ? (q.r + q.f) / Math.max(10, q.r + q.f + 3) : q.i / q.fragen.length;
+  return `<div class="hud"><button class="back" onclick="stopTimer();${q.zurueck}">✕</button><div class="prog"><i style="width:${p * 100}%"></i></div>
+    <span class="timer" id="tm">${q.zeit ? "⏱ " + Math.max(0, Math.ceil((q.ende - Date.now()) / 1000)) : (q.i + 1) + "/" + q.fragen.length}</span></div>`;
 }
-function frage(){
-  const w = runde[pos];
-  if (modus === "karten" || modus === "neu") return karte(w);
-  if (modus === "schreiben" || modus === "hoeren") return schreiben(w);
-  return auswahl(w);
-}
-function karte(w){
-  $("#app").innerHTML = kopf() + `<div class="box flash" id="fc">
-    <div class="emoji">${esc(w.emoji || "🔤")}</div><div class="word">${esc(w.de)}</div>
-    <div class="hint">Wie heißt das auf Englisch? Sag es laut – dann tippen zum Umdrehen</div></div>`;
-  $("#fc").onclick = () => {
-    $("#fc").innerHTML = `<div class="emoji">${esc(w.emoji || "🔤")}</div><div class="word">${esc(w.en)}</div>
-      <div class="sub">${esc(w.de)}</div>${speakBtn(w.en)}`;
-    say(w.en);
-    $("#app").insertAdjacentHTML("beforeend", `<div class="row"><button class="big b-bad" id="no">✗ Wusste ich nicht</button>
-      <button class="big b-ok" id="yes">✓ Gewusst</button></div>`);
-    $("#no").onclick = () => { result(w, false); weiter(); };
-    $("#yes").onclick = () => { result(w, true); richtig++; weiter(); };
-  };
-}
-const norm = s => String(s).trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, " ").replace(/^(to |the |a |an )/, "");
-function diffHtml(soll, ist){
-  let o = ""; for (let i = 0; i < soll.length; i++){ const ok = ist[i] && ist[i].toLowerCase() === soll[i].toLowerCase();
-    o += ok ? esc(soll[i]) : `<span class="x">${esc(soll[i])}</span>`; } return o;
-}
-function schreiben(w){
-  const hoer = modus === "hoeren";
-  $("#app").innerHTML = kopf() + `<div class="box flash" style="cursor:default">
-    ${hoer ? `<div class="emoji">🎧</div><button class="speak" style="font-size:20px" onclick="say(${esc(JSON.stringify(w.en))})">🔊 Nochmal hören</button>`
-           : `<div class="emoji">${esc(w.emoji || "🔤")}</div><div class="word">${esc(w.de)}</div>`}
-    <input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="auf Englisch schreiben …">
-    <div class="fb" id="fb"></div></div>
-    <div class="row"><button class="big b-main" id="go">Prüfen</button></div>`;
-  if (hoer) setTimeout(() => say(w.en), 300);
-  const inp = $("#ans"); inp.focus();
-  let geprueft = false;
-  const pruefen = () => {
-    if (geprueft){ weiter(); return; }
-    geprueft = true;
-    const ok = norm(inp.value) === norm(w.en);
-    $("#fb").className = "fb " + (ok ? "ok" : "bad");
-    $("#fb").innerHTML = ok ? `✓ Richtig! ${esc(w.en)}${hoer ? " = " + esc(w.de) : ""}`
-      : `✗ Richtig ist: <div class="diff">${diffHtml(w.en, inp.value.trim())}</div><div class="sub">${esc(w.de)} – rot = hier war der Fehler</div>`;
-    if (!ok) say(w.en);
-    result(w, ok); if (ok) richtig++;
-    $("#go").textContent = "Weiter";
-  };
-  $("#go").onclick = pruefen;
-  inp.onkeydown = e => { if (e.key === "Enter") pruefen(); };
-}
-function auswahl(w){
-  const andere = words.filter(x => x.en !== w.en).sort(() => Math.random() - .5).slice(0, 3);
-  const opts = [w, ...andere].sort(() => Math.random() - .5);
-  $("#app").innerHTML = kopf() + `<div class="box flash" style="cursor:default;min-height:150px">
-    <div class="emoji">${esc(w.emoji || "🔤")}</div><div class="word">${esc(w.de)}</div></div>
-    <div class="choices">${opts.map((o, i) => `<button data-i="${i}">${esc(o.en)}</button>`).join("")}</div>`;
-  document.querySelectorAll(".choices button").forEach(b => b.onclick = () => {
-    const o = opts[+b.dataset.i], ok = o.en === w.en;
-    document.querySelectorAll(".choices button").forEach((x, i) => { x.disabled = true; if (opts[i].en === w.en) x.classList.add("ok"); });
+function zeige(){
+  const q = runde.fragen[runde.i];
+  if (!q){ fertig(); return; }
+  if (q.render){ q.render(q); return; }
+  let body = `<div class="card"><div class="q">${q.html}</div>`;
+  if (q.typ === "mc") body += `<div class="opts ${q.optionen.length === 2 || q.zwei ? "two" : ""}">${q.optionen.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  if (q.typ === "input") body += `<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.zahl ? 'inputmode="numeric"' : ""} placeholder="${esc(q.platzhalter || "Antwort …")}"><button class="act" id="go">Prüfen</button>`;
+  body += `<div class="fb" id="fb"></div><div id="ex"></div></div>`;
+  $("#app").innerHTML = hud() + body;
+  if (q.sprechen) setTimeout(() => say(q.sprechen[0], q.sprechen[1]), 250);
+  if (q.typ === "mc") document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, ok = i === q.antwort;
+    document.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (j === q.antwort) x.classList.add("ok"); });
     if (!ok) b.classList.add("bad");
-    say(w.en); result(w, ok); if (ok) richtig++;
-    setTimeout(weiter, ok ? 900 : 1800);
+    bewerte(q, ok, q.optionen[q.antwort]);
   });
+  if (q.typ === "input"){
+    const inp = $("#ans"), go = $("#go"); let fertigGeprueft = false; inp.focus();
+    const prf = () => { if (fertigGeprueft){ weiter(); return; } if (!inp.value.trim()) return; fertigGeprueft = true;
+      const ok = q.akzeptiert(inp.value); inp.disabled = true; bewerte(q, ok, q.loesungText, inp.value); go.textContent = "Weiter ›"; };
+    go.onclick = prf; inp.onkeydown = e => { if (e.key === "Enter") prf(); };
+  }
+}
+function bewerte(q, ok, loesung, eingabe){
+  const fb = $("#fb");
+  if (ok){ runde.r++; sOk(); fb.className = "fb ok"; fb.innerHTML = pick(["✓ Super!","✓ Richtig!","✓ Klasse!","✓ Stark!","✓ Genau!"]); fixError(q.key); }
+  else { runde.f++; sBad(); fb.className = "fb bad";
+    fb.innerHTML = q.diff && eingabe ? `✗ Richtig ist: <div class="diff">${diffHtml(loesung, eingabe.trim())}</div><div class="muted" style="font-size:13px">rot = da war der Fehler</div>` : `✗ Richtig ist: ${esc(loesung)}`;
+    const sq = q.errQ || serial(q); if (sq) addError({key: q.key, fach: q.fach, q: sq}); }
+  if (q.erklaerung && (!ok || q.immerErklaeren)) $("#ex").innerHTML = `<div class="expl">💡 ${esc(q.erklaerung)}</div>`;
+  if (q.nachher) q.nachher(ok);
+  if (q.sprechNachher) say(q.sprechNachher[0], q.sprechNachher[1]);
+  stat(q.fach, ok); addXp(ok ? (q.xp || 10) : 2, q.fach);
+  if (q.typ === "mc"){ setTimeout(weiter, ok ? (runde.zeit ? 450 : 900) : (q.erklaerung ? 2600 : 1700)); }
+  else if (runde.zeit && ok) setTimeout(weiter, 400);
+}
+function weiter(){ runde.i++; if (runde.zeit && runde.i >= runde.fragen.length) runde.fragen.push(...runde.mehr()); zeige(); }
+function fertig(){
+  stopTimer();
+  const {r, f} = runde, n = r + f, q = n ? r / n : 0, sterne = q >= .9 ? 3 : q >= .7 ? 2 : q >= .4 ? 1 : 0;
+  const min = Math.round((Date.now() - runde.start) / 60000); st.minutes[today()] = (st.minutes[today()] || 0) + Math.max(1, min);
+  if (sterne === 3){ confetti(); sWin(); }
+  if (runde.nachRunde) runde.nachRunde(q);
+  addXp(sterne * 5, null);
+  $("#app").innerHTML = `<div class="card done"><div class="emo">${sterne === 3 ? "🏆" : sterne === 2 ? "🌟" : sterne === 1 ? "💪" : "🌱"}</div>
+    <div class="stars">${"⭐".repeat(sterne)}${"☆".repeat(3 - sterne)}</div>
+    <div class="mid">${r} von ${n} richtig${runde.zeit ? " in " + runde.zeit + " Sekunden" : ""}</div>
+    <div class="muted" style="margin-top:6px">${sterne === 3 ? "Wow, perfekt!" : sterne === 2 ? "Sehr gut! Fast perfekt." : sterne === 1 ? "Gut gemacht – Fehler kommen im Fehler-Training wieder." : "Nicht aufgeben – Übung macht die Meisterin!"}</div>
+    <div class="row2"><button class="act gray" onclick="${runde.zurueck}">Zurück</button><button class="act" onclick="nochmal()">Nochmal ↻</button></div></div>`;
+}
+let letztesSpiel = null;
+function nochmal(){ if (letztesSpiel) letztesSpiel(); else home(); }
+function diffHtml(soll, ist){ let o = ""; for (let i = 0; i < soll.length; i++){ const ok = ist[i] && ist[i].toLowerCase() === soll[i].toLowerCase(); o += ok ? esc(soll[i]) : `<span class="x">${esc(soll[i])}</span>`; } return o; }
+/* Fehler speicherbar machen (nur einfache Fragetypen) */
+function serial(q){ return q.typ === "mc" ? {typ:"mc", html:q.html, optionen:q.optionen, antwort:q.antwort, erklaerung:q.erklaerung, fach:q.fach}
+  : q.typ === "input" ? {typ:"input", html:q.html, loesungText:q.loesungText, akz:q.akzListe || [q.loesungText], modus:q.akzModus || "text", fach:q.fach, zahl:q.zahl, erklaerung:q.erklaerung, diff:q.diff, sprechen:q.sprechen} : null; }
+function deserial(e){ const s = e.q; if (!s) return null;
+  const q = Object.assign({}, s, {key: e.key, fach: e.fach || s.fach, sprechen: s.sprechen});
+  if (s.typ === "mc") q.optionen = shuffleKeep(q); else q.akzeptiert = v => s.akz.some(a => s.modus === "zahl" ? onlyNum(v) === onlyNum(a) : normTxt(v, s.modus) === normTxt(a, s.modus));
+  return q; }
+function shuffleKeep(q){ const r = shuffle(q.optionen.map((o, i) => ({o, ok: i === q.antwort}))); q.antwort = r.findIndex(x => x.ok); return r.map(x => x.o); }
+const normTxt = (s, m) => { s = String(s).trim().replace(/[’`´]/g, "'").replace(/\s+/g, " "); if (m === "en") s = s.toLowerCase().replace(/^(to|the|a|an) /, "").replace(/[.!?]$/, ""); return s; };
+
+/* ===================================================================== ENGLISCH */
+const INTERVAL = [0, 1, 2, 4, 8, 16];
+function vcard(w){ return st.cards[w.en] || (st.cards[w.en] = {box: 0, due: today()}); }
+function leitner(w, ok){ const c = vcard(w); c.box = ok ? Math.min(5, c.box + 1) : 1; c.due = addDays(today(), ok ? INTERVAL[c.box] : 0); }
+function vPool(n = 12){ const t = today(); let p = D.vokabeln.filter(w => vcard(w).due <= t);
+  if (p.length < n) p = p.concat(shuffle(D.vokabeln.filter(w => !p.includes(w))).sort((a, b) => vcard(a).box - vcard(b).box).slice(0, n - p.length));
+  return shuffle(p).slice(0, n); }
+const neueWoerter = () => { const max = D.vokabeln.reduce((m, w) => w.d > m ? w.d : m, ""); return D.vokabeln.filter(w => w.d === max); };
+const ek = w => "en:" + w.en;
+function enKarte(w){
+  return {fach:"en", key: ek(w), typ:"custom", render(q){
+    $("#app").innerHTML = hud() + `<div class="card q" id="fc" style="min-height:300px;cursor:pointer"><div class="emo">${esc(w.emoji || "🔤")}</div><div class="big">${esc(w.de)}</div><div class="muted" style="margin-top:12px">Sag es laut auf Englisch – dann tippen zum Umdrehen</div></div>`;
+    $("#fc").onclick = () => { $("#fc").onclick = null;
+      $("#fc").innerHTML = `<div class="emo">${esc(w.emoji || "🔤")}</div><div class="big">${esc(w.en)}</div><div class="muted">${esc(w.de)}</div>${w.satz ? `<div style="margin-top:8px;font-style:italic">${esc(w.satz)}</div>` : ""}<button class="spk" onclick="event.stopPropagation();say(${esc(JSON.stringify(w.en))})">🔊 Anhören</button>`;
+      say(w.en);
+      $("#app").insertAdjacentHTML("beforeend", `<div class="row2"><button class="act bad" id="no">✗ Wusste ich nicht</button><button class="act ok" id="yes">✓ Gewusst</button></div><div id="fb"></div><div id="ex"></div>`);
+      $("#no").onclick = () => { leitner(w, false); runde.f++; stat("en", false); addError({key: ek(w), fach:"en", q: serial(enSchreib(w))}); addXp(2, "en"); weiter(); };
+      $("#yes").onclick = () => { leitner(w, true); runde.r++; stat("en", true); sOk(); addXp(8, "en"); weiter(); };
+    }; }};
+}
+function enSchreib(w, hoeren){
+  return {fach:"en", key: ek(w), typ:"input", diff:true, akzModus:"en", akzListe:[w.en],
+    html: hoeren ? `<div class="emo">🎧</div><button class="spk" onclick="say(${esc(JSON.stringify(w.en))})">🔊 Nochmal hören</button><div class="muted" style="margin-top:8px">Schreib das englische Wort</div>`
+                 : `<div class="emo">${esc(w.emoji || "🔤")}</div><div class="big">${esc(w.de)}</div><div class="muted">auf Englisch schreiben</div>`,
+    sprechen: hoeren ? [w.en, "en-GB"] : null, loesungText: w.en, platzhalter: "auf Englisch …",
+    akzeptiert: v => normTxt(v, "en") === normTxt(w.en, "en"), nachher: ok => { leitner(w, ok); if (!ok || hoeren) say(w.en); }, xp: 12};
+}
+function enMc(w, richtung){
+  const andere = shuffle(D.vokabeln.filter(x => x.en !== w.en)).slice(0, 3);
+  const deZuEn = richtung !== "en";
+  const opts = shuffle([w, ...andere]);
+  return {fach:"en", key: ek(w), typ:"mc", html: `<div class="emo">${esc(w.emoji || "🔤")}</div><div class="big">${esc(deZuEn ? w.de : w.en)}</div>`,
+    optionen: opts.map(o => deZuEn ? o.en : o.de), antwort: opts.indexOf(w), nachher: ok => leitner(w, ok), sprechNachher: [w.en, "en-GB"]};
+}
+function enSalat(w){
+  const wort = w.en.replace(/^(to|the|a|an) /i, ""), buchst = shuffle([...wort.replace(/ /g, "␣")]);
+  return {fach:"en", key: ek(w), typ:"custom", render(q){
+    let gelegt = [];
+    const draw = () => {
+      $("#app").innerHTML = hud() + `<div class="card"><div class="q" style="min-height:110px"><div class="emo">${esc(w.emoji || "🔤")}</div><div class="mid">${esc(w.de)}</div></div>
+        <div class="slot">${gelegt.map((i, k) => `<button class="lt" data-k="${k}">${esc(buchst[i])}</button>`).join("") || '<span class="muted" style="font-size:15px">Tippe die Buchstaben in der richtigen Reihenfolge</span>'}</div>
+        <div class="tiles">${buchst.map((b, i) => `<button class="lt ${gelegt.includes(i) ? "used" : ""}" data-i="${i}" ${gelegt.includes(i) ? "disabled" : ""}>${esc(b)}</button>`).join("")}</div>
+        <div class="fb" id="fb"></div><div id="ex"></div></div>`;
+      document.querySelectorAll(".tiles .lt").forEach(b => b.onclick = () => { gelegt.push(+b.dataset.i); if (gelegt.length === buchst.length) pruef(); else draw(); });
+      document.querySelectorAll(".slot .lt").forEach(b => b.onclick = () => { gelegt.splice(+b.dataset.k, 1); draw(); });
+    };
+    const pruef = () => { draw(); const v = gelegt.map(i => buchst[i]).join("").replace(/␣/g, " "); const ok = v.toLowerCase() === wort.toLowerCase();
+      leitner(w, ok); bewerte({...q, typ:"custom", diff:false, sprechNachher:[w.en, "en-GB"], errQ: serial(enSchreib(w))}, ok, wort); setTimeout(weiter, ok ? 1100 : 2200); };
+    draw(); }};
+}
+function enSatz(w){
+  const woerter = String(w.satz || "").replace(/[.!?]$/, "").split(/\s+/).filter(Boolean);
+  if (woerter.length < 3 || woerter.length > 12) return enMc(w);
+  const teile = shuffle(woerter.map((t, i) => ({t, i})));
+  return {fach:"en", key: "satz:" + w.en, typ:"custom", render(q){
+    let gelegt = [];
+    const draw = () => {
+      $("#app").innerHTML = hud() + `<div class="card"><div class="q" style="min-height:90px"><div class="emo" style="font-size:42px">${esc(w.emoji || "🧱")}</div><div class="muted">Baue einen richtigen englischen Satz mit <b>${esc(w.en)}</b> (${esc(w.de)})</div></div>
+        <div class="slot">${gelegt.map((k, j) => `<button class="lt" data-j="${j}">${esc(teile[k].t)}</button>`).join("") || '<span class="muted" style="font-size:15px">Tippe die Wörter nacheinander an</span>'}</div>
+        <div class="tiles">${teile.map((x, k) => `<button class="lt ${gelegt.includes(k) ? "used" : ""}" data-k="${k}" ${gelegt.includes(k) ? "disabled" : ""}>${esc(x.t)}</button>`).join("")}</div>
+        <div class="fb" id="fb"></div><div id="ex"></div></div>`;
+      document.querySelectorAll(".tiles .lt").forEach(b => b.onclick = () => { gelegt.push(+b.dataset.k); if (gelegt.length === teile.length) pruef(); else draw(); });
+      document.querySelectorAll(".slot .lt").forEach(b => b.onclick = () => { gelegt.splice(+b.dataset.j, 1); draw(); });
+    };
+    const pruef = () => { draw(); const v = gelegt.map(k => teile[k].t).join(" "); const soll = woerter.join(" "); const ok = v.toLowerCase() === soll.toLowerCase();
+      bewerte({...q, xp: 15, sprechNachher:[w.satz, "en-GB"], errQ: serial(enMc(w))}, ok, w.satz); setTimeout(weiter, ok ? 1500 : 3000); };
+    draw(); }};
+}
+function paareSpiel(){
+  letztesSpiel = paareSpiel;
+  const ws = vPool(10).slice(0, 5); if (ws.length < 3){ starteRunde("", "en", []); return; }
+  let links = shuffle(ws.map(w => ({w, t: w.en, s: "en"}))), rechts = shuffle(ws.map(w => ({w, t: w.de, s: "de"})));
+  let sel = null, gefunden = 0, fehler = 0; const start = Date.now();
+  runde = {titel:"Paare", fach:"en", fragen:[], i:0, r:0, f:0, zeit:0, zurueck:"menu('en')", start};
+  const draw = () => {
+    $("#app").innerHTML = `<div class="hud"><button class="back" onclick="menu('en')">✕</button><div class="prog"><i style="width:${gefunden / ws.length * 100}%"></i></div><span class="timer" id="tm">⏱ 0</span></div>
+    <div class="card"><div class="muted" style="text-align:center;margin-bottom:8px">Finde die Paare: Englisch ↔ Deutsch</div><div class="match">
+    ${links.map((x, i) => `<button data-s="l" data-i="${i}" class="${x.weg ? "gone" : ""}">${esc(x.t)}</button><button data-s="r" data-i="${i}" class="${rechts[i].weg ? "gone" : ""}">${esc(rechts[i].t)}</button>`).join("")}</div></div>`;
+    document.querySelectorAll(".match button").forEach(b => b.onclick = () => {
+      const seite = b.dataset.s, i = +b.dataset.i, x = seite === "l" ? links[i] : rechts[i];
+      if (!sel || sel.seite === seite){ document.querySelectorAll(".match button.sel").forEach(e => e.classList.remove("sel")); sel = {seite, i, x, b}; b.classList.add("sel"); if (seite === "l") say(x.t); return; }
+      if (sel.x.w === x.w){ sOk(); x.weg = sel.x.weg = true; gefunden++; stat("en", true); leitner(x.w, true); addXp(6, "en"); sel = null;
+        if (gefunden === ws.length){ stopTimer(); const sek = Math.round((Date.now() - start) / 1000); runde.r = ws.length; runde.f = fehler; confetti(); sWin(); addXp(10, null);
+          $("#app").innerHTML = `<div class="card done"><div class="emo">🧩</div><div class="mid">Alle Paare in ${sek} Sekunden!</div><div class="muted">${fehler} Fehlversuche</div><div class="row2"><button class="act gray" onclick="menu('en')">Zurück</button><button class="act" onclick="paareSpiel()">Nochmal ↻</button></div></div>`; }
+        else draw(); }
+      else { sBad(); fehler++; stat("en", false); addError({key: ek(sel.x.w), fach:"en", q: serial(enMc(sel.x.w))}); b.classList.add("wrong"); sel.b.classList.add("wrong"); const a = sel.b; sel = null; setTimeout(() => { b.classList.remove("wrong"); a.classList.remove("wrong", "sel"); }, 500); }
+    });
+  };
+  stopTimer(); timerId = setInterval(() => { const el = $("#tm"); if (el) el.textContent = "⏱ " + Math.round((Date.now() - start) / 1000); }, 500);
+  draw();
+}
+function enListe(){
+  const ws = [...D.vokabeln].sort((a, b) => b.d.localeCompare(a.d));
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="menu('en')">‹ Englisch</button><b>${ws.length} Wörter</b><span></span></div><div class="card">
+  ${ws.map(w => { const c = vcard(w); return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)"><span style="font-size:26px;width:34px;text-align:center">${esc(w.emoji || "🔤")}</span>
+    <span style="flex:1"><b>${esc(w.en)}</b><br><span class="muted">${esc(w.de)}</span></span><span class="muted" style="font-size:12px">${c.box >= 4 ? "⭐ sicher" : c.box ? "Fach " + c.box : "neu"}</span>
+    <button class="spk" style="margin:0;padding:6px 10px" onclick="say(${esc(JSON.stringify(w.en))})">🔊</button></div>`; }).join("")}</div>`;
 }
 
-/* ---------- Liste */
-function liste(){
-  const sorted = [...words].sort((a, b) => b.d.localeCompare(a.d));
-  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Zurück</button><b>Alle Wörter</b><span></span></div>
-  <div class="box list">${sorted.map(w => { const c = card(w);
-    return `<div class="it"><div class="e">${esc(w.emoji || "🔤")}</div><div class="t"><b>${esc(w.en)}</b><br><span class="sub">${esc(w.de)}</span></div>
-      <span class="lv">${c.box >= 4 ? "⭐ sicher" : c.box ? "Fach " + c.box : "neu"}</span>
-      <button class="speak" style="margin:0" onclick="say(${esc(JSON.stringify(w.en))})">🔊</button></div>`; }).join("")}</div>`;
+/* ===================================================================== DEUTSCH */
+const dk = w => "de:" + w.wort;
+function deDiktat(w){
+  return {fach:"de", key: dk(w), typ:"input", diff:true, akzModus:"text", akzListe:[w.wort],
+    html:`<div class="emo">🎧</div><button class="spk" onclick="say(${esc(JSON.stringify(w.wort))},'de-DE')">🔊 Nochmal hören</button><div class="muted" style="margin-top:8px">Schreib das Wort richtig – Groß/klein beachten!</div>`,
+    sprechen:[w.wort, "de-DE"], loesungText: w.wort, platzhalter:"Wort schreiben …", erklaerung: w.regel,
+    akzeptiert: v => v.trim() === w.wort, xp: 14};
+}
+function deRichtig(w){
+  const opts = shuffle([w.wort, ...(w.falsch || []).slice(0, 2)]);
+  return {fach:"de", key: dk(w), typ:"mc", html:`<div class="muted">Welches Wort ist richtig geschrieben?</div>`, optionen: opts, antwort: opts.indexOf(w.wort), erklaerung: w.regel, immerErklaeren: true};
+}
+function deLuecke(w){
+  const l = w.luecke; if (!l || !l.anzeige || !(l.optionen || []).length) return deRichtig(w);
+  const opts = shuffle(l.optionen);
+  return {fach:"de", key: dk(w), typ:"mc", zwei: opts.length <= 4, html:`<div class="muted">Welche Buchstaben fehlen?</div><div class="big" style="letter-spacing:2px">${esc(l.anzeige).replace("__", '<span style="color:var(--de)">__</span>')}</div>`,
+    optionen: opts, antwort: opts.indexOf(l.loesung), erklaerung: (w.regel ? w.regel + " → " : "") + w.wort, immerErklaeren: true};
+}
+const ARTEN = [["Nomen","#2563EB"],["Verb","#E11D48"],["Adjektiv","#059669"]];
+function deWortart(x){
+  return {fach:"de", key: "wa:" + x.wort, typ:"custom", render(q){
+    $("#app").innerHTML = hud() + `<div class="card"><div class="q"><div class="muted">Welche Wortart ist das?</div><div class="big">${esc(x.wort)}</div></div>
+      <div class="sortbox">${ARTEN.map(([a, c]) => `<button style="background:${c}" data-a="${a}">${a}</button>`).join("")}</div><div class="fb" id="fb"></div><div id="ex"></div></div>`;
+    document.querySelectorAll(".sortbox button").forEach(b => b.onclick = () => { document.querySelectorAll(".sortbox button").forEach(e => e.disabled = true);
+      const ok = b.dataset.a === x.art;
+      bewerte({...q, typ:"mc", optionen: ARTEN.map(a => a[0]), antwort: ARTEN.findIndex(a => a[0] === x.art), html: `<div class="muted">Welche Wortart?</div><div class="big">${esc(x.wort)}</div>`,
+        erklaerung: x.art === "Nomen" ? "Nomen schreibt man groß – man kann 'der/die/das' davorsetzen." : x.art === "Verb" ? "Verben sagen, was jemand tut – man kann 'ich …' davorsetzen." : "Adjektive sagen, wie etwas ist – 'das … Haus'."}, ok, x.art);
+      }); }};
+}
+function deListe(){
+  const ws = [...D.woerter];
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="menu('de')">‹ Deutsch</button><b>Merkwörter</b><span></span></div><div class="card">
+  ${ws.map(w => `<div style="padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center"><span style="flex:1"><b style="font-size:18px">${esc(w.wort)}</b><br><span class="muted">${esc(w.regel || "")}</span></span>
+    <button class="spk" style="margin:0;padding:6px 10px" onclick="say(${esc(JSON.stringify(w.wort))},'de-DE')">🔊</button></div>`).join("")}</div>`;
+}
+const dePool = n => shuffle(D.woerter).slice(0, n);
+
+/* ===================================================================== MATHE (Generatoren – immer richtig) */
+const MATHE_NAMEN = {plusminus:"Kopfrechnen", einmaleins:"Einmaleins", runden:"Runden", stellenwert:"Stellenwerte", abstand:"Abstände", vergleichen:"Zahlen vergleichen",
+  schriftlich:"Schriftlich rechnen", klammern:"Klammer-Regeln", laengen:"Längen", gewichte:"Gewichte", geld:"Geld", uhr:"Uhrzeit", zeitspanne:"Zeitspannen", zstrahl:"Zahlenstrahl", grosse_zahlen:"Große Zahlen"};
+const lv = t => Math.max(1, Math.min(5, st.mlevel[t] || 1));
+function zahlQ(t, html, ergebnis, erklaerung, extra = {}){
+  return Object.assign({fach:"ma", key:"ma:" + t + ":" + html.replace(/<[^>]+>/g, ""), typ:"input", zahl:true, akzModus:"zahl", akzListe:[String(ergebnis)],
+    html, loesungText: fmt(ergebnis), erklaerung, akzeptiert: v => onlyNum(v) === String(ergebnis), platzhalter:"Zahl …", xp: 10 + lv(t) * 2}, extra);
+}
+const G = {
+  plusminus(){ const l = lv("plusminus"), m = [0, 50, 100, 1000, 10000, 100000][l];
+    if (Math.random() < .5){ const a = R(m / 10, m), b = R(m / 20, m); return zahlQ("plusminus", `<div class="big">${fmt(a)} + ${fmt(b)} = ?</div>`, a + b, `${fmt(a)} + ${fmt(b)} = ${fmt(a + b)}`); }
+    const a = R(m / 5, m * 2), b = R(m / 20, a); return zahlQ("plusminus", `<div class="big">${fmt(a)} − ${fmt(b)} = ?</div>`, a - b, `${fmt(a)} − ${fmt(b)} = ${fmt(a - b)}`); },
+  einmaleins(){ const l = lv("einmaleins"), a = R(2, l >= 3 ? 12 : 10), b = R(2, l >= 4 ? 20 : 10);
+    if (l >= 2 && Math.random() < .45){ const p = a * b; return zahlQ("einmaleins", `<div class="big">${fmt(p)} : ${a} = ?</div>`, b, `${a} · ${b} = ${p}, also ${p} : ${a} = ${b}`); }
+    return zahlQ("einmaleins", `<div class="big">${a} · ${b} = ?</div>`, a * b, `${a} · ${b} = ${a * b}`); },
+  runden(){ const l = lv("runden"), stellen = [[10,"Zehner"],[100,"Hunderter"],[1000,"Tausender"],[10000,"Zehntausender"],[100000,"Hunderttausender"]];
+    const [s, name] = pick(stellen.slice(0, Math.min(stellen.length, l + 1))), n = R(s * 1.2, s * (l >= 3 ? 999 : 99)), e = Math.round(n / s) * s;
+    const ziffer = Math.floor(n % s / (s / 10));
+    return zahlQ("runden", `<div class="muted">Runde auf ${name}</div><div class="big">${fmt(n)}</div>`, e, `Schau auf die Ziffer rechts von der ${name}stelle: ${ziffer} → ${ziffer >= 5 ? "aufrunden" : "abrunden"}. Ergebnis: ${fmt(e)}`); },
+  stellenwert(){ const l = lv("stellenwert"), stellen = ["Einer","Zehner","Hunderter","Tausender","Zehntausender","Hunderttausender","Millionen"];
+    const len = Math.min(7, 3 + l), n = R(10 ** (len - 1), 10 ** len - 1); let pos = R(0, len - 1); while (Math.floor(n / 10 ** pos) % 10 === 0) pos = R(0, len - 1); const d = Math.floor(n / 10 ** pos) % 10;
+    if (Math.random() < .5) return zahlQ("stellenwert", `<div class="muted">Welche Ziffer steht an der <b>${stellen[pos]}</b>stelle?</div><div class="big">${fmt(n)}</div>`, d, `Von rechts: Einer, Zehner, Hunderter, … – an der ${stellen[pos]}stelle steht ${d}.`);
+    const opts = shuffle([d * 10 ** pos, d * 10 ** Math.max(0, pos - 1), d * 10 ** Math.min(6, pos + 1), d]).filter((v, i, a) => a.indexOf(v) === i);
+    const fopts = opts.map(fmt);
+    return {fach:"ma", key:"ma:sw:" + n + pos, typ:"mc", html:`<div class="muted">Welchen Wert hat die Ziffer <b>${d}</b> an der ${stellen[pos]}stelle?</div><div class="big">${fmt(n)}</div>`, optionen: fopts, antwort: opts.indexOf(d * 10 ** pos), erklaerung:`${d} ${stellen[pos]} = ${fmt(d * 10 ** pos)}`, xp: 12};
+    },
+  abstand(){ const l = lv("abstand"), m = [0, 100, 1000, 10000, 100000, 1000000][l], a = R(0, m), b = R(0, m);
+    return zahlQ("abstand", `<div class="muted">Wie groß ist der Abstand zwischen</div><div class="big">${fmt(a)} und ${fmt(b)}?</div>`, Math.abs(a - b), `Größere minus kleinere Zahl: ${fmt(Math.max(a, b))} − ${fmt(Math.min(a, b))} = ${fmt(Math.abs(a - b))}`); },
+  vergleichen(){ const l = lv("vergleichen"), len = 3 + l; let a = R(10 ** (len - 1), 10 ** len - 1), b;
+    const r = Math.random(); if (r < .15) b = a; else { const s = String(a).split(""); const i = R(1, s.length - 1); s[i] = String((+s[i] + R(1, 9)) % 10); b = +s.join(""); if (Math.random() < .3) b = +String(b).slice(0, -1); }
+    const zeichen = a > b ? ">" : a < b ? "<" : "=";
+    return {fach:"ma", key:"ma:vg:" + a + "_" + b, typ:"mc", html:`<div class="muted">Welches Zeichen passt?</div><div class="mid">${fmt(a)} &nbsp;☐&nbsp; ${fmt(b)}</div>`, optionen:["<", "=", ">"], antwort: ["<","=",">"].indexOf(zeichen),
+      erklaerung:"Erst die Stellen zählen, dann von links Ziffer für Ziffer vergleichen.", xp: 10}; },
+  schriftlich(){ const l = lv("schriftlich"), m = [0, 1000, 10000, 100000, 1000000, 1000000][l], plus = Math.random() < .5;
+    let a = R(m / 10, m), b = R(m / 10, m); if (!plus && b > a) [a, b] = [b, a]; const e = plus ? a + b : a - b, w = fmt(Math.max(a, b, e)).length;
+    const zeileA = "  " + fmt(a).padStart(w), zeileB = (plus ? "+ " : "− ") + fmt(b).padStart(w);
+    return zahlQ("schriftlich", `<div class="muted">Rechne schriftlich (Papier erlaubt!)</div><div class="colsum" style="white-space:pre">${zeileA}<br>${zeileB}<div class="ln"> </div></div>`, e,
+      `Stellengerecht untereinander, von rechts rechnen, Übertrag notieren: ${fmt(a)} ${plus ? "+" : "−"} ${fmt(b)} = ${fmt(e)}`, {xp: 20}); },
+  klammern(){ const l = lv("klammern"), a = R(2, 12), b = R(2, 12), c = R(2, l >= 3 ? 12 : 9), typ = R(0, 3);
+    if (typ === 0) return zahlQ("klammern", `<div class="big">(${a} + ${b}) · ${c} = ?</div>`, (a + b) * c, `Klammer zuerst: ${a + b} · ${c} = ${(a + b) * c}`);
+    if (typ === 1) return zahlQ("klammern", `<div class="big">${a} + ${b} · ${c} = ?</div>`, a + b * c, `Punkt vor Strich: ${b} · ${c} = ${b * c}, dann ${a} + ${b * c} = ${a + b * c}`);
+    if (typ === 2){ const d2 = R(1, a * c - 1); return zahlQ("klammern", `<div class="big">${a} · ${c} − ${d2} = ?</div>`, a * c - d2, `Punkt vor Strich: ${a} · ${c} = ${a * c}, dann ${a * c} − ${d2} = ${a * c - d2}`); }
+    const x = a * c; return zahlQ("klammern", `<div class="big">${x} : ${c} + ${b} = ?</div>`, a + b, `Punkt vor Strich: ${x} : ${c} = ${a}, dann ${a} + ${b} = ${a + b}`); },
+  laengen(){ const t = R(0, 3);
+    if (t === 0){ const m = R(1, 9), cm = R(1, 99); return zahlQ("laengen", `<div class="big">${m} m ${cm} cm = ? cm</div>`, m * 100 + cm, `1 m = 100 cm → ${m * 100} + ${cm} = ${m * 100 + cm} cm`); }
+    if (t === 1){ const km = R(1, 9), m = R(1, 999); return zahlQ("laengen", `<div class="big">${km} km ${m} m = ? m</div>`, km * 1000 + m, `1 km = 1 000 m → ${fmt(km * 1000)} + ${m} = ${fmt(km * 1000 + m)} m`); }
+    if (t === 2){ const cm = R(1, 50), mm = R(1, 9); return zahlQ("laengen", `<div class="big">${cm} cm ${mm} mm = ? mm</div>`, cm * 10 + mm, `1 cm = 10 mm → ${cm * 10} + ${mm} = ${cm * 10 + mm} mm`); }
+    const cm = R(1, 9) * 100; return zahlQ("laengen", `<div class="big">${fmt(cm)} cm = ? m</div>`, cm / 100, `100 cm = 1 m → ${fmt(cm)} : 100 = ${cm / 100} m`); },
+  gewichte(){ const t = R(0, 2);
+    if (t === 0){ const kg = R(1, 9), g = R(1, 999); return zahlQ("gewichte", `<div class="big">${kg} kg ${g} g = ? g</div>`, kg * 1000 + g, `1 kg = 1 000 g → ${fmt(kg * 1000 + g)} g`); }
+    if (t === 1){ const t2 = R(1, 9), kg = R(1, 999); return zahlQ("gewichte", `<div class="big">${t2} t ${kg} kg = ? kg</div>`, t2 * 1000 + kg, `1 t = 1 000 kg → ${fmt(t2 * 1000 + kg)} kg`); }
+    const g = R(1, 9) * 1000; return zahlQ("gewichte", `<div class="big">${fmt(g)} g = ? kg</div>`, g / 1000, `1 000 g = 1 kg → ${g / 1000} kg`); },
+  geld(){ const t = R(0, 2), e = R(1, 20), c = R(1, 99);
+    if (t === 0) return zahlQ("geld", `<div class="big">${e},${String(c).padStart(2, "0")} € = ? ct</div>`, e * 100 + c, `1 € = 100 ct → ${e * 100} + ${c} = ${e * 100 + c} ct`);
+    if (t === 1){ const a = R(1, 9) * 50 + R(0, 4) * 10, b = R(1, 9) * 50; return zahlQ("geld", `<div class="muted">Du hast 20 €. Du kaufst etwas für ${(a / 100).toFixed(2).replace(".", ",")} € und für ${(b / 100).toFixed(2).replace(".", ",")} €.</div><div class="mid">Wie viel Cent bekommst du zurück?</div>`, 2000 - a - b, `2 000 ct − ${a} ct − ${b} ct = ${2000 - a - b} ct`); }
+    const p = R(2, 9), stk = R(2, 6); return zahlQ("geld", `<div class="mid">${stk} Hefte kosten je ${p} €. Wie viel € zahlst du?</div>`, p * stk, `${stk} · ${p} € = ${p * stk} €`); },
+  uhr(){ const h = R(1, 12), m = pick([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]);
+    const t = (hh, mm) => `${hh}:${String(mm).padStart(2, "0")}`;
+    const richtig = t(h, m), falsch = new Set();
+    let guard = 0; while (falsch.size < 3 && guard++ < 200){ const v = t(pick([h, h % 12 + 1, (h + 10) % 12 + 1, m / 5 || 12]), pick([m, (m + 30) % 60, h * 5 % 60, (60 - m) % 60])); if (v !== richtig) falsch.add(v); }
+    const opts = shuffle([richtig, ...falsch]);
+    return {fach:"ma", key:"ma:uhr:" + richtig, typ:"mc", zwei:true, html:`<div class="muted">Wie spät ist es?</div>${uhrSvg(h, m)}`, optionen: opts, antwort: opts.indexOf(richtig),
+      erklaerung:"Kurzer Zeiger = Stunden, langer Zeiger = Minuten (jeder Strich bei einer Zahl = 5 Minuten).", xp: 12}; },
+  zeitspanne(){ const h1 = R(7, 15), m1 = pick([0, 10, 15, 20, 30, 40, 45, 50]), dauer = R(2, 26) * 5 + (lv("zeitspanne") >= 3 ? R(0, 2) * 60 : 0);
+    const end = h1 * 60 + m1 + dauer, t = x => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`;
+    return zahlQ("zeitspanne", `<div class="mid">Von ${t(h1 * 60 + m1)} Uhr bis ${t(end)} Uhr.</div><div class="muted">Wie viele Minuten sind das?</div>`, dauer, `Rechne in Schritten bis zur vollen Stunde, dann weiter: zusammen ${dauer} Minuten.`); },
+  grosse_zahlen(){ const n = R(1000, 9999999), wort = zahlWort(n), opts = shuffle([n, n + 10 ** R(1, 3), Math.floor(n / 10), n * 10].filter((v, i, a) => v > 0 && a.indexOf(v) === i)).slice(0, 4);
+    if (!opts.includes(n)) opts[0] = n;
+    return {fach:"ma", key:"ma:gz:" + n, typ:"mc", html:`<div class="muted">Welche Zahl ist das?</div><div class="mid">${esc(wort)}</div>`, optionen: opts.map(fmt), antwort: opts.indexOf(n), erklaerung: wort + " = " + fmt(n), xp: 12}; }
+};
+function zahlWort(n){ const e = ["","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"],
+  z = ["","","zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"];
+  const bis999 = x => { let s = ""; if (x >= 100){ s += (Math.floor(x / 100) === 1 ? "ein" : e[Math.floor(x / 100)]) + "hundert"; x %= 100; }
+    if (x >= 20){ const ei = x % 10; s += (ei ? (ei === 1 ? "ein" : e[ei]) + "und" : "") + z[Math.floor(x / 10)]; } else if (x > 0) s += e[x]; return s; };
+  const mio = Math.floor(n / 1e6), tsd = Math.floor(n / 1000) % 1000, rest = n % 1000; let s = "";
+  if (mio) s += (mio === 1 ? "eine Million " : bis999(mio) + " Millionen ");
+  if (tsd) s += (tsd === 1 ? "ein" : bis999(tsd)) + "tausend";
+  s += bis999(rest); return s.trim(); }
+function uhrSvg(h, m){ let s = '<svg width="170" height="170" viewBox="0 0 140 140" style="margin-top:8px"><circle cx="70" cy="70" r="64" fill="#fff" stroke="#1f2937" stroke-width="3"/>';
+  for (let i = 0; i < 60; i++){ const w = i * 6 * Math.PI / 180, r1 = i % 5 ? 58 : 53; s += `<line x1="${70 + r1 * Math.sin(w)}" y1="${70 - r1 * Math.cos(w)}" x2="${70 + 61 * Math.sin(w)}" y2="${70 - 61 * Math.cos(w)}" stroke="#1f2937" stroke-width="${i % 5 ? .8 : 2}"/>`; }
+  for (let z = 1; z <= 12; z++){ const w = z * 30 * Math.PI / 180; s += `<text x="${70 + 43 * Math.sin(w)}" y="${75 - 43 * Math.cos(w)}" font-size="13" text-anchor="middle">${z}</text>`; }
+  const wh = ((h % 12) + m / 60) * 30 * Math.PI / 180, wm = m * 6 * Math.PI / 180;
+  s += `<line x1="70" y1="70" x2="${70 + 30 * Math.sin(wh)}" y2="${70 - 30 * Math.cos(wh)}" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>`;
+  s += `<line x1="70" y1="70" x2="${70 + 50 * Math.sin(wm)}" y2="${70 - 50 * Math.cos(wm)}" stroke="#E11D48" stroke-width="3.5" stroke-linecap="round"/><circle cx="70" cy="70" r="4"/></svg>`; return s; }
+function zstrahlQ(){
+  const l = lv("zstrahl"), max = [0, 100, 1000, 10000, 100000, 1000000][l], schritt = max / 10, ziel = R(1, 19) * max / 20 + (l >= 3 ? R(0, 4) * max / 100 : 0);
+  return {fach:"ma", key:"ma:zs", typ:"custom", render(q){
+    const ticks = Array.from({length: 11}, (_, i) => `<div class="tk" style="left:${i * 10}%"></div>${i % 5 === 0 ? `<div class="lb" style="left:${i * 10}%">${fmt(i * schritt)}</div>` : ""}`).join("");
+    $("#app").innerHTML = hud() + `<div class="card"><div class="q" style="min-height:70px"><div class="muted">Schieb den Pfeil zu</div><div class="big">${fmt(ziel)}</div></div>
+      <div class="nl"><div class="axis"></div>${ticks}<div class="pin" id="pin" style="left:50%">🔻</div></div>
+      <input type="range" id="sl" min="0" max="${max}" step="${max / 200}" value="${max / 2}"><div class="muted" style="text-align:center" id="wert">${fmt(max / 2)}</div>
+      <button class="act" id="go">Fertig</button><div class="fb" id="fb"></div><div id="ex"></div></div>`;
+    const sl = $("#sl"); sl.oninput = () => { $("#pin").style.left = sl.value / max * 100 + "%"; $("#wert").textContent = "ungefähr " + fmt(Math.round(+sl.value)); };
+    $("#go").onclick = () => { $("#go").disabled = true; sl.disabled = true; const abw = Math.abs(+sl.value - ziel) / max, ok = abw <= .04;
+      $("#app .nl").insertAdjacentHTML("beforeend", `<div class="pin" style="left:${ziel / max * 100}%;top:26px">✅</div>`);
+      bewerte({...q, xp: ok ? 15 : 2, erklaerung: `Die Zahl ${fmt(ziel)} liegt bei ✅. Tipp: Ein großer Strich = ${fmt(schritt)}.`}, ok, fmt(ziel) + (ok ? "" : ` (du warst ${Math.round(abw * 100)} % daneben)`));
+      setTimeout(weiter, ok ? 1200 : 2800); }; }};
+}
+function maFrage(t){ if (t === "zstrahl") return zstrahlQ(); if (t === "groessen") return G[pick(["laengen","gewichte","geld"])](); if (t === "zeit") return G[pick(["uhr","zeitspanne"])](); return (G[t] || G.plusminus)(); }
+function maMix(n){ const schule = D.mathe_themen.filter(t => G[t] || t === "zstrahl"), alle = Object.keys(G).concat("zstrahl");
+  return Array.from({length: n}, (_, i) => maFrage(schule.length && i % 3 !== 2 ? pick(schule) : pick(alle))); }
+function anpassen(t){ return q => { const alt = lv(t); if (q >= .85 && alt < 5){ st.mlevel[t] = alt + 1; toast("📈 Mathe wird schwerer: Stufe " + (alt + 1)); } else if (q < .5 && alt > 1) st.mlevel[t] = alt - 1; save(); }; }
+
+/* ===================================================================== WISSENS-QUIZ */
+function quizHeute(){ const q = D.quiz || []; const max = q.reduce((m, x) => (x.d || "") > m ? x.d : m, ""); return q.filter(x => (x.d || "") === max); }
+function quizFrage(x, i){ const opts = x.antworten.map((t, k) => ({t, ok: k === x.richtig})), sh = shuffle(opts);
+  return {fach:"qz", key:"qz:" + x.frage, typ:"mc", html:`<div class="muted">${esc(x.fach || "Wissen")}</div><div class="mid">${esc(x.frage)}</div>`, optionen: sh.map(o => o.t), antwort: sh.findIndex(o => o.ok), erklaerung: x.erklaerung, immerErklaeren: true, xp: 12}; }
+function startQuiz(){
+  letztesSpiel = startQuiz;
+  let fr = quizHeute(); const alt = (D.quiz || []).filter(x => !fr.includes(x));
+  fr = shuffle(fr).concat(shuffle(alt).slice(0, Math.max(0, 8 - fr.length)));
+  starteRunde("Wissens-Quiz", "qz", fr.map(quizFrage));
 }
 
-(async () => { load(); words = (await fetchWords()).filter(w => w && w.en && w.de); home(); })();
+/* ===================================================================== FEHLER-TRAINING */
+function startFehler(){
+  letztesSpiel = startFehler;
+  const fr = shuffle(st.errors).slice(0, 12).map(deserial).filter(Boolean);
+  if (!fr.length){ $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button></div><div class="card done"><div class="emo">🎉</div><div class="mid">Keine offenen Fehler!</div><div class="muted">Alles, was du falsch machst, landet hier – bis es sitzt.</div></div>`; return; }
+  starteRunde("Fehler-Training", "fe", fr);
+}
+
+/* ===================================================================== Spiel-Start */
+function spiel(f, k){
+  letztesSpiel = () => spiel(f, k);
+  const back = `menu('${f}')`;
+  if (f === "en"){
+    if (k === "liste") return enListe();
+    if (k === "paare") return paareSpiel();
+    const pool = k === "neu" ? shuffle(neueWoerter()) : vPool(12);
+    const gen = {karten: enKarte, neu: enKarte, schreiben: w => enSchreib(w), hoeren: w => enSchreib(w, true), enquiz: w => enMc(w, Math.random() < .5 ? "de" : "en"),
+      salat: enSalat, satz: enSatz}[k];
+    if (k === "enblitz"){ starteRunde("Blitz", "en", shuffle(D.vokabeln).slice(0, 30).map(w => enMc(w)), {zeit: 60, zurueck: back}); runde.mehr = () => shuffle(D.vokabeln).slice(0, 20).map(w => enMc(w)); return; }
+    return starteRunde("Englisch", "en", (k === "satz" ? pool.filter(w => w.satz) : pool).map(gen), {zurueck: back});
+  }
+  if (f === "de"){
+    if (k === "deliste") return deListe();
+    if (k === "wortarten") return starteRunde("Wortarten", "de", shuffle(D.wortarten).slice(0, 12).map(deWortart), {zurueck: back});
+    if (k === "deblitz"){ starteRunde("Blitz", "de", dePool(30).map(deRichtig), {zeit: 60, zurueck: back}); runde.mehr = () => dePool(20).map(deRichtig); return; }
+    const gen = {diktat: deDiktat, richtig: deRichtig, luecke: deLuecke}[k];
+    return starteRunde("Deutsch", "de", dePool(10).map(gen), {zurueck: back});
+  }
+  if (f === "ma"){
+    if (k === "mablitz"){ const g = () => Array.from({length: 20}, () => pick([G.plusminus, G.einmaleins])()); starteRunde("Blitz", "ma", g(), {zeit: 60, zurueck: back}); runde.mehr = g; return; }
+    if (k === "mix") return starteRunde("Mathe", "ma", maMix(10), {zurueck: back});
+    const n = k === "schriftlich" ? 5 : k === "zstrahl" ? 6 : 10;
+    return starteRunde("Mathe", "ma", Array.from({length: n}, () => maFrage(k)), {zurueck: back, nachRunde: anpassen(k)});
+  }
+}
+
+/* ===================================================================== Album & Eltern */
+function album(){
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>🏅 Sticker-Album</b><span>${st.stickers.length}/${STICKER.length}</span></div>
+  <div class="note">Jeden Tag, an dem du die Tagesmission schaffst, bekommst du einen neuen Sticker. Kannst du alle sammeln?</div><div style="height:12px"></div>
+  <div class="album">${STICKER.map(s => { const h = st.stickers.find(x => x.s === s); return `<div class="st ${h ? "" : "locked"}" title="${h ? h.d : ""}">${h ? s : "?"}</div>`; }).join("")}</div>`;
+}
+function eltern(){
+  const tage = Array.from({length: 14}, (_, i) => addDays(today(), i - 13)), mx = Math.max(st.goal, ...tage.map(t => st.dayXp[t] || 0));
+  const name = {en:"Englisch", de:"Deutsch", ma:"Mathe", qz:"Wissens-Quiz", fe:"Fehler-Training"};
+  const zeilen = Object.entries(st.stats).map(([f, s]) => { const n = s.r + s.f, q = n ? Math.round(s.r / n * 100) : 0;
+    return `<tr><td>${name[f] || f}</td><td>${n} Aufgaben</td><td><b style="color:${q >= 80 ? "var(--ok)" : q >= 60 ? "var(--ma)" : "var(--bad)"}">${q} %</b> richtig</td></tr>`; }).join("");
+  const fehler = st.errors.filter(e => e.key.startsWith("en:") || e.key.startsWith("de:")).slice(-15).map(e => esc(e.key.slice(3))).join(" · ");
+  const minWoche = tage.slice(-7).reduce((s, t) => s + (st.minutes[t] || 0), 0);
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>👨‍👩‍👧 Für Eltern</b><span></span></div>
+  <div class="card"><b>Letzte 14 Tage (XP pro Tag)</b><div class="bars">${tage.map(t => `<div style="height:${(st.dayXp[t] || 0) / mx * 100}%;background:${(st.dayXp[t] || 0) >= st.goal ? "#10B981" : "#C4B5FD"}"><span>${t.slice(8)}</span></div>`).join("")}</div>
+    <div class="muted" style="margin-top:24px">Grün = Tagesziel erreicht · Übungszeit letzte 7 Tage: ca. ${minWoche} Minuten · Serie: ${st.streak} Tage</div></div>
+  <div style="height:12px"></div><div class="card"><b>Trefferquote nach Fach</b><table class="stat">${zeilen || "<tr><td>Noch keine Daten</td></tr>"}</table></div>
+  <div style="height:12px"></div><div class="card"><b>Offene Fehler (Wörter)</b><div class="muted" style="margin-top:6px">${fehler || "keine"}</div>
+    <div class="muted" style="margin-top:6px">Mathe-Stufen: ${Object.entries(st.mlevel).map(([t, l]) => esc(MATHE_NAMEN[t] || t) + " " + l).join(" · ") || "noch Stufe 1"}</div></div>
+  <div style="height:12px"></div><div class="card"><b>Tagesziel</b><div class="row2" style="margin-top:8px">${[40, 60, 100, 150].map(g => `<button class="act ${st.goal === g ? "" : "gray"}" style="padding:10px" onclick="st.goal=${g};save();eltern()">${g} XP</button>`).join("")}</div>
+    <div class="muted" style="margin-top:6px">60 XP ≈ 10–15 Minuten.</div></div>
+  <div class="muted" style="text-align:center;margin-top:14px;font-size:12px">Inhalte vom ${esc(D.stand || "–")} · Fortschritt wird nur auf diesem Handy gespeichert.</div>`;
+}
+
+/* ===================================================================== Start */
+(async () => { load(); await loadData(); home(); })();
 try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch(e){}
 </script>
 </body>
