@@ -774,14 +774,82 @@ function probeErgebnis(){
 
 
 /* ===================================================================== KATZE (Avatar) */
-const FARBEN = {orange:["#F4A340","#E07B24","Orange",0], grau:["#A3A9B5","#7A8190","Grau",40], schwarz:["#3B3B46","#24242C","Schwarz",40],
-  weiss:["#F7F3EE","#D9D2C8","Weiß",40], creme:["#F1D9B5","#D8B98C","Creme",40], getigert:["#F4A340","#B8601A","Getigert",60], lila:["#C4A3F0","#9A6FD8","Zauber-Lila",120]};
-const HG = {zimmer:["#FDF2F8","Kuschelzimmer",0,""], garten:["#DCFCE7","Garten",50,"🌳🌼"], strand:["#E0F2FE","Strand",60,"🏖️🐚"], weltraum:["#1E1B4B","Weltraum",100,"🪐✨"],
-  schloss:["#FEF3C7","Schloss",120,"🏰"], schnee:["#EFF6FF","Winterwald",80,"❄️⛄"]};
-const SHOP = [
-  ["kopf","schleife","🎀","Schleife",25],["kopf","hut","🎩","Zylinder",40],["kopf","muetze","🧢","Kappe",30],["kopf","blumen","🌸","Blumenkranz",35],["kopf","krone","👑","Krone",90],["kopf","party","🥳","Partyhut",30],
-  ["augen","brille","🤓","Brille",30],["augen","sonne","😎","Sonnenbrille",45],["augen","herz","😍","Herzbrille",60],
-  ["hals","schal","🧣","Schal",30],["hals","glocke","🔔","Glöckchen",20],["hals","fliege","🎗️","Fliege",25],["hals","kette","📿","Perlenkette",50]];
+/* Katalog = Grundausstattung + jede Woche (Montag) eine neue Kollektion + Bonus-Kollektionen + Saison-Sachen.
+   Gekauftes bleibt für immer (st.katze.besitz). Wochen-Kollektionen werden aus der Wochennummer erzeugt (immer gleich). */
+const KZ_START = "2026-11-23";      // Montag vor dem Start – Woche 1 = erste Kollektion
+const FARB = {rot:["#EF4444","Rot"], rosa:["#F472B6","Rosa"], lila:["#8B5CF6","Lila"], blau:["#3B82F6","Blau"], hellblau:["#38BDF8","Hellblau"],
+  mint:["#34D399","Mint"], gruen:["#16A34A","Grün"], gelb:["#FACC15","Gelb"], orange:["#FB923C","Orange"], braun:["#92400E","Braun"], schwarz:["#1F2937","Schwarz"],
+  weiss:["#F9FAFB","Weiß"], gold:["#FBBF24","Gold"], silber:["#CBD5E1","Silber"], tuerkis:["#14B8A6","Türkis"], pink:["#DB2777","Pink"], marine:["#1E3A8A","Marineblau"], beere:["#9D174D","Beere"]};
+const MUSTER = {uni:"", punkte:"gepunktet", streifen:"gestreift", sterne:"mit Sternen", herzen:"mit Herzen", karo:"kariert"};
+const FELL = {orange:["#F4A340","#E07B24","Orange"], grau:["#A3A9B5","#7A8190","Grau"], schwarz:["#3B3B46","#24242C","Schwarz"], weiss:["#F7F3EE","#D9D2C8","Weiß"],
+  creme:["#F1D9B5","#D8B98C","Creme"], lila:["#C4A3F0","#9A6FD8","Zauber-Lila"], rotbraun:["#C2410C","#9A3412","Rotbraun"], schoko:["#7C4A2D","#5B3420","Schoko"],
+  silber:["#D1D5DB","#9CA3AF","Silber"], pfirsich:["#FDBA8C","#F08A5D","Pfirsich"], karamell:["#D4A056","#A8732E","Karamell"], sand:["#E7D3A8","#C8AE78","Sand"],
+  mint:["#99E6C9","#5CC9A0","Zauber-Mint"], rosa:["#F9B4D0","#EC82AE","Zauber-Rosa"], himmel:["#A5D8FF","#6CB6F0","Himmelblau"], nacht:["#2E3A59","#1B2338","Nachtblau"]};
+const FELL_MUSTER = {uni:"", getigert:"getigert", gefleckt:"gefleckt", socken:"mit weißen Söckchen"};
+const HG_THEMEN = {zimmer:["#FDF2F8","Kuschelzimmer","🛋️"], garten:["#DCFCE7","Garten","🌳🌼"], strand:["#E0F2FE","Strand","🏖️🐚"], weltraum:["#1E1B4B","Weltraum","🪐✨"],
+  schloss:["#FEF3C7","Schloss","🏰"], schnee:["#EFF6FF","Winterwald","❄️⛄"], unterwasser:["#BAE6FD","Unterwasser","🐠🫧"], dschungel:["#BBF7D0","Dschungel","🌴🦜"],
+  wueste:["#FDE68A","Wüste","🌵☀️"], suess:["#FCE7F3","Süßigkeitenland","🍭🧁"], nacht:["#312E81","Sternennacht","🌙⭐"], regenbogen:["#FEF9C3","Regenbogenland","🌈☁️"],
+  bibliothek:["#EDE9FE","Bibliothek","📚🕯️"], herbst:["#FFEDD5","Herbstwald","🍂🍄"], berge:["#E0E7FF","Berge","🏔️🦅"], kirsch:["#FFE4E6","Kirschblüten","🌸🎐"],
+  zirkus:["#FEE2E2","Zirkus","🎪🎈"], piraten:["#CFFAFE","Piratenschiff","🏴‍☠️⚓"], eis:["#FCE7F3","Eisdiele","🍦🍓"], dom:["#E5E7EB","Köln am Dom","⛪🎡"],
+  blumen:["#F7FEE7","Blumenwiese","🌻🌷"], vulkan:["#FED7AA","Dino-Insel","🦕🌋"], wolken:["#F0F9FF","Wolkenschloss","☁️🦄"], bauernhof:["#ECFCCB","Bauernhof","🐄🌾"],
+  weihnachten:["#FEE2E2","Weihnachtsstube","🎄🎁"], halloween:["#3B0764","Halloween-Nacht","🎃🦇"], karneval:["#FEF3C7","Karneval","🎭🎉"], ostern:["#ECFCCB","Osterwiese","🐣🥚"]};
+const TYPEN = {   // slot, Name, Icon, Grundpreis, mit Farbe?, mit Muster?
+  schleife:["kopf","Schleife","🎀",20,1,1], muetze:["kopf","Kappe","🧢",25,1,0], bommel:["kopf","Bommelmütze","🧶",30,1,1], hut:["kopf","Zylinder","🎩",40,1,0],
+  blumen:["kopf","Blumenkranz","🌸",35,0,0], krone:["kopf","Krone","👑",90,0,0], party:["kopf","Partyhut","🥳",30,1,1], diadem:["kopf","Diadem","💎",70,0,0],
+  brille:["augen","Brille","🤓",30,1,0], sonne:["augen","Sonnenbrille","😎",45,1,0], herz:["augen","Herzbrille","😍",60,1,0], stern:["augen","Sternbrille","🤩",55,1,0],
+  schal:["hals","Schal","🧣",25,1,1], halsband:["hals","Halsband mit Glöckchen","🔔",20,1,0], fliege:["hals","Fliege","🎗️",25,1,1], kette:["hals","Perlenkette","📿",50,0,0], tuch:["hals","Halstuch","🧣",22,1,1],
+  shirt:["kleidung","T-Shirt","👕",35,1,1], pulli:["kleidung","Pulli","🧥",45,1,1], kleid:["kleidung","Kleid","👗",50,1,1], hoodie:["kleidung","Hoodie","🧥",55,1,1], cape:["kleidung","Superhelden-Cape","🦸",65,1,0],
+  weihnachtsmuetze:["kopf","Weihnachtsmütze","🎅",30,0,0], rentier:["kopf","Rentiergeweih","🦌",35,0,0], hexenhut:["kopf","Hexenhut","🧙",35,0,0], narrenkappe:["kopf","Narrenkappe","🃏",35,0,0],
+  hasenohren:["kopf","Hasenohren","🐰",30,0,0], strohhut:["kopf","Strohhut","👒",30,0,0]};
+const SAISON = [[[12], ["kopf:weihnachtsmuetze","kopf:rentier","kleidung:pulli-rot-sterne","hg:weihnachten"]], [[10, 11], ["kopf:hexenhut","kleidung:cape-lila","hg:halloween"]],
+  [[1, 2, 3], ["kopf:narrenkappe","kleidung:kleid-gelb-punkte","hg:karneval"]], [[3, 4], ["kopf:hasenohren","hg:ostern"]], [[6, 7, 8], ["kopf:strohhut","kleidung:kleid-hellblau-punkte"]]];
+const BASIS = ["fell:orange","fell:grau","fell:schwarz","fell:weiss","fell:creme","fell:getigert","fell:lila","hg:zimmer","hg:garten","hg:strand","hg:weltraum","hg:schloss","hg:schnee",
+  "kopf:schleife","kopf:hut","kopf:muetze","kopf:blumen","kopf:krone","kopf:party","augen:brille","augen:sonne","augen:herz","hals:schal","hals:glocke","hals:fliege","hals:kette",
+  "kleidung:shirt-blau-uni","kleidung:pulli-rosa-uni"];
+const GRATIS = ["fell:orange","hg:zimmer"];
+
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* Item aus einer ID lesen, z.B. "kleidung:pulli-mint-sterne", "fell:schoko-socken", "hg:dschungel", alte IDs wie "kopf:schleife" */
+function item(key){
+  const [slot, id] = key.split(":"); if (!id) return null;
+  if (slot === "fell"){ let [f, m] = id.split("-"); if (id === "getigert"){ f = "orange"; m = "getigert"; } if (!FELL[f]) return null; m = m || "uni";
+    return {key, slot, fell: f, muster: m, name: FELL[f][2] + (FELL_MUSTER[m] ? " " + FELL_MUSTER[m] : ""), icon: "", preis: GRATIS.includes(key) ? 0 : 40 + (m !== "uni" ? 20 : 0) + (["lila","mint","rosa","himmel"].includes(f) ? 60 : 0)}; }
+  if (slot === "hg"){ const h = HG_THEMEN[id]; if (!h) return null; return {key, slot, hg: id, name: h[1], icon: [...h[2]][0], preis: GRATIS.includes(key) ? 0 : 50 + (id.length % 4) * 15}; }
+  const alt = {schleife:"schleife-rosa-uni", hut:"hut-schwarz-uni", muetze:"muetze-blau-uni", party:"party-lila-uni", brille:"brille-schwarz-uni", sonne:"sonne-schwarz-uni", herz:"herz-rot-uni",
+    schal:"schal-rot-uni", glocke:"halsband-rot-uni", fliege:"fliege-lila-uni"}[id] || id;
+  let [typ, farbe, muster] = alt.split("-"); const T = TYPEN[typ]; if (!T || T[0] !== slot) return null;
+  farbe = T[4] ? (FARB[farbe] ? farbe : "rot") : ""; muster = T[5] && MUSTER[muster] !== undefined ? muster : "uni";
+  return {key, slot, typ, farbe, muster, name: T[1] + (farbe ? " " + FARB[farbe][1] : "") + (muster !== "uni" ? " " + MUSTER[muster] : ""), icon: T[2],
+    preis: T[3] + (muster !== "uni" ? 10 : 0)};
+}
+function wocheNr(){ return Math.max(0, Math.floor((new Date(today() + "T12:00:00") - new Date(KZ_START + "T12:00:00")) / 6048e5)); }
+function kollektion(seed, schonDa){
+  const r = rng(seed), neu = [], f = Object.keys(FARB), m = Object.keys(MUSTER), plan = ["kleidung","kleidung","hals","kopf","augen", seed % 2 ? "fell" : "hg"];
+  for (const slot of plan){
+    for (let v = 0; v < 40; v++){
+      let key;
+      if (slot === "fell") key = "fell:" + pick2(r, Object.keys(FELL)) + "-" + pick2(r, Object.keys(FELL_MUSTER));
+      else if (slot === "hg") key = "hg:" + pick2(r, Object.keys(HG_THEMEN).filter(h => !["weihnachten","halloween","karneval","ostern"].includes(h)));
+      else { const typen = Object.keys(TYPEN).filter(t => TYPEN[t][0] === slot && TYPEN[t][4]); const t = pick2(r, typen);
+        key = slot + ":" + t + "-" + pick2(r, f) + "-" + (TYPEN[t][5] ? pick2(r, m) : "uni"); }
+      if (item(key) && !schonDa.has(key) && !neu.includes(key)){ neu.push(key); break; }
+    }
+  }
+  return neu;
+}
+function pick2(r, a){ return a[Math.floor(r() * a.length)]; }
+function katalog(){   // alle aktuell erhältlichen Sachen
+  const da = new Set(BASIS), wochen = [];
+  for (let w = 1; w <= wocheNr(); w++){ const k = kollektion(w * 7919, da); k.forEach(x => da.add(x)); wochen.push(k); }
+  for (let b = 1; b <= (st.katze.bonus || 0); b++){ kollektion(100000 + b * 104729, da).forEach(x => da.add(x)); }
+  const monat = new Date().getMonth() + 1, saison = [];
+  SAISON.forEach(([ms, keys]) => { if (ms.includes(monat)) keys.forEach(k => { saison.push(k); da.add(k); }); });
+  st.katze.besitz.forEach(k => { if (item(k)) da.add(k); });     // Gekauftes bleibt immer sichtbar
+  return {alle: [...da].filter(item), neu: wochen[wochen.length - 1] || [], saison};
+}
+function bonusPruefen(){ const kat = katalog(), offen = kat.alle.filter(k => !st.katze.besitz.includes(k) && item(k).preis > 0);
+  if (!offen.length){ st.katze.bonus = (st.katze.bonus || 0) + 1; save(); toast("🎁 Du hast alles! Eine Bonus-Kollektion ist da!"); confetti(); return true; } return false; }
+
 function katzeTick(){
   const k = st.katze, t = today();
   if (!k.check){ k.check = t; return; }
@@ -793,73 +861,127 @@ function katzeStimmung(){ const g = st.katze.gluecklich, dx = st.dayXp[today()] 
   if (g >= 40) return ["ok", pick(["Miau … ein bisschen Lernen würde mich freuen 😸","Mir ist langweilig – spielen wir eine Runde?"])];
   return ["traurig", "Ich hab Hunger und bin traurig 😿 Lern ein bisschen mit mir, dann geht's mir besser!"];
 }
+let svgN = 0;
+function musterDef(id, muster, farbe){
+  const hell = "rgba(255,255,255,.75)", dunkel = "rgba(0,0,0,.22)", c = ["weiss","gelb","silber","mint","hellblau","rosa","gold"].includes(farbe) ? dunkel : hell;
+  const inner = {punkte:`<circle cx="6" cy="6" r="2.6" fill="${c}"/>`, streifen:`<rect width="12" height="5" fill="${c}"/>`, karo:`<rect width="6" height="12" fill="${c}"/><rect width="12" height="6" fill="${c}"/>`,
+    sterne:`<text x="1" y="10" font-size="9" fill="${c}">★</text>`, herzen:`<text x="1" y="10" font-size="9" fill="${c}">♥</text>`}[muster];
+  return inner ? `<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse">${inner}</pattern>` : "";
+}
+function teil(key){   // SVG für ein Kleidungsstück/Accessoire
+  const it = item(key); if (!it) return {vorne: "", hinten: "", defs: ""};
+  const c = it.farbe ? FARB[it.farbe][0] : "#fff", pid = "m" + (++svgN), defs = it.muster && it.muster !== "uni" ? musterDef(pid, it.muster, it.farbe) : "";
+  const mf = defs ? `<use href="#__" />` : "";
+  const fuell = (d, extra = "") => `<path d="${d}" fill="${c}" ${extra}/>` + (defs ? `<path d="${d}" fill="url(#${pid})"/>` : "");
+  const S = {
+    schleife:() => fuell("M58 42 l14 8 -14 8z M86 50 l-14 -8 0 16z") + `<circle cx="72" cy="50" r="5" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`,
+    muetze:() => `<path d="M58 50 q42 -42 84 0z" fill="${c}"/><path d="M138 48 h26 q4 4 -2 7 h-28z" fill="${c}" opacity=".85"/><circle cx="100" cy="16" r="5" fill="rgba(0,0,0,.25)"/>`,
+    bommel:() => fuell("M56 54 q44 -58 88 0 z") + `<rect x="54" y="46" width="92" height="12" rx="6" fill="rgba(255,255,255,.85)"/><circle cx="100" cy="10" r="10" fill="#fff" stroke="${c}" stroke-width="3"/>`,
+    hut:() => `<rect x="72" y="8" width="56" height="34" rx="4" fill="${c}"/><rect x="60" y="38" width="80" height="9" rx="4" fill="${c}"/><rect x="72" y="30" width="56" height="7" fill="rgba(255,255,255,.45)"/>`,
+    blumen:() => [60,78,100,122,140].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 40 : 46}" r="8" fill="${["#F472B6","#FBBF24","#A78BFA","#F472B6","#FBBF24"][i]}"/><circle cx="${x}" cy="${i % 2 ? 40 : 46}" r="3" fill="#fff"/>`).join(""),
+    krone:() => `<path d="M70 44 l6 -26 14 14 10 -20 10 20 14 -14 6 26z" fill="#FBBF24" stroke="#D97706" stroke-width="2"/><circle cx="100" cy="30" r="4" fill="#E11D48"/>`,
+    diadem:() => `<path d="M64 50 q36 -30 72 0" stroke="#CBD5E1" stroke-width="5" fill="none"/><path d="M100 22 l7 10 -7 10 -7 -10z" fill="#38BDF8"/><circle cx="82" cy="36" r="3.5" fill="#F472B6"/><circle cx="118" cy="36" r="3.5" fill="#F472B6"/>`,
+    party:() => fuell("M100 2 l20 44 h-40z") + `<circle cx="100" cy="4" r="6" fill="#FDE047"/>`,
+    brille:() => `<circle cx="82" cy="90" r="15" fill="none" stroke="${c}" stroke-width="4"/><circle cx="118" cy="90" r="15" fill="none" stroke="${c}" stroke-width="4"/><path d="M97 90 h6" stroke="${c}" stroke-width="4"/>`,
+    sonne:() => `<rect x="64" y="80" width="34" height="20" rx="9" fill="${c}" stroke="#111827" stroke-width="2"/><rect x="102" y="80" width="34" height="20" rx="9" fill="${c}" stroke="#111827" stroke-width="2"/><rect x="68" y="83" width="10" height="4" rx="2" fill="rgba(255,255,255,.6)"/><path d="M98 88 h4" stroke="#111827" stroke-width="4"/>`,
+    herz:() => `<path d="M82 101 l-14 -14 a8 8 0 0 1 14 -8 a8 8 0 0 1 14 8z" fill="${c}"/><path d="M118 101 l-14 -14 a8 8 0 0 1 14 -8 a8 8 0 0 1 14 8z" fill="${c}"/>`,
+    stern:() => [82, 118].map(x => `<path d="M${x} 76 l4.5 9 10 1.5 -7 7 1.7 10 -9.2 -4.8 -9.2 4.8 1.7 -10 -7 -7 10 -1.5z" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/>`).join(""),
+    schal:() => fuell("M62 128 q38 18 76 0 v12 q-38 18 -76 0z") + fuell("M118 136 h14 v28 q-7 4 -14 0z"),
+    tuch:() => fuell("M64 128 q36 14 72 0 l-36 26z"),
+    halsband:() => `<path d="M66 128 q34 14 68 0" stroke="${c}" stroke-width="7" fill="none"/><circle cx="100" cy="142" r="8" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>`,
+    fliege:() => fuell("M100 136 l-18 -10 v20z M100 136 l18 -10 v20z") + `<circle cx="100" cy="136" r="5" fill="rgba(0,0,0,.3)"/>`,
+    kette:() => Array.from({length: 9}, (_, i) => `<circle cx="${72 + i * 7}" cy="${130 + Math.sin(i / 8 * Math.PI) * 9}" r="4" fill="#F9FAFB" stroke="#D1D5DB"/>`).join(""),
+    shirt:() => fuell("M62 136 Q100 127 138 136 L144 174 Q100 184 56 174 Z") + fuell("M62 136 l-16 14 9 10 9 -8z M138 136 l16 14 -9 10 -9 -8z") + `<path d="M86 132 q14 9 28 0" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none"/>`,
+    pulli:() => fuell("M54 136 Q100 126 146 136 Q156 165 142 186 Q100 196 58 186 Q44 165 54 136Z") + `<path d="M80 133 q20 10 40 0" stroke="rgba(255,255,255,.7)" stroke-width="4" fill="none"/>`,
+    kleid:() => fuell("M66 134 Q100 126 134 134 L156 194 Q100 204 44 194 Z") + `<path d="M70 152 q30 8 60 0" stroke="rgba(255,255,255,.6)" stroke-width="3" fill="none"/>`,
+    hoodie:() => fuell("M54 136 Q100 126 146 136 Q156 165 142 186 Q100 196 58 186 Q44 165 54 136Z") + `<rect x="80" y="160" width="40" height="16" rx="6" fill="rgba(0,0,0,.15)"/><path d="M92 136 v14 M108 136 v14" stroke="#fff" stroke-width="2.5"/>`,
+    weihnachtsmuetze:() => `<path d="M58 52 q30 -54 80 -36 l18 22 -14 6 q-40 -12 -84 8z" fill="#DC2626"/><rect x="54" y="44" width="92" height="13" rx="6" fill="#fff"/><circle cx="160" cy="40" r="9" fill="#fff"/>`,
+    rentier:() => `<path d="M68 48 l-8 -30 M62 30 l-12 -6 M64 38 l-10 2 M132 48 l8 -30 M138 30 l12 -6 M136 38 l10 2" stroke="#92400E" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="104" r="7" fill="#DC2626"/>`,
+    hexenhut:() => `<path d="M100 0 l26 46 h-52z" fill="#4C1D95"/><rect x="56" y="42" width="88" height="9" rx="4" fill="#4C1D95"/><rect x="76" y="36" width="48" height="6" fill="#F59E0B"/>`,
+    narrenkappe:() => `<path d="M60 50 q-6 -34 -26 -30 q20 6 30 30z M100 46 q0 -40 -6 -44 q12 4 12 44z M140 50 q6 -34 26 -30 q-20 6 -30 30z" fill="#DC2626"/><path d="M58 52 q42 -20 84 0z" fill="#FACC15"/><circle cx="34" cy="20" r="6" fill="#FACC15"/><circle cx="94" cy="2" r="6" fill="#2563EB"/><circle cx="166" cy="20" r="6" fill="#FACC15"/>`,
+    hasenohren:() => `<path d="M80 46 q-12 -50 4 -50 q10 4 4 50z M120 46 q12 -50 -4 -50 q-10 4 -4 50z" fill="#fff" stroke="#E5E7EB" stroke-width="2"/><path d="M82 40 q-6 -34 2 -38 q4 4 2 38z M118 40 q6 -34 -2 -38 q-4 4 -2 38z" fill="#F9A8D4"/><rect x="66" y="44" width="68" height="6" rx="3" fill="#F472B6"/>`,
+    strohhut:() => `<ellipse cx="100" cy="46" rx="52" ry="10" fill="#EAB308"/><path d="M72 46 q28 -40 56 0z" fill="#FACC15"/><rect x="73" y="38" width="54" height="6" fill="#F472B6"/>`};
+  if (it.typ === "cape") return {defs, vorne: `<path d="M66 132 l-6 8 M134 132 l6 8" stroke="${c}" stroke-width="5"/>`, hinten: `<path d="M64 130 Q100 122 136 130 L170 198 H30 Z" fill="${c}"/>`};
+  return {defs, vorne: S[it.typ] ? S[it.typ]() : "", hinten: ""};
+}
 function katzeSvg(an, groesse = 92, stimmung = "froh"){
-  const [fell, dunkel] = FARBEN[an.farbe] || FARBEN.orange, hg = (HG[an.hg] || HG.zimmer)[0];
+  const fk = item("fell:" + (an.farbe || "orange")) || item("fell:orange"), [fell, dunkel] = FELL[fk.fell], fm = fk.muster;
+  const hgi = item("hg:" + (an.hg || "zimmer")) || item("hg:zimmer"), [hgFarbe, , emo] = HG_THEMEN[hgi.hg], emos = [...emo];
   const augen = stimmung === "traurig"
     ? `<path d="M74 92 q8 6 16 0" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M110 92 q8 6 16 0" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M80 100 v8" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>`
     : `<ellipse cx="82" cy="90" rx="9" ry="${stimmung === "froh" ? 11 : 8}" fill="#1f2937"/><ellipse cx="118" cy="90" rx="9" ry="${stimmung === "froh" ? 11 : 8}" fill="#1f2937"/><circle cx="85" cy="86" r="3.2" fill="#fff"/><circle cx="121" cy="86" r="3.2" fill="#fff"/>`;
   const mund = stimmung === "traurig" ? `<path d="M90 118 q10 -7 20 0" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>`
     : `<path d="M100 108 q-6 9 -13 4 M100 108 q6 9 13 4" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>${stimmung === "froh" ? '<ellipse cx="70" cy="108" rx="7" ry="4" fill="#F9A8D4" opacity=".7"/><ellipse cx="130" cy="108" rx="7" ry="4" fill="#F9A8D4" opacity=".7"/>' : ""}`;
-  const streifen = an.farbe === "getigert" ? `<path d="M100 44 v14 M88 46 l3 12 M112 46 l-3 12" stroke="${dunkel}" stroke-width="5" stroke-linecap="round"/><path d="M62 150 q8 4 6 12 M138 150 q-8 4 -6 12" stroke="${dunkel}" stroke-width="5" fill="none" stroke-linecap="round"/>` : "";
-  const deko = (HG[an.hg] || HG.zimmer)[3] ? `<text x="20" y="40" font-size="22">${[...(HG[an.hg][3])][0] || ""}</text><text x="160" y="190" font-size="20">${[...(HG[an.hg][3])].slice(-1)[0] || ""}</text>` : "";
-  const acc = {
-    schleife:`<path d="M58 42 l14 8 -14 8z M86 50 l-14 -8 0 16z" fill="#EC4899"/><circle cx="72" cy="50" r="5" fill="#BE185D"/>`,
-    hut:`<rect x="72" y="8" width="56" height="34" rx="4" fill="#1f2937"/><rect x="60" y="38" width="80" height="9" rx="4" fill="#1f2937"/><rect x="72" y="30" width="56" height="7" fill="#DC2626"/>`,
-    muetze:`<path d="M58 50 q42 -42 84 0z" fill="#2563EB"/><path d="M138 48 h26 q4 4 -2 7 h-28z" fill="#1D4ED8"/><circle cx="100" cy="16" r="5" fill="#1D4ED8"/>`,
-    blumen:`${[60,78,100,122,140].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 40 : 46}" r="8" fill="${["#F472B6","#FBBF24","#A78BFA","#F472B6","#FBBF24"][i]}"/><circle cx="${x}" cy="${i % 2 ? 40 : 46}" r="3" fill="#fff"/>`).join("")}`,
-    krone:`<path d="M70 44 l6 -26 14 14 10 -20 10 20 14 -14 6 26z" fill="#FBBF24" stroke="#D97706" stroke-width="2"/><circle cx="100" cy="30" r="4" fill="#E11D48"/>`,
-    party:`<path d="M100 2 l20 44 h-40z" fill="#8B5CF6"/><path d="M90 24 h20 M85 35 h30" stroke="#FDE047" stroke-width="4"/><circle cx="100" cy="4" r="6" fill="#F472B6"/>`,
-    brille:`<circle cx="82" cy="90" r="15" fill="none" stroke="#1f2937" stroke-width="4"/><circle cx="118" cy="90" r="15" fill="none" stroke="#1f2937" stroke-width="4"/><path d="M97 90 h6" stroke="#1f2937" stroke-width="4"/>`,
-    sonne:`<rect x="64" y="80" width="34" height="20" rx="9" fill="#111827"/><rect x="102" y="80" width="34" height="20" rx="9" fill="#111827"/><path d="M98 88 h4" stroke="#111827" stroke-width="4"/>`,
-    herz:`<path d="M82 101 l-14 -14 a8 8 0 0 1 14 -8 a8 8 0 0 1 14 8z" fill="#EF4444"/><path d="M118 101 l-14 -14 a8 8 0 0 1 14 -8 a8 8 0 0 1 14 8z" fill="#EF4444"/>`,
-    schal:`<path d="M62 128 q38 18 76 0 v12 q-38 18 -76 0z" fill="#DC2626"/><rect x="118" y="134" width="14" height="30" rx="4" fill="#DC2626"/><path d="M121 158 v8 M126 158 v8" stroke="#FCA5A5" stroke-width="2"/>`,
-    glocke:`<path d="M66 128 q34 14 68 0" stroke="#DC2626" stroke-width="7" fill="none"/><circle cx="100" cy="142" r="8" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>`,
-    fliege:`<path d="M100 136 l-18 -10 v20z M100 136 l18 -10 v20z" fill="#7C3AED"/><circle cx="100" cy="136" r="5" fill="#5B21B6"/>`,
-    kette:`${Array.from({length: 9}, (_, i) => `<circle cx="${72 + i * 7}" cy="${130 + Math.sin(i / 8 * Math.PI) * 9}" r="4" fill="#F9FAFB" stroke="#D1D5DB"/>`).join("")}`};
-  return `<svg width="${groesse}" height="${groesse}" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="${hg}"/>${deko}
+  const fellMuster = fm === "getigert" ? `<path d="M100 44 v14 M88 46 l3 12 M112 46 l-3 12" stroke="${dunkel}" stroke-width="5" stroke-linecap="round"/><path d="M62 150 q8 4 6 12 M138 150 q-8 4 -6 12" stroke="${dunkel}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    : fm === "gefleckt" ? `<ellipse cx="72" cy="70" rx="12" ry="9" fill="${dunkel}"/><ellipse cx="128" cy="112" rx="9" ry="7" fill="${dunkel}" opacity=".8"/><ellipse cx="132" cy="158" rx="12" ry="9" fill="${dunkel}"/>` : "";
+  const socken = fm === "socken" ? "#FFFFFF" : fell;
+  const t = ["kleidung", "hals", "augen", "kopf"].map(s => an[s] ? teil(s + ":" + an[s]) : {vorne: "", hinten: "", defs: ""});
+  return `<svg width="${groesse}" height="${groesse}" viewBox="0 0 200 200"><defs>${t.map(x => x.defs).join("")}</defs><circle cx="100" cy="100" r="98" fill="${hgFarbe}"/>
+    <text x="16" y="44" font-size="22">${emos[0] || ""}</text><text x="160" y="192" font-size="20">${emos[emos.length - 1] || ""}</text>
+    ${t[0].hinten}
     <path d="M146 168 q42 -6 30 -48" stroke="${fell}" stroke-width="13" fill="none" stroke-linecap="round"/>
     <ellipse cx="100" cy="160" rx="50" ry="34" fill="${fell}"/><ellipse cx="100" cy="166" rx="26" ry="20" fill="#FFF7ED" opacity=".55"/>
-    <ellipse cx="78" cy="190" rx="13" ry="8" fill="${fell}"/><ellipse cx="122" cy="190" rx="13" ry="8" fill="${fell}"/>
+    <ellipse cx="78" cy="190" rx="13" ry="8" fill="${socken}"/><ellipse cx="122" cy="190" rx="13" ry="8" fill="${socken}"/>
+    ${t[0].vorne}
     <path d="M56 70 l8 -46 30 26z" fill="${fell}"/><path d="M144 70 l-8 -46 -30 26z" fill="${fell}"/>
     <path d="M64 62 l5 -28 17 16z" fill="#F9A8D4"/><path d="M136 62 l-5 -28 -17 16z" fill="#F9A8D4"/>
-    <ellipse cx="100" cy="94" rx="50" ry="44" fill="${fell}"/>${streifen}${augen}
+    <ellipse cx="100" cy="94" rx="50" ry="44" fill="${fell}"/>${fellMuster}${augen}
     <path d="M95 102 h10 l-5 6z" fill="#F472B6"/>${mund}
     <path d="M58 104 h22 M58 112 l22 -3 M142 104 h-22 M142 112 l-22 -3" stroke="#6B7280" stroke-width="1.6"/>
-    ${acc[an.hals] || ""}${acc[an.augen] || ""}${acc[an.kopf] || ""}</svg>`;
+    ${t[1].vorne}${t[2].vorne}${t[3].vorne}</svg>`;
 }
 function katzeKarte(){
-  const [stim, text] = katzeStimmung(), g = Math.round(st.katze.gluecklich);
+  const [stim, text] = katzeStimmung(), g = Math.round(st.katze.gluecklich), kat = katalog();
+  const neu = kat.neu.filter(k => !st.katze.besitz.includes(k)).length;
   return `<div class="pet" onclick="katze()"><div id="kz">${katzeSvg(st.katze.an, 84, stim)}</div><div class="bubble"><b>${esc(st.katze.name)}:</b> ${esc(text)}
-    <div class="hearts">${"❤️".repeat(Math.ceil(g / 20))}${"🤍".repeat(5 - Math.ceil(g / 20))} · antippen zum Spielen & Einkaufen</div></div></div>`;
+    <div class="hearts">${"❤️".repeat(Math.ceil(g / 20))}${"🤍".repeat(5 - Math.ceil(g / 20))} · ${neu ? `<b style="color:var(--de)">🆕 ${neu} neue Sachen im Shop!</b>` : "antippen zum Spielen & Einkaufen"}</div></div></div>`;
 }
-let shopTab = "kopf";
+let shopTab = "neu", vorschau = null;
 function katze(){
-  const k = st.katze, [stim, text] = katzeStimmung();
-  const besitzt = id => k.besitz.includes(id);
-  let items = "";
-  if (shopTab === "farbe") items = Object.entries(FARBEN).map(([id, [f, , name, preis]]) => itemHtml("farbe", id, `<span class="e" style="display:inline-block;width:30px;height:30px;border-radius:50%;background:${f}"></span>`, name, preis, k.an.farbe === id, besitzt("farbe:" + id))).join("");
-  else if (shopTab === "hg") items = Object.entries(HG).map(([id, [f, name, preis, emo]]) => itemHtml("hg", id, `<span class="e">${emo || "🛋️"}</span>`, name, preis, k.an.hg === id, besitzt("hg:" + id))).join("");
-  else items = SHOP.filter(x => x[0] === shopTab).map(([sl, id, e, name, preis]) => itemHtml(sl, id, `<span class="e">${e}</span>`, name, preis, k.an[sl] === id, besitzt(sl + ":" + id))).join("");
-  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>🐱 ${esc(k.name)}</b><span class="chip" style="background:#FEF3C7">🪙 ${st.coins}</span></div>
-  <div class="card q" style="min-height:0"><div id="kbig" onclick="streicheln()" style="cursor:pointer">${katzeSvg(k.an, 220, stim)}</div>
-    <div class="mid" style="font-size:17px;margin-top:6px">${esc(text)}</div>
-    <div class="hearts" style="font-size:16px">${"❤️".repeat(Math.ceil(k.gluecklich / 20))}${"🤍".repeat(5 - Math.ceil(k.gluecklich / 20))}</div>
-    <div class="row2" style="width:100%"><button class="act" onclick="fuettern()">🐟 Füttern (10 🪙)</button><button class="act gray" onclick="umbenennen()">✏️ Name</button></div>
-    <div class="muted" style="font-size:13px;margin-top:8px">${esc(k.name)} freut sich, wenn du lernst. Tippe sie an zum Streicheln! An Tagen ohne Lernen bekommt sie Hunger.</div></div>
-  <div class="tabs">${[["kopf","🎩 Kopf"],["augen","👓 Augen"],["hals","🧣 Hals"],["farbe","🎨 Fell"],["hg","🏞️ Zuhause"]].map(([t, n]) => `<button class="${shopTab === t ? "on" : ""}" onclick="shopTab='${t}';katze()">${n}</button>`).join("")}</div>
-  <div class="shop">${items}</div>`;
+  const k = st.katze, [stim, text] = katzeStimmung(), kat = katalog(), hat = key => k.besitz.includes(key) || item(key).preis === 0;
+  const anKey = slot => slot === "fell" ? "fell:" + k.an.farbe : slot === "hg" ? "hg:" + k.an.hg : k.an[slot] ? slot + ":" + k.an[slot] : "";
+  let keys = shopTab === "neu" ? kat.neu.concat(kat.saison) : shopTab === "meins" ? kat.alle.filter(hat) : kat.alle.filter(x => x.startsWith(shopTab + ":"));
+  if (shopTab !== "neu" && shopTab !== "meins") keys = keys.sort((a, b) => (hat(b) - hat(a)) || (item(a).preis - item(b).preis));
+  const besessen = kat.alle.filter(hat).length, tage = (8 - new Date().getDay()) % 7 || 7;
+  const zeige = Object.assign({}, k.an); if (vorschau){ const it = item(vorschau); if (it.slot === "fell") zeige.farbe = vorschau.split(":")[1]; else if (it.slot === "hg") zeige.hg = it.hg; else zeige[it.slot] = vorschau.split(":")[1]; }
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="vorschau=null;home()">‹ Start</button><b>🐱 ${esc(k.name)}</b><span class="chip" style="background:#FEF3C7">🪙 ${st.coins}</span></div>
+  <div class="card q" style="min-height:0"><div id="kbig" onclick="streicheln()" style="cursor:pointer">${katzeSvg(zeige, 220, stim)}</div>
+    ${vorschau ? `<div class="mid" style="font-size:17px">👀 Vorschau: ${esc(item(vorschau).name)}</div><div class="row2" style="width:100%"><button class="act gray" onclick="vorschau=null;katze()">Abbrechen</button><button class="act" onclick="kaufen('${vorschau}')">Kaufen (${item(vorschau).preis} 🪙)</button></div>`
+      : `<div class="mid" style="font-size:17px;margin-top:6px">${esc(text)}</div><div class="hearts" style="font-size:16px">${"❤️".repeat(Math.ceil(k.gluecklich / 20))}${"🤍".repeat(5 - Math.ceil(k.gluecklich / 20))}</div>
+    <div class="row2" style="width:100%"><button class="act" onclick="fuettern()">🐟 Füttern (10 🪙)</button><button class="act gray" onclick="umbenennen()">✏️ Name</button></div>`}</div>
+  <div class="note">👗 Sammlung: <b>${besessen} von ${kat.alle.length}</b> Sachen · 🆕 Nächste Kollektion am Montag (in ${tage} ${tage === 1 ? "Tag" : "Tagen"}) · Alles gekauft? Dann kommt sofort eine Bonus-Kollektion!</div>
+  <div class="tabs">${[["neu","🆕 Neu"],["kleidung","👕 Kleidung"],["kopf","🎩 Kopf"],["hals","🧣 Hals"],["augen","👓 Augen"],["fell","🎨 Fell"],["hg","🏞️ Zuhause"],["box","🎁 Überraschung"],["meins","💜 Meins"]]
+    .map(([t, n]) => `<button class="${shopTab === t ? "on" : ""}" onclick="shopTab='${t}';vorschau=null;katze()">${n}</button>`).join("")}</div>
+  ${shopTab === "box" ? `<div class="card done"><div class="emo">🎁</div><div class="mid">Überraschungsbox</div><div class="muted">Ein zufälliges neues Teil, das du noch nicht hast – vielleicht etwas ganz Seltenes!</div>
+      <button class="act" onclick="ueberraschung()">Öffnen für 35 🪙</button></div>`
+    : `<div class="shop">${keys.map(key => { const it = item(key), an = anKey(it.slot) === key;
+      const bild = it.slot === "fell" ? `<span class="e"><span style="display:inline-block;width:30px;height:30px;border-radius:50%;background:${FELL[it.fell][0]};${it.muster !== "uni" ? `border:4px dotted ${it.muster === "socken" ? "#fff" : FELL[it.fell][1]}` : ""}"></span></span>`
+        : it.farbe ? `<span class="e" style="position:relative">${it.icon}<span style="position:absolute;right:-4px;bottom:0;width:14px;height:14px;border-radius:50%;background:${FARB[it.farbe][0]};border:2px solid #fff;box-shadow:0 0 0 1px #ccc"></span></span>` : `<span class="e">${it.icon}</span>`;
+      const neuTag = kat.neu.includes(key) && !hat(key) ? `<span style="color:var(--de);font-weight:800">NEU · </span>` : kat.saison.includes(key) && !hat(key) ? `<span style="color:var(--ok);font-weight:800">SAISON · </span>` : "";
+      return `<button class="item ${an ? "an" : ""}" onclick="tippen('${key}')">${bild}<b>${esc(it.name)}</b><br><span class="muted">${neuTag}${an ? "✓ trägt sie" : hat(key) ? "anziehen" : it.preis + " 🪙"}</span></button>`; }).join("") || '<div class="muted">Hier ist gerade nichts.</div>'}</div>`}`;
 }
-function itemHtml(slot, id, bild, name, preis, an, hat){
-  return `<button class="item ${an ? "an" : ""}" onclick="kaufen('${slot}','${id}',${preis})">${bild}<b>${esc(name)}</b><br><span class="muted">${an ? "✓ trägt sie" : hat || !preis ? "anziehen" : preis + " 🪙"}</span></button>`;
+function tippen(key){ const k = st.katze, it = item(key);
+  if (k.besitz.includes(key) || it.preis === 0){ anziehen(key); return; }
+  vorschau = key; katze(); window.scrollTo({top: 0, behavior: "smooth"}); }
+function anziehen(key){ const k = st.katze, it = item(key), id = key.split(":")[1];
+  if (it.slot === "fell") k.an.farbe = id; else if (it.slot === "hg") k.an.hg = id; else k.an[it.slot] = k.an[it.slot] === id ? "" : id;
+  vorschau = null; save(); katze(); }
+function kaufen(key){
+  const k = st.katze, it = item(key);
+  if (st.coins < it.preis){ toast(`Du brauchst noch ${it.preis - st.coins} 🪙 – lern weiter!`); sBad(); return; }
+  st.coins -= it.preis; k.besitz.push(key); sWin(); confetti(); toast("🛍️ " + it.name + " gekauft!");
+  anziehen(key); if (bonusPruefen()) katze();
 }
-function kaufen(slot, id, preis){
-  const k = st.katze, key = slot + ":" + id;
-  if (!k.besitz.includes(key) && preis){
-    if (st.coins < preis){ toast(`Du brauchst noch ${preis - st.coins} 🪙 – lern weiter!`); sBad(); return; }
-    st.coins -= preis; k.besitz.push(key); sWin(); confetti(); toast("🛍️ Gekauft!");
-  }
-  if (slot === "farbe" || slot === "hg") k.an[slot] = id; else k.an[slot] = k.an[slot] === id ? "" : id;
-  save(); katze();
+function ueberraschung(){
+  if (st.coins < 35){ toast("Du brauchst 35 🪙"); sBad(); return; }
+  let offen = katalog().alle.filter(k => !st.katze.besitz.includes(k) && item(k).preis > 0);
+  if (!offen.length){ bonusPruefen(); offen = katalog().alle.filter(k => !st.katze.besitz.includes(k) && item(k).preis > 0); }
+  const key = pick(offen); if (!key) return;
+  st.coins -= 35; st.katze.besitz.push(key); save(); sWin(); confetti();
+  $("#app").innerHTML = `<div class="card done"><div class="mid">🎁 Du hast bekommen:</div>${katzeSvg(Object.assign({}, st.katze.an, (() => { const it = item(key), id = key.split(":")[1]; return it.slot === "fell" ? {farbe: id} : it.slot === "hg" ? {hg: id} : {[it.slot]: id}; })()), 220, "froh")}
+    <div class="big" style="font-size:24px">${esc(item(key).name)}</div><div class="muted">Wert: ${item(key).preis} 🪙</div>
+    <div class="row2"><button class="act gray" onclick="shopTab='box';katze()">Zurück</button><button class="act" onclick="anziehen('${key}')">Gleich anziehen!</button></div></div>`;
+  bonusPruefen();
 }
 function fuettern(){ const k = st.katze;
   if (st.coins < 10){ toast("Nicht genug Münzen – lern eine Runde!"); return; }
@@ -964,6 +1086,7 @@ function elternSeite(){
 
 /* ===================================================================== Start */
 (async () => { load(); st.katze = Object.assign({name:"Mimi", gluecklich:80, check:"", besitz:["farbe:orange","hg:zimmer"], an:{farbe:"orange", hg:"zimmer", kopf:"", augen:"", hals:""}, gestreichelt:0}, st.katze || {});
+  st.katze.besitz = [...new Set((st.katze.besitz || []).map(x => x.startsWith("farbe:") ? "fell:" + x.slice(6) : x))];
   st.lesen = st.lesen || []; katzeTick(); await loadData(); home(); })();
 try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch(e){}
 </script>
