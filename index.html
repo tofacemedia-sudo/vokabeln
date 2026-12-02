@@ -95,6 +95,21 @@ input[type=range]{width:100%;margin-top:18px;accent-color:var(--brand);height:30
 .nl .tk{position:absolute;top:14px;width:2px;height:19px;background:var(--ink)}
 .nl .lb{position:absolute;top:36px;font-size:13px;transform:translateX(-50%)}
 .nl .pin{position:absolute;top:0;font-size:22px;transform:translateX(-50%)}
+.pet{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:10px 12px;margin-top:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer}
+.pet svg{flex:none}
+.bubble{background:#F5F3FF;border-radius:14px;padding:9px 12px;font-size:15px;position:relative;flex:1}
+.hearts{font-size:13px;color:var(--muted);margin-top:3px}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;color:var(--ink)}
+.item .e{font-size:30px;display:block}
+.item.an{border-color:var(--brand);background:#F5F3FF}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}
+.tabs button{border:0;border-radius:99px;padding:8px 14px;background:#fff;font-weight:700;white-space:nowrap;color:var(--ink)}
+.tabs button.on{background:var(--brand);color:#fff}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.hop{animation:hop .5s ease 2}
+.vid{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:11px 13px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.vid b{flex:1}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .sortbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
@@ -127,7 +142,8 @@ const STICKER = ["🦊","🐼","🦁","🐯","🐨","🐸","🦄","🐙","🦋",
 const LEVELS = ["Lern-Anfängerin","Entdeckerin","Wissens-Sammlerin","Rätsel-Profi","Schlaue Füchsin","Lern-Heldin","Superhirn","Lern-Champion"];
 
 let st = {xp:0, coins:0, streak:0, lastDay:"", dayXp:{}, goal:60, cards:{}, errors:[], stats:{}, mlevel:{}, stickers:[], mission:{}, minutes:{},
-  challenge:{ziel:5, belohnung:"", gefeiert:""}, pin:"", probe:{}, haDone:{}};
+  challenge:{ziel:5, belohnung:"", gefeiert:""}, pin:"", probe:{}, haDone:{}, lesen:[],
+  katze:{name:"Mimi", gluecklich:80, check:"", besitz:["farbe:orange","hg:zimmer"], an:{farbe:"orange", hg:"zimmer", kopf:"", augen:"", hals:""}, gestreichelt:0}};
 function load(){ try { const x = JSON.parse(localStorage.getItem(K)); if (x && typeof x === "object") st = Object.assign(st, x); } catch(e){} }
 function save(){ try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} }
 
@@ -166,6 +182,7 @@ function addXp(n, fach){
   if (st.lastDay !== t){ st.streak = st.lastDay === addDays(t, -1) ? st.streak + 1 : 1; st.lastDay = t; }
   const vorher = st.dayXp[t] || 0, lvVorher = level().l;
   st.xp += n; st.dayXp[t] = vorher + n; st.coins += Math.ceil(n / 5);
+  st.katze.gluecklich = Math.min(100, st.katze.gluecklich + n / 4);
   if (fach){ const m = st.mission[t] || (st.mission[t] = {}); m[fach] = (m[fach] || 0) + 1; }
   if (vorher < st.goal && st.dayXp[t] >= st.goal) { setTimeout(() => { toast("🎯 Tagesziel geschafft!"); confetti(); sWin(); }, 400); }
   if (level().l > lvVorher) setTimeout(() => { toast("⬆️ Neues Level: " + LEVELS[level().l]); confetti(); }, 900);
@@ -233,6 +250,7 @@ function home(){
   <div class="hero"><h1>🚀 Lern-Abenteuer</h1><div class="lvl">Level ${lv.l + 1}: ${LEVELS[lv.l]} · noch ${lv.need - lv.rest} XP bis zum nächsten Level</div>
     <div class="hrow">${ringSvg(dx / st.goal)}<div class="chips"><span class="chip">🔥 ${streak} ${streak === 1 ? "Tag" : "Tage"}</span>
       <span class="chip">⚡ ${dx} XP heute</span><span class="chip">🪙 ${st.coins}</span><span class="chip">🏅 ${st.stickers.length} Sticker</span></div></div></div>
+  ${katzeKarte()}
   ${demo ? `<div class="note">Noch keine Inhalte aus der Schule geladen – zum Ausprobieren gibt es Beispiele.</div>` : ""}
   ${hausaufgabenHtml()}
   ${st.challenge.belohnung ? `<div class="sec">🏆 Wochen-Challenge</div><div class="mission"><div class="mi ${wochenTage() >= st.challenge.ziel ? "done" : ""}"><div class="ck">${wochenTage() >= st.challenge.ziel ? "✓" : "🎁"}</div><div class="bar">An ${st.challenge.ziel} Tagen das Tagesziel schaffen → <b>${esc(st.challenge.belohnung)}</b> <span class="muted">(${Math.min(wochenTage(), st.challenge.ziel)}/${st.challenge.ziel})</span><div class="pb"><i style="width:${Math.min(1, wochenTage() / st.challenge.ziel) * 100}%"></i></div></div></div></div>` : ""}
@@ -249,7 +267,9 @@ function home(){
     <button class="tile t-fe" onclick="startFehler()"><span class="badge">${st.errors.length}</span><div class="i">🎯</div><b>Fehler-Training</b><small>Bis es sitzt</small></button>
     <button class="tile t-st" onclick="album()"><div class="i">🏅</div><b>Sticker-Album</b><small>${st.stickers.length} von ${STICKER.length}</small></button>
   </div>
-  <div class="games" style="margin-top:10px"><button class="g" onclick="hoerMenu()"><span class="i">🎧</span><span><b>Hör-Modus für unterwegs</b><small>Kopfhörer rein – Vokabeln & Merkwörter anhören</small></span></button></div>
+  <div class="games" style="margin-top:10px"><button class="g" onclick="lesen()"><span class="i">📚</span><span><b>Lese-Tagebuch</b><small>${lesenMinuten(7)} Min. diese Woche gelesen · Lesen macht stark in Rechtschreibung</small></span></button>
+  <button class="g" onclick="videos()"><span class="i">📺</span><span><b>Erklär-Videos</b><small>Wenn du etwas nicht verstehst</small></span></button>
+  <button class="g" onclick="hoerMenu()"><span class="i">🎧</span><span><b>Hör-Modus für unterwegs</b><small>Kopfhörer rein – Vokabeln & Merkwörter anhören</small></span></button></div>
   <div style="text-align:center;margin-top:18px"><button class="back" onclick="eltern()">👨‍👩‍👧 Für Eltern: Statistik</button></div>`;
 }
 
@@ -752,6 +772,152 @@ function probeErgebnis(){
     <div class="muted" style="font-size:12px;margin-top:6px">Notenschlüssel zur Orientierung</div><button class="act" onclick="probe=null;home()">Fertig</button></div>`;
 }
 
+
+/* ===================================================================== KATZE (Avatar) */
+const FARBEN = {orange:["#F4A340","#E07B24","Orange",0], grau:["#A3A9B5","#7A8190","Grau",40], schwarz:["#3B3B46","#24242C","Schwarz",40],
+  weiss:["#F7F3EE","#D9D2C8","Weiß",40], creme:["#F1D9B5","#D8B98C","Creme",40], getigert:["#F4A340","#B8601A","Getigert",60], lila:["#C4A3F0","#9A6FD8","Zauber-Lila",120]};
+const HG = {zimmer:["#FDF2F8","Kuschelzimmer",0,""], garten:["#DCFCE7","Garten",50,"🌳🌼"], strand:["#E0F2FE","Strand",60,"🏖️🐚"], weltraum:["#1E1B4B","Weltraum",100,"🪐✨"],
+  schloss:["#FEF3C7","Schloss",120,"🏰"], schnee:["#EFF6FF","Winterwald",80,"❄️⛄"]};
+const SHOP = [
+  ["kopf","schleife","🎀","Schleife",25],["kopf","hut","🎩","Zylinder",40],["kopf","muetze","🧢","Kappe",30],["kopf","blumen","🌸","Blumenkranz",35],["kopf","krone","👑","Krone",90],["kopf","party","🥳","Partyhut",30],
+  ["augen","brille","🤓","Brille",30],["augen","sonne","😎","Sonnenbrille",45],["augen","herz","😍","Herzbrille",60],
+  ["hals","schal","🧣","Schal",30],["hals","glocke","🔔","Glöckchen",20],["hals","fliege","🎗️","Fliege",25],["hals","kette","📿","Perlenkette",50]];
+function katzeTick(){
+  const k = st.katze, t = today();
+  if (!k.check){ k.check = t; return; }
+  while (k.check < t){ const d = k.check; if ((st.dayXp[d] || 0) < st.goal / 2) k.gluecklich = Math.max(0, k.gluecklich - 25); k.check = addDays(d, 1); }
+  save();
+}
+function katzeStimmung(){ const g = st.katze.gluecklich, dx = st.dayXp[today()] || 0;
+  if (g >= 70) return ["froh", dx >= st.goal ? `Miau! ${dx} XP heute – ich bin sooo glücklich! 💜` : pick(["Miau! Lernen wir zusammen? 📚","Schön, dass du da bist! 😺","Ich hab dich lieb! Noch eine Runde?"])];
+  if (g >= 40) return ["ok", pick(["Miau … ein bisschen Lernen würde mich freuen 😸","Mir ist langweilig – spielen wir eine Runde?"])];
+  return ["traurig", "Ich hab Hunger und bin traurig 😿 Lern ein bisschen mit mir, dann geht's mir besser!"];
+}
+function katzeSvg(an, groesse = 92, stimmung = "froh"){
+  const [fell, dunkel] = FARBEN[an.farbe] || FARBEN.orange, hg = (HG[an.hg] || HG.zimmer)[0];
+  const augen = stimmung === "traurig"
+    ? `<path d="M74 92 q8 6 16 0" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M110 92 q8 6 16 0" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M80 100 v8" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>`
+    : `<ellipse cx="82" cy="90" rx="9" ry="${stimmung === "froh" ? 11 : 8}" fill="#1f2937"/><ellipse cx="118" cy="90" rx="9" ry="${stimmung === "froh" ? 11 : 8}" fill="#1f2937"/><circle cx="85" cy="86" r="3.2" fill="#fff"/><circle cx="121" cy="86" r="3.2" fill="#fff"/>`;
+  const mund = stimmung === "traurig" ? `<path d="M90 118 q10 -7 20 0" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : `<path d="M100 108 q-6 9 -13 4 M100 108 q6 9 13 4" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>${stimmung === "froh" ? '<ellipse cx="70" cy="108" rx="7" ry="4" fill="#F9A8D4" opacity=".7"/><ellipse cx="130" cy="108" rx="7" ry="4" fill="#F9A8D4" opacity=".7"/>' : ""}`;
+  const streifen = an.farbe === "getigert" ? `<path d="M100 44 v14 M88 46 l3 12 M112 46 l-3 12" stroke="${dunkel}" stroke-width="5" stroke-linecap="round"/><path d="M62 150 q8 4 6 12 M138 150 q-8 4 -6 12" stroke="${dunkel}" stroke-width="5" fill="none" stroke-linecap="round"/>` : "";
+  const deko = (HG[an.hg] || HG.zimmer)[3] ? `<text x="20" y="40" font-size="22">${[...(HG[an.hg][3])][0] || ""}</text><text x="160" y="190" font-size="20">${[...(HG[an.hg][3])].slice(-1)[0] || ""}</text>` : "";
+  const acc = {
+    schleife:`<path d="M58 42 l14 8 -14 8z M86 50 l-14 -8 0 16z" fill="#EC4899"/><circle cx="72" cy="50" r="5" fill="#BE185D"/>`,
+    hut:`<rect x="72" y="8" width="56" height="34" rx="4" fill="#1f2937"/><rect x="60" y="38" width="80" height="9" rx="4" fill="#1f2937"/><rect x="72" y="30" width="56" height="7" fill="#DC2626"/>`,
+    muetze:`<path d="M58 50 q42 -42 84 0z" fill="#2563EB"/><path d="M138 48 h26 q4 4 -2 7 h-28z" fill="#1D4ED8"/><circle cx="100" cy="16" r="5" fill="#1D4ED8"/>`,
+    blumen:`${[60,78,100,122,140].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 40 : 46}" r="8" fill="${["#F472B6","#FBBF24","#A78BFA","#F472B6","#FBBF24"][i]}"/><circle cx="${x}" cy="${i % 2 ? 40 : 46}" r="3" fill="#fff"/>`).join("")}`,
+    krone:`<path d="M70 44 l6 -26 14 14 10 -20 10 20 14 -14 6 26z" fill="#FBBF24" stroke="#D97706" stroke-width="2"/><circle cx="100" cy="30" r="4" fill="#E11D48"/>`,
+    party:`<path d="M100 2 l20 44 h-40z" fill="#8B5CF6"/><path d="M90 24 h20 M85 35 h30" stroke="#FDE047" stroke-width="4"/><circle cx="100" cy="4" r="6" fill="#F472B6"/>`,
+    brille:`<circle cx="82" cy="90" r="15" fill="none" stroke="#1f2937" stroke-width="4"/><circle cx="118" cy="90" r="15" fill="none" stroke="#1f2937" stroke-width="4"/><path d="M97 90 h6" stroke="#1f2937" stroke-width="4"/>`,
+    sonne:`<rect x="64" y="80" width="34" height="20" rx="9" fill="#111827"/><rect x="102" y="80" width="34" height="20" rx="9" fill="#111827"/><path d="M98 88 h4" stroke="#111827" stroke-width="4"/>`,
+    herz:`<path d="M82 101 l-14 -14 a8 8 0 0 1 14 -8 a8 8 0 0 1 14 8z" fill="#EF4444"/><path d="M118 101 l-14 -14 a8 8 0 0 1 14 -8 a8 8 0 0 1 14 8z" fill="#EF4444"/>`,
+    schal:`<path d="M62 128 q38 18 76 0 v12 q-38 18 -76 0z" fill="#DC2626"/><rect x="118" y="134" width="14" height="30" rx="4" fill="#DC2626"/><path d="M121 158 v8 M126 158 v8" stroke="#FCA5A5" stroke-width="2"/>`,
+    glocke:`<path d="M66 128 q34 14 68 0" stroke="#DC2626" stroke-width="7" fill="none"/><circle cx="100" cy="142" r="8" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>`,
+    fliege:`<path d="M100 136 l-18 -10 v20z M100 136 l18 -10 v20z" fill="#7C3AED"/><circle cx="100" cy="136" r="5" fill="#5B21B6"/>`,
+    kette:`${Array.from({length: 9}, (_, i) => `<circle cx="${72 + i * 7}" cy="${130 + Math.sin(i / 8 * Math.PI) * 9}" r="4" fill="#F9FAFB" stroke="#D1D5DB"/>`).join("")}`};
+  return `<svg width="${groesse}" height="${groesse}" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="${hg}"/>${deko}
+    <path d="M146 168 q42 -6 30 -48" stroke="${fell}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <ellipse cx="100" cy="160" rx="50" ry="34" fill="${fell}"/><ellipse cx="100" cy="166" rx="26" ry="20" fill="#FFF7ED" opacity=".55"/>
+    <ellipse cx="78" cy="190" rx="13" ry="8" fill="${fell}"/><ellipse cx="122" cy="190" rx="13" ry="8" fill="${fell}"/>
+    <path d="M56 70 l8 -46 30 26z" fill="${fell}"/><path d="M144 70 l-8 -46 -30 26z" fill="${fell}"/>
+    <path d="M64 62 l5 -28 17 16z" fill="#F9A8D4"/><path d="M136 62 l-5 -28 -17 16z" fill="#F9A8D4"/>
+    <ellipse cx="100" cy="94" rx="50" ry="44" fill="${fell}"/>${streifen}${augen}
+    <path d="M95 102 h10 l-5 6z" fill="#F472B6"/>${mund}
+    <path d="M58 104 h22 M58 112 l22 -3 M142 104 h-22 M142 112 l-22 -3" stroke="#6B7280" stroke-width="1.6"/>
+    ${acc[an.hals] || ""}${acc[an.augen] || ""}${acc[an.kopf] || ""}</svg>`;
+}
+function katzeKarte(){
+  const [stim, text] = katzeStimmung(), g = Math.round(st.katze.gluecklich);
+  return `<div class="pet" onclick="katze()"><div id="kz">${katzeSvg(st.katze.an, 84, stim)}</div><div class="bubble"><b>${esc(st.katze.name)}:</b> ${esc(text)}
+    <div class="hearts">${"❤️".repeat(Math.ceil(g / 20))}${"🤍".repeat(5 - Math.ceil(g / 20))} · antippen zum Spielen & Einkaufen</div></div></div>`;
+}
+let shopTab = "kopf";
+function katze(){
+  const k = st.katze, [stim, text] = katzeStimmung();
+  const besitzt = id => k.besitz.includes(id);
+  let items = "";
+  if (shopTab === "farbe") items = Object.entries(FARBEN).map(([id, [f, , name, preis]]) => itemHtml("farbe", id, `<span class="e" style="display:inline-block;width:30px;height:30px;border-radius:50%;background:${f}"></span>`, name, preis, k.an.farbe === id, besitzt("farbe:" + id))).join("");
+  else if (shopTab === "hg") items = Object.entries(HG).map(([id, [f, name, preis, emo]]) => itemHtml("hg", id, `<span class="e">${emo || "🛋️"}</span>`, name, preis, k.an.hg === id, besitzt("hg:" + id))).join("");
+  else items = SHOP.filter(x => x[0] === shopTab).map(([sl, id, e, name, preis]) => itemHtml(sl, id, `<span class="e">${e}</span>`, name, preis, k.an[sl] === id, besitzt(sl + ":" + id))).join("");
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>🐱 ${esc(k.name)}</b><span class="chip" style="background:#FEF3C7">🪙 ${st.coins}</span></div>
+  <div class="card q" style="min-height:0"><div id="kbig" onclick="streicheln()" style="cursor:pointer">${katzeSvg(k.an, 220, stim)}</div>
+    <div class="mid" style="font-size:17px;margin-top:6px">${esc(text)}</div>
+    <div class="hearts" style="font-size:16px">${"❤️".repeat(Math.ceil(k.gluecklich / 20))}${"🤍".repeat(5 - Math.ceil(k.gluecklich / 20))}</div>
+    <div class="row2" style="width:100%"><button class="act" onclick="fuettern()">🐟 Füttern (10 🪙)</button><button class="act gray" onclick="umbenennen()">✏️ Name</button></div>
+    <div class="muted" style="font-size:13px;margin-top:8px">${esc(k.name)} freut sich, wenn du lernst. Tippe sie an zum Streicheln! An Tagen ohne Lernen bekommt sie Hunger.</div></div>
+  <div class="tabs">${[["kopf","🎩 Kopf"],["augen","👓 Augen"],["hals","🧣 Hals"],["farbe","🎨 Fell"],["hg","🏞️ Zuhause"]].map(([t, n]) => `<button class="${shopTab === t ? "on" : ""}" onclick="shopTab='${t}';katze()">${n}</button>`).join("")}</div>
+  <div class="shop">${items}</div>`;
+}
+function itemHtml(slot, id, bild, name, preis, an, hat){
+  return `<button class="item ${an ? "an" : ""}" onclick="kaufen('${slot}','${id}',${preis})">${bild}<b>${esc(name)}</b><br><span class="muted">${an ? "✓ trägt sie" : hat || !preis ? "anziehen" : preis + " 🪙"}</span></button>`;
+}
+function kaufen(slot, id, preis){
+  const k = st.katze, key = slot + ":" + id;
+  if (!k.besitz.includes(key) && preis){
+    if (st.coins < preis){ toast(`Du brauchst noch ${preis - st.coins} 🪙 – lern weiter!`); sBad(); return; }
+    st.coins -= preis; k.besitz.push(key); sWin(); confetti(); toast("🛍️ Gekauft!");
+  }
+  if (slot === "farbe" || slot === "hg") k.an[slot] = id; else k.an[slot] = k.an[slot] === id ? "" : id;
+  save(); katze();
+}
+function fuettern(){ const k = st.katze;
+  if (st.coins < 10){ toast("Nicht genug Münzen – lern eine Runde!"); return; }
+  if (k.gluecklich >= 100){ toast(`${k.name} ist schon satt 😺`); return; }
+  st.coins -= 10; k.gluecklich = Math.min(100, k.gluecklich + 25); tone([880, 1100, 1320], .09); save(); katze(); $("#kbig").classList.add("hop"); }
+function streicheln(){ const k = st.katze; tone([700, 900], .1); $("#kbig").classList.remove("hop"); void $("#kbig").offsetWidth; $("#kbig").classList.add("hop");
+  if (Date.now() - k.gestreichelt > 3600000){ k.gestreichelt = Date.now(); k.gluecklich = Math.min(100, k.gluecklich + 3); save(); toast("💜 Schnurr …"); } }
+function umbenennen(){ const n = (window.prompt ? prompt("Wie soll deine Katze heißen?", st.katze.name) : null); if (n && n.trim()){ st.katze.name = n.trim().slice(0, 16); save(); katze(); } }
+
+/* ===================================================================== LESE-TAGEBUCH */
+function lesenMinuten(tage){ const grenze = addDays(today(), -tage + 1); return st.lesen.filter(e => e.d >= grenze).reduce((s, e) => s + e.min, 0); }
+let leseMin = 15;
+function lesen(){
+  const buecher = [...new Set(st.lesen.map(e => e.buch))].reverse();
+  const tageMitLesen = new Set(st.lesen.map(e => e.d)).size;
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>📚 Lese-Tagebuch</b><span></span></div>
+  <div class="card"><div class="mid" style="font-size:18px">Heute gelesen?</div>
+    <input class="ans" id="lb" list="bl" style="font-size:18px;text-align:left" maxlength="60" placeholder="Welches Buch?" value="${esc(buecher[0] || "")}"><datalist id="bl">${buecher.map(b => `<option value="${esc(b)}">`).join("")}</datalist>
+    <div class="muted" style="margin-top:10px">Wie lange?</div>
+    <div class="tiles" style="justify-content:flex-start">${[5, 10, 15, 20, 30, 45, 60].map(m => `<button class="lt" style="${m === leseMin ? "background:var(--brand);color:#fff" : ""}" onclick="leseMin=${m};lesenAuswahl()">${m} Min</button>`).join("")}</div>
+    <input class="ans" id="ln" style="font-size:16px;text-align:left" maxlength="140" placeholder="Was ist passiert? (1 Satz – optional, gibt +10 XP)">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:16px"><input type="checkbox" id="lf" style="width:22px;height:22px"> Buch fertig gelesen! 🎉</label>
+    <button class="act" onclick="lesenSpeichern()">📖 Eintragen</button></div>
+  <div style="height:12px"></div>
+  <div class="card"><b>Deine Lese-Bilanz</b><div class="chips" style="margin-top:8px"><span class="chip" style="background:#EDE9FE">⏱ ${lesenMinuten(9999)} Min</span><span class="chip" style="background:#EDE9FE">📅 ${tageMitLesen} Lesetage</span><span class="chip" style="background:#EDE9FE">📕 ${st.lesen.filter(e => e.fertig).length} Bücher fertig</span></div>
+    <div class="muted" style="margin-top:8px">${leseAbzeichen()}</div>
+    ${st.lesen.slice(-8).reverse().map(e => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(e.buch)}</b> · ${e.min} Min <span class="muted">${esc(e.d.slice(8) + "." + e.d.slice(5, 7) + ".")}</span>${e.fertig ? " · ✅ fertig" : ""}${e.notiz ? `<div class="muted" style="font-size:14px">${esc(e.notiz)}</div>` : ""}</div>`).join("")}</div>`;
+}
+function lesenAuswahl(){ const b = $("#lb").value, n = $("#ln").value, f = $("#lf").checked; lesen(); $("#lb").value = b; $("#ln").value = n; $("#lf").checked = f; }
+function leseAbzeichen(){ const m = lesenMinuten(9999), b = st.lesen.filter(e => e.fertig).length;
+  const A = [[60,"🐛 Leseraupe (60 Min)"],[300,"🦋 Lese-Schmetterling (300 Min)"],[600,"🦉 Lese-Eule (10 Stunden)"],[1200,"🐉 Lese-Drache (20 Stunden)"]];
+  const hat = A.filter(a => m >= a[0]).map(a => a[1]), naechst = A.find(a => m < a[0]);
+  return (hat.length ? "Abzeichen: " + hat.join(" · ") : "Noch kein Abzeichen") + (naechst ? ` – nächstes: ${naechst[1]} (noch ${naechst[0] - m} Min)` : "") + (b ? ` · 📚 ${b}× Buch beendet` : ""); }
+function lesenSpeichern(){
+  const buch = $("#lb").value.trim(); if (!buch){ toast("Wie heißt das Buch?"); return; }
+  const notiz = $("#ln").value.trim(), fertig = $("#lf").checked;
+  const vorher = lesenMinuten(9999);
+  st.lesen.push({d: today(), buch: buch.slice(0, 60), min: leseMin, notiz: notiz.slice(0, 140), fertig});
+  addXp(Math.min(60, leseMin * 2) + (notiz.length > 10 ? 10 : 0) + (fertig ? 50 : 0), null);
+  const neu = [[60],[300],[600],[1200]].find(([g]) => vorher < g && vorher + leseMin >= g);
+  if (fertig || neu){ confetti(); sWin(); toast(fertig ? "📕 Buch geschafft – super!" : "🏅 Neues Lese-Abzeichen!"); } else { sOk(); toast("📖 Eingetragen!"); }
+  save(); lesen();
+}
+
+/* ===================================================================== ERKLÄR-VIDEOS */
+const VIDEO_THEMEN = {
+  "🔢 Mathe": ["Große Zahlen lesen und schreiben","Stellenwerttafel","Zahlen runden","Zahlenstrahl","Schriftlich addieren","Schriftlich subtrahieren","Schriftlich multiplizieren","Schriftlich dividieren","Punkt vor Strich Klammern","Längen umrechnen","Gewichte umrechnen","Uhrzeit Zeitspannen berechnen","Umfang Rechteck","Flächeninhalt Rechteck","Geometrie Grundbegriffe Strecke Gerade"],
+  "✍️ Deutsch": ["das oder dass","ie oder i","s ss oder ß","Groß- und Kleinschreibung","Nomen erkennen","Wortarten Nomen Verb Adjektiv","Verlängerungsprobe b d g","ä oder e ableiten","Doppelkonsonanten","Dehnungs-h","Wörtliche Rede Zeichensetzung","Komma bei Aufzählungen","Wegbeschreibung schreiben","Personenbeschreibung"],
+  "🇬🇧 Englisch": ["simple present","present progressive","Plural Englisch","Fragewörter Englisch","can can't Englisch","Imperativ Englisch","Präpositionen Englisch in on under","Possessivbegleiter my your his her","some any Englisch","Uhrzeit auf Englisch"]};
+function videoUrl(thema, fach){ const kanal = fach.includes("Englisch") ? "Englisch einfach erklärt" : "Lehrerschmidt"; return "https://www.youtube.com/results?search_query=" + encodeURIComponent(thema + " " + kanal + " Klasse 5"); }
+function videos(){
+  const schule = (D.mathe_themen || []).map(t => MATHE_NAMEN[t]).filter(Boolean);
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>📺 Erklär-Videos</b><span></span></div>
+  <div class="note">Tipp: Erst das Video anschauen, dann gleich eine Runde zum Thema üben. Die Links öffnen YouTube mit passenden Erklär-Videos (z. B. Lehrerschmidt).</div>
+  ${schule.length ? `<div class="sec">⭐ Gerade in der Schule</div><div class="games">${schule.map(t => `<a class="vid" target="_blank" rel="noopener" href="${videoUrl(t, "Mathe")}"><span style="font-size:24px">▶️</span><b>${esc(t)}</b><span class="muted">Mathe</span></a>`).join("")}</div>` : ""}
+  ${Object.entries(VIDEO_THEMEN).map(([f, ts]) => `<div class="sec">${f}</div><div class="games">${ts.map(t => `<a class="vid" target="_blank" rel="noopener" href="${videoUrl(t, f)}"><span style="font-size:24px">▶️</span><b>${esc(t)}</b></a>`).join("")}</div>`).join("")}`;
+}
+
 /* ===================================================================== Album & Eltern */
 function album(){
   $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>🏅 Sticker-Album</b><span>${st.stickers.length}/${STICKER.length}</span></div>
@@ -790,12 +956,15 @@ function elternSeite(){
     <input class="ans" id="cp" style="font-size:17px;text-align:left" inputmode="numeric" maxlength="6" placeholder="${st.pin ? "Eltern-PIN ändern (4–6 Ziffern)" : "Eltern-PIN festlegen (4–6 Ziffern, optional)"}">
     <button class="act" onclick="elternSpeichern()">Speichern</button>
     <div class="muted" style="margin-top:6px">Diese Woche: ${wochenTage()} Tage mit Tagesziel.</div></div>
+  <div style="height:12px"></div><div class="card"><b>📚 Lesen</b><div class="muted" style="margin-top:6px">Letzte 7 Tage: ${lesenMinuten(7)} Minuten · insgesamt ${lesenMinuten(9999)} Minuten · ${st.lesen.filter(e => e.fertig).length} Bücher fertig gelesen<br>
+    ${[...new Set(st.lesen.map(e => e.buch))].slice(-5).map(esc).join(" · ") || "noch keine Einträge"}</div></div>
   ${Object.keys(st.probe).length ? `<div style="height:12px"></div><div class="card"><b>📝 Probe-Klassenarbeiten</b><table class="stat">${Object.values(st.probe).map(r => `<tr><td>${esc(r.titel)}</td><td>${esc(r.datum)}</td><td><b>${r.punkte}/${r.gesamt} P.</b> · Note ${esc(r.note)}</td></tr>`).join("")}</table></div>` : ""}
   <div class="muted" style="text-align:center;margin-top:14px;font-size:12px">Inhalte vom ${esc(D.stand || "–")} · Fortschritt wird nur auf diesem Handy gespeichert.</div>`;
 }
 
 /* ===================================================================== Start */
-(async () => { load(); await loadData(); home(); })();
+(async () => { load(); st.katze = Object.assign({name:"Mimi", gluecklich:80, check:"", besitz:["farbe:orange","hg:zimmer"], an:{farbe:"orange", hg:"zimmer", kopf:"", augen:"", hals:""}, gestreichelt:0}, st.katze || {});
+  st.lesen = st.lesen || []; katzeTick(); await loadData(); home(); })();
 try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch(e){}
 </script>
 </body>
