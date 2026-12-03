@@ -34,5 +34,75 @@
 "en": "hidden",
 "de": "versteckt",
 "emoji": "🙈"
+},
+{
+"d": "2026-12-03",
+"en": "what",
+"de": "was",
+"emoji": "❓",
+"satz": "What is your favourite sport?"
+},
+{
+"d": "2026-12-03",
+"en": "where",
+"de": "wo",
+"emoji": "📍",
+"satz": "Where do you live?"
+},
+{
+"d": "2026-12-03",
+"en": "when",
+"de": "wann",
+"emoji": "⏰",
+"satz": "When is your birthday?"
+},
+{
+"d": "2026-12-03",
+"en": "who",
+"de": "wer",
+"emoji": "🙋",
+"satz": "Who is your best friend?"
+},
+{
+"d": "2026-12-03",
+"en": "why",
+"de": "warum",
+"emoji": "🤔",
+"satz": "Why are you late?"
+},
+{
+"d": "2026-12-03",
+"en": "how",
+"de": "wie",
+"emoji": "🔄",
+"satz": "How are you today?"
+},
+{
+"d": "2026-12-03",
+"en": "the room",
+"de": "das Zimmer",
+"emoji": "🛏️",
+"satz": "My room is very tidy."
+},
+{
+"d": "2026-12-03",
+"en": "the wall",
+"de": "die Wand",
+"emoji": "🧱",
+"satz": "There is a poster on the wall."
+},
+{
+"d": "2026-12-03",
+"en": "the shelf",
+"de": "das Regal",
+"emoji": "📚",
+"satz": "The books are on the shelf."
+},
+{
+"d": "2026-12-03",
+"en": "every day",
+"de": "jeden Tag",
+"emoji": "📅",
+"satz": "I brush my teeth every day."
 }
 ]

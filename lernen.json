@@ -1,0 +1,286 @@
+{
+"stand": "2026-12-03",
+"vokabeln": [
+{
+"d": "2026-12-02",
+"en": "the clue",
+"de": "der Hinweis",
+"emoji": "🔍"
+},
+{
+"d": "2026-12-02",
+"en": "the magnifying glass",
+"de": "die Lupe",
+"emoji": "🔎"
+},
+{
+"d": "2026-12-02",
+"en": "the suspect",
+"de": "der Verdächtige",
+"emoji": "🕵️"
+},
+{
+"d": "2026-12-02",
+"en": "to solve",
+"de": "lösen (ein Rätsel)",
+"emoji": "🧩"
+},
+{
+"d": "2026-12-02",
+"en": "the footprint",
+"de": "die Fußspur",
+"emoji": "👣"
+},
+{
+"d": "2026-12-02",
+"en": "hidden",
+"de": "versteckt",
+"emoji": "🙈"
+},
+{
+"d": "2026-12-03",
+"en": "what",
+"de": "was",
+"emoji": "❓",
+"satz": "What is your favourite sport?"
+},
+{
+"d": "2026-12-03",
+"en": "where",
+"de": "wo",
+"emoji": "📍",
+"satz": "Where do you live?"
+},
+{
+"d": "2026-12-03",
+"en": "when",
+"de": "wann",
+"emoji": "⏰",
+"satz": "When is your birthday?"
+},
+{
+"d": "2026-12-03",
+"en": "who",
+"de": "wer",
+"emoji": "🙋",
+"satz": "Who is your best friend?"
+},
+{
+"d": "2026-12-03",
+"en": "why",
+"de": "warum",
+"emoji": "🤔",
+"satz": "Why are you late?"
+},
+{
+"d": "2026-12-03",
+"en": "how",
+"de": "wie",
+"emoji": "🔄",
+"satz": "How are you today?"
+},
+{
+"d": "2026-12-03",
+"en": "the room",
+"de": "das Zimmer",
+"emoji": "🛏️",
+"satz": "My room is very tidy."
+},
+{
+"d": "2026-12-03",
+"en": "the wall",
+"de": "die Wand",
+"emoji": "🧱",
+"satz": "There is a poster on the wall."
+},
+{
+"d": "2026-12-03",
+"en": "the shelf",
+"de": "das Regal",
+"emoji": "📚",
+"satz": "The books are on the shelf."
+},
+{
+"d": "2026-12-03",
+"en": "every day",
+"de": "jeden Tag",
+"emoji": "📅",
+"satz": "I brush my teeth every day."
+}
+],
+"hausaufgaben": [],
+"stundenplan": {
+"3": [
+{
+"fach": "Wirtschaft-Politik",
+"zeit": "08:15"
+},
+{
+"fach": "Erdkunde",
+"zeit": "10:05"
+},
+{
+"fach": "Deutsch",
+"zeit": "10:55"
+},
+{
+"fach": "Ordinariat",
+"zeit": "12:35"
+},
+{
+"fach": "Lernzeit Mathe",
+"zeit": "13:25"
+}
+]
+},
+"probearbeiten": [
+{
+"fach": "Deutsch",
+"datum_ka": "08.12.2026",
+"datum_iso": "2026-12-08",
+"nr": 2,
+"gesamt": 4,
+"lernzettel": [
+"Eine Wegbeschreibung ist IMMER sachlich: keine Meinungswörter wie 'toll' oder 'schrecklich', nur Fakten und Richtungen.",
+"Richtungswörter und Ortsangaben: links, rechts, geradeaus, gegenüber von, neben, zwischen, hinter – nutze mindestens 3-4 davon.",
+"Adjektive beschreiben, wie etwas ist (groß, bunt, leise) und können gesteigert werden: klein – kleiner – am kleinsten.",
+"Nomen werden immer großgeschrieben, auch wenn sie mitten im Satz stehen – frage dich: Kann ich 'der/die/das' davorsetzen?",
+"Pronomen (er, sie, es, ihm, ihr, ihnen) ersetzen ein Nomen – sie müssen zum Geschlecht des Nomens passen (der Hund -> er, die Katze -> sie, das Pferd -> es).",
+"Die vier Fälle: Nominativ (wer?), Genitiv (wessen?), Dativ (wem?), Akkusativ (wen/was?)."
+],
+"aufgaben": [
+{
+"id": "DK1",
+"titel": "Nomen großschreiben: Am Kölner Dom",
+"inhalt": [
+"Schreibe den Satz richtig ab und schreibe alle Nomen groß:",
+"vor dem großen dom treffen sich die touristen und fotografieren den hohen turm."
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK2",
+"titel": "Adjektive unterstreichen: Auf dem Weihnachtsmarkt",
+"inhalt": [
+"Lies den Text und unterstreiche alle Adjektive:",
+"Der bunte Weihnachtsmarkt liegt mitten in der Kölner Innenstadt. Süßer Duft von warmen Waffeln zieht durch die kalte Luft. Viele fröhliche Besucher stehen an den kleinen Holzhütten."
+],
+"punkte": 4,
+"emoji": "🎄🧇❄️🏮",
+"bild_im_pdf": false
+},
+{
+"id": "DK3",
+"titel": "Passendes Pronomen einsetzen: Am Rheinufer",
+"inhalt": [
+"Setze das passende Personalpronomen (er, sie, es) in die Lücke:",
+"Das Schiff fährt langsam auf dem Rhein. ___ hat ein großes rotes Segel.",
+"Die Touristin fotografiert den Dom. ___ findet ihn beeindruckend.",
+"Der Fahrradweg führt direkt am Ufer entlang. ___ ist heute gut besucht."
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK4",
+"titel": "Sachlich oder Meinung? Am Kölner Hauptbahnhof",
+"inhalt": [
+"Kreuze an, ob der Satz eine sachliche Beschreibung oder eine Meinung ist:",
+"'Vom Bahnhofsvorplatz aus sieht man direkt den Dom.' sachlich / Meinung",
+"'Der Hauptbahnhof ist viel zu voll und viel zu laut.' sachlich / Meinung",
+"'Rechts neben dem Eingang befindet sich ein Kiosk.' sachlich / Meinung"
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK5",
+"titel": "Wegbeschreibung zum Schokoladenmuseum ordnen",
+"inhalt": [
+"Diese Sätze einer Wegbeschreibung vom Rheinufer zum Schokoladenmuseum sind durcheinandergeraten. Bringe sie in die richtige Reihenfolge (1-4):",
+"___ Dort angekommen siehst du schon den süßen Duft aus dem Eingang.",
+"___ Gehe vom Rheinufer aus zuerst geradeaus bis zur kleinen Brücke.",
+"___ An der Brücke biegst du rechts ab und folgst dem Weg am Hafen.",
+"___ Nach dem Hafen gehst du noch ein kurzes Stück geradeaus weiter."
+],
+"punkte": 4,
+"emoji": "🍫🌉🚶‍♀️🏭",
+"bild_im_pdf": false
+},
+{
+"id": "DK6",
+"titel": "Adjektive steigern: Kölner Sehenswürdigkeiten",
+"inhalt": [
+"Steigere die folgenden Adjektive (Grundform - Komparativ - Superlativ):",
+"hoch - ___ - ___",
+"alt - ___ - ___",
+"bekannt - ___ - ___"
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK7",
+"titel": "Fall des unterstrichenen Nomens bestimmen: Im Schokoladenmuseum",
+"inhalt": [
+"Bestimme den Fall des unterstrichenen Nomens (Nominativ, Genitiv, Dativ oder Akkusativ):",
+"Die Führerin zeigt den Besuchern die große Schokoladenmaschine.",
+"Der Duft des Kakaos liegt im ganzen Raum.",
+"Der Mitarbeiter gibt der Besucherin eine kleine Praline."
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK8",
+"titel": "Interview-Fragen zu einem Erfinder vorbereiten",
+"inhalt": [
+"Stell dir vor, du darfst eine berühmte Erfinderin oder einen berühmten Erfinder für eine Schülerzeitung interviewen.",
+"Formuliere fünf verschiedene Interviewfragen, die du stellen würdest. Nutze dabei mindestens vier unterschiedliche Fragewörter (z. B. Was, Warum, Wie, Wann, Wo, Wer).",
+"Schreibe anschließend noch einen kurzen einleitenden Satz, in dem du erklärst, wen du interviewst und warum."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK9",
+"titel": "Fehler finden: Beschreibung des Kölner Doms verbessern",
+"inhalt": [
+"Im folgenden Text haben sich drei Fehler eingeschlichen: zwei kleingeschriebene Nomen und ein Meinungssatz. Finde alle Fehler und schreibe den Text richtig und sachlich ab:",
+"Der dom hat einen hohen turm. Er ragt weit über die Stadt hinaus. Der Dom ist viel schöner als jedes andere Gebäude der Welt. Die Fassade besteht aus grauem Stein, und sie glänzt besonders bei Sonnenschein."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+}
+],
+"loesungen": {
+"DK1": "Vor dem großen Dom treffen sich die Touristen und fotografieren den hohen Turm. (3 P. - je 1 P. für Dom, Touristen, Turm richtig großgeschrieben)",
+"DK2": "bunte, Süßer, warmen, kalte, fröhliche, kleinen (4 P. - mind. 5 von 6 richtig unterstrichen für volle Punktzahl, je fehlendes/falsches Adjektiv -1 P.)",
+"DK3": "Es (1 P.) - Sie (1 P.) - Er (1 P.)",
+"DK4": "sachlich (1 P.) - Meinung (1 P.) - sachlich (1 P.)",
+"DK5": "2 - 1 - 3 - 4 (4 P. - je richtige Position 1 P.): Gehe vom Rheinufer aus zuerst geradeaus bis zur kleinen Brücke (1). An der Brücke biegst du rechts ab und folgst dem Weg am Hafen (2). Nach dem Hafen gehst du noch ein kurzes Stück geradeaus weiter (3). Dort angekommen siehst du schon den süßen Duft aus dem Eingang (4).",
+"DK6": "hoch - höher - am höchsten (1 P.) / alt - älter - am ältesten (1 P.) / bekannt - bekannter - am bekanntesten (1 P.)",
+"DK7": "a) Akkusativ (1 P.) b) Genitiv (1 P.) c) Dativ (1 P.)",
+"DK8": "Individuelle Lösung. Beispiel: Einleitender Satz: 'Ich interviewe heute die Erfinderin Maria Keller, weil sie eine faltbare Zahnbürste für Camping-Ausflüge entwickelt hat.' Fragen (mit mind. 4 verschiedenen Fragewörtern): 1. Was hat dich dazu inspiriert, diese Erfindung zu machen? 2. Warum war es dir wichtig, dass die Zahnbürste faltbar ist? 3. Wie lange hast du an deiner Erfindung gearbeitet? 4. Wann hattest du die erste Idee dazu? 5. Wo möchtest du deine Erfindung als Nächstes vorstellen? Bewertet werden: fünf sinnvolle Fragen, mind. vier unterschiedliche Fragewörter, passender einleitender Satz, vollständige Sätze mit Fragezeichen.",
+"DK9": "Der Dom hat einen hohen Turm. Er ragt weit über die Stadt hinaus. Die Fassade besteht aus grauem Stein, und sie glänzt besonders bei Sonnenschein. (Dom groß 1 P., Turm groß 1 P., Meinungssatz gestrichen 1 P., restlicher Text korrekt übernommen 2 P.)"
+}
+}
+],
+"woerter": [],
+"wortarten": [],
+"quiz": [],
+"mathe_themen": [
+"schriftlich",
+"klammern",
+"runden",
+"zstrahl"
+]
+}
