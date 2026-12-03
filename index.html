@@ -305,14 +305,16 @@ function starteRunde(titel, fach, fragen, opts = {}){
   if (!fragen.length){ $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button></div><div class="card done"><div class="emo">🌱</div><div class="mid">Hier gibt es gerade nichts zu üben.</div></div>`; return; }
   runde = {titel, fach, fragen, i: 0, r: 0, f: 0, zeit: opts.zeit || 0, ende: opts.zeit ? Date.now() + opts.zeit * 1000 : 0, zurueck: opts.zurueck || "home()", start: Date.now(),
     nachRunde: opts.nachRunde, schule: opts.schule || null, pause: 0, tick: opts.tick || null};
-  if (runde.zeit){ timerId = setInterval(() => { if (runde.pause) return; const s = Math.max(0, Math.ceil((runde.ende - Date.now()) / 1000)); const el = $("#tm"); if (el) el.textContent = zeitText(s); if (runde.tick) runde.tick(s); if (s <= 0){ stopTimer(); fertig(); } }, 250); }
+  if (runde.zeit) startUhr();
   zeige();
 }
+function startUhr(){ stopTimer(); timerId = setInterval(() => { if (!runde || runde.pause) return; const s = Math.max(0, Math.ceil((runde.ende - Date.now()) / 1000)); const el = $("#tm"); if (el) el.textContent = zeitText(s); if (runde.tick) runde.tick(s); if (runde && !runde.pause && s <= 0){ stopTimer(); fertig(); } }, 250); }
+function weiterSpaeter(ms){ const rr = runde; setTimeout(() => { if (rr && rr.vorbei) return; if (runde === rr && !rr.pause && !(schultag && schultag.inPause && rr.schule)) weiter(); else if (runde === rr) rr.weiterOffen = true; }, ms); }
 function zeitText(s){ return runde && runde.schule ? "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : "⏱ " + s; }
 function hud(){
   const q = runde, rest = Math.max(0, Math.ceil((q.ende - Date.now()) / 1000)), p = q.schule ? 1 - rest / q.zeit : q.zeit ? (q.r + q.f) / Math.max(10, q.r + q.f + 3) : q.i / q.fragen.length;
   if (q.schule) return `<div class="hud"><span style="font-weight:800;font-size:14px;max-width:120px">${esc(q.titel)}</span><div class="prog"><i style="width:${p * 100}%"></i></div>
-    <span class="timer" id="tm">${zeitText(rest)}</span><button class="lt" style="min-width:0;padding:6px 10px;font-size:16px" onclick="pausieren('ich')">⏸</button></div><div id="klo">${q.kloOffen ? kloHtml() : ""}</div>`;
+    <span class="timer" id="tm">${zeitText(rest)}</span><button class="lt" style="min-width:0;padding:6px 10px;font-size:16px" onclick="pausieren('ich')">⏸</button><button class="lt" style="min-width:0;padding:6px 8px;font-size:16px" title="Mimi muss aufs Klo" onclick="kloGehen()">🚽</button></div><div id="klo">${q.kloOffen ? kloHtml() : ""}</div>`;
   return `<div class="hud"><button class="back" onclick="stopTimer();${q.zurueck}">✕</button><div class="prog"><i style="width:${p * 100}%"></i></div>
     <span class="timer" id="tm">${q.zeit ? "⏱ " + rest : (q.i + 1) + "/" + q.fragen.length}</span></div>`;
 }
@@ -330,8 +332,10 @@ function pausieren(wer){
   document.body.appendChild(d);
   if (klo){ tone([300, 250], .2); setTimeout(() => { const b = $("#weiterBtn"); if (b){ b.disabled = false; b.textContent = "✓ Fertig! Weiter lernen"; } const t = $("#kloTxt"); if (t) t.textContent = "Spülung! 🚽💨 Mimi hat sich die Pfoten gewaschen."; tone([500, 700, 900], .08); }, 6000); }
 }
-function fortsetzen(){ if (!runde || !runde.pause) return; runde.ende += Date.now() - runde.pause; runde.pause = 0; const d = $("#pauseOv"); if (d) d.remove(); }
+function fortsetzen(){ if (!runde || !runde.pause) return; runde.ende += Date.now() - runde.pause; runde.pause = 0; if (runde.pauseReset) runde.pauseReset(); const d = $("#pauseOv"); if (d) d.remove(); if (runde.weiterOffen) zeige(); }
 function zeige(){
+  if (!runde || runde.vorbei || (schultag && schultag.inPause && runde.schule)) return;
+  if (runde.weiterOffen){ runde.weiterOffen = false; runde.i++; if (runde.zeit && runde.i >= runde.fragen.length) runde.fragen.push(...runde.mehr()); }
   const q = runde.fragen[runde.i];
   if (!q){ fertig(); return; }
   if (q.render){ q.render(q); return; }
@@ -364,12 +368,13 @@ function bewerte(q, ok, loesung, eingabe){
   if (q.nachher) q.nachher(ok);
   if (q.sprechNachher) say(q.sprechNachher[0], q.sprechNachher[1]);
   stat(q.fach, ok); addXp(ok ? (q.xp || 10) : 2, q.fach);
-  if (q.typ === "mc"){ setTimeout(weiter, ok ? (runde.zeit ? 450 : 900) : (q.erklaerung ? 2600 : 1700)); }
-  else if (runde.zeit && ok) setTimeout(weiter, 400);
+  schulAntwort(ok);
+  if (q.typ === "mc"){ weiterSpaeter(ok ? (runde.zeit ? 450 : 900) : (q.erklaerung ? 2600 : 1700)); }
+  else if (runde.zeit && ok) weiterSpaeter(400);
 }
-function weiter(){ runde.i++; if (runde.zeit && runde.i >= runde.fragen.length) runde.fragen.push(...runde.mehr()); zeige(); }
+function weiter(){ if (!runde) return; runde.i++; if (runde.zeit && runde.i >= runde.fragen.length) runde.fragen.push(...runde.mehr()); zeige(); }
 function fertig(){
-  stopTimer();
+  stopTimer(); if (runde){ if (runde.vorbei) return; runde.vorbei = true; }
   const {r, f} = runde, n = r + f, q = n ? r / n : 0, sterne = q >= .9 ? 3 : q >= .7 ? 2 : q >= .4 ? 1 : 0;
   const min = Math.round((Date.now() - runde.start) / 60000); st.minutes[today()] = (st.minutes[today()] || 0) + Math.max(1, min);
   if (sterne === 3){ confetti(); sWin(); }
@@ -442,7 +447,7 @@ function enSalat(w){
       document.querySelectorAll(".slot .lt").forEach(b => b.onclick = () => { gelegt.splice(+b.dataset.k, 1); draw(); });
     };
     const pruef = () => { draw(); const v = gelegt.map(i => buchst[i]).join("").replace(/␣/g, " "); const ok = v.toLowerCase() === wort.toLowerCase();
-      leitner(w, ok); bewerte({...q, typ:"custom", diff:false, sprechNachher:[w.en, "en-GB"], errQ: serial(enSchreib(w))}, ok, wort); setTimeout(weiter, ok ? 1100 : 2200); };
+      leitner(w, ok); bewerte({...q, typ:"custom", diff:false, sprechNachher:[w.en, "en-GB"], errQ: serial(enSchreib(w))}, ok, wort); weiterSpaeter(ok ? 1100 : 2200); };
     draw(); }};
 }
 function enSatz(w){
@@ -460,7 +465,7 @@ function enSatz(w){
       document.querySelectorAll(".slot .lt").forEach(b => b.onclick = () => { gelegt.splice(+b.dataset.j, 1); draw(); });
     };
     const pruef = () => { draw(); const v = gelegt.map(k => teile[k].t).join(" "); const soll = woerter.join(" "); const ok = v.toLowerCase() === soll.toLowerCase();
-      bewerte({...q, xp: 15, sprechNachher:[w.satz, "en-GB"], errQ: serial(enMc(w))}, ok, w.satz); setTimeout(weiter, ok ? 1500 : 3000); };
+      bewerte({...q, xp: 15, sprechNachher:[w.satz, "en-GB"], errQ: serial(enMc(w))}, ok, w.satz); weiterSpaeter(ok ? 1500 : 3000); };
     draw(); }};
 }
 function paareSpiel(){
@@ -627,7 +632,7 @@ function zstrahlQ(){
     $("#go").onclick = () => { $("#go").disabled = true; sl.disabled = true; const abw = Math.abs(+sl.value - ziel) / max, ok = abw <= .04;
       $("#app .nl").insertAdjacentHTML("beforeend", `<div class="pin" style="left:${ziel / max * 100}%;top:26px">✅</div>`);
       bewerte({...q, xp: ok ? 15 : 2, erklaerung: `Die Zahl ${fmt(ziel)} liegt bei ✅. Tipp: Ein großer Strich = ${fmt(schritt)}.`}, ok, fmt(ziel) + (ok ? "" : ` (du warst ${Math.round(abw * 100)} % daneben)`));
-      setTimeout(weiter, ok ? 1200 : 2800); }; }};
+      weiterSpaeter(ok ? 1200 : 2800); }; }};
 }
 function maFrage(t){ if (t === "zstrahl") return zstrahlQ(); if (t === "groessen") return G[pick(["laengen","gewichte","geld"])](); if (t === "zeit") return G[pick(["uhr","zeitspanne"])](); return (G[t] || G.plusminus)(); }
 function maMix(n){ const schule = D.mathe_themen.filter(t => G[t] || t === "zstrahl"), alle = Object.keys(G).concat("zstrahl");
@@ -1018,15 +1023,16 @@ function umbenennen(){ const n = (window.prompt ? prompt("Wie soll deine Katze h
 
 
 /* ===================================================================== MIMIS SCHULE */
-/* Idee der Schülerin: Mimi geht in die Schule – echter Stundenplan, Stunden mit Zeit und Gong, Pausen zum Spielen,
-   Mimi muss manchmal aufs Klo (Pause), eigener Pause-Knopf. */
-const STUNDE_MIN = () => st.stundeMin || 4;
+/* Ideen der Schülerin: Mimi geht in die Schule – echter Stundenplan, Stunden mit Zeit und Gong, Toiletten-Knopf,
+   Pausen kommen nach einer einstellbaren Zeit (auch mitten in der Stunde) und dauern einstellbar lange.
+   Pausenhof: Spiele, Essen, Toilette, freiwilliges Übungsblatt, Schulkiosk, Ranzen. Dazu: Fleißkärtchen. */
+const SE = () => Object.assign({stunde: 4, pauseNach: 10, pauseLang: 3}, st.schulEinst || {});
 function stundenplanHeute(){
   const wd = (new Date().getDay() + 6) % 7, plan = (D.stundenplan || {})[String(wd)];
   if (plan && plan.length) return plan;
-  const alle = Object.values(D.stundenplan || {}).filter(x => x && x.length);   // Wochenende/Ferien: Mimis Spezial-Schultag
+  const alle = Object.values(D.stundenplan || {}).filter(x => x && x.length);   // Wochenende/Ferien: Spezial-Schultag
   if (alle.length) return alle[(new Date().getDate()) % alle.length];
-  return [{fach:"Mathe"}, {fach:"Deutsch"}, {fach:"Englisch"}, {fach:"Wissen"}];
+  return [{fach:"Mathe"}, {fach:"Deutsch"}, {fach:"Englisch"}, {fach:"Erdkunde"}];
 }
 function schulHeute(){ const tag = (st.schule || {})[today()]; return tag && tag.fertig ? "✓ geschafft!" : ""; }
 function fachArt(f){ f = String(f).toLowerCase();
@@ -1051,86 +1057,304 @@ function sportFragen(){
       <button class="act ok" id="ok">✓ Geschafft!</button></div><div id="fb"></div><div id="ex"></div>`;
     $("#ok").onclick = () => { runde.r++; sOk(); addXp(6, null); weiter(); }; }}));
 }
-let schultag = null;
+
+/* ---------- Schulkiosk: Schulmaterial (manches hilft im Unterricht) */
+const KIOSK = [
+  ["radiergummi","🧽","Radiergummi",25,"1× pro Stunde einen Fehler wegradieren"],
+  ["flasche","💧","Trinkflasche",20,"In der Pause gratis trinken: +1 Herz"],
+  ["gluecksbringer","🍀","Glücksbringer",60,"+2 🪙 extra für jede Schulstunde"],
+  ["federmappe","👝","Federmappe",30,"Fleißkärtchen geben 2 🪙 mehr"],
+  ["buntstifte","🖍️","Buntstifte",15,"Sammelstück"],["lineal","📏","Lineal",12,"Sammelstück"],["geodreieck","📐","Geodreieck",20,"Sammelstück"],
+  ["heft","📒","Heft",8,"Sammelstück"],["block","🗒️","Collegeblock",10,"Sammelstück"],["schere","✂️","Schere",12,"Sammelstück"],
+  ["kleber","🧴","Klebestift",8,"Sammelstück"],["stickerbogen","⭐","Stickerbogen",15,"Sammelstück"],["fueller","🖋️","Füller",35,"Sammelstück"],
+  ["globus","🌍","Mini-Globus",45,"Sammelstück"],["buch","📕","Lieblingsbuch",30,"Sammelstück"]];
+const RANZEN = {rot:[0,"Rot",0], gelb:[50,"Gelb",40], gruen:[110,"Grün",40], blau:[200,"Blau",40], lila:[260,"Lila",40], pink:[310,"Pink",40]};
+const hat = id => (st.material || []).includes(id);
+const ranzenHtml = (px = 28) => `<span style="font-size:${px}px;display:inline-block;filter:hue-rotate(${(RANZEN[st.ranzen || "rot"] || RANZEN.rot)[0]}deg)">🎒</span>`;
+
+/* ---------- Schultag */
+let schultag = null, pausenUhr = null, spielUhr = null, spielAktiv = null;
+const neuesSpiel = () => (spielAktiv = {}), aktiv = me => spielAktiv === me;
 function schuleStart(){
   stopTimer(); stopHoer();
-  const plan = stundenplanHeute();
-  schultag = {plan, i: 0, ergebnis: [], muenzen: 0};
+  const plan = stundenplanHeute(), e = SE();
+  schultag = {plan, i: 0, ergebnis: [], muenzen: 0, seitPause: 0, inPause: false, lessonRunde: null, pausenMuenzen: 0, fleiss: 0, serie: 0};
   $("#app").innerHTML = `<div class="top"><button class="back" onclick="home()">‹ Start</button><b>🏫 Mimis Schule</b><span></span></div>
   <div class="card" style="overflow:hidden;padding:0"><div id="weg" style="position:relative;height:210px;background:linear-gradient(#BAE6FD 0 62%,#86EFAC 62%)">
     <span style="position:absolute;right:10px;bottom:34px;font-size:96px">🏫</span><span style="position:absolute;left:8px;top:8px;font-size:30px">☀️</span>
     <span style="position:absolute;left:120px;top:20px;font-size:26px">☁️</span><span style="position:absolute;left:40px;bottom:12px;font-size:26px">🌳</span>
-    <div id="laeufer" style="position:absolute;left:4px;bottom:20px;transition:left 2.6s ease-in-out">${katzeSvg(st.katze.an, 96, "froh")}<span style="position:absolute;right:-6px;bottom:8px;font-size:28px">🎒</span></div></div>
+    <div id="laeufer" style="position:absolute;left:4px;bottom:20px;transition:left 2.6s ease-in-out">${katzeSvg(st.katze.an, 96, "froh")}<span style="position:absolute;right:-6px;bottom:8px">${ranzenHtml()}</span></div></div>
     <div style="padding:16px"><div class="mid" style="font-size:18px">Heute auf dem Stundenplan:</div>
     ${plan.map((x, i) => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">${i + 1}. Stunde · ${FACH_EMO[fachArt(x.fach)]} <b>${esc(x.fach)}</b>${x.zeit ? ` <span class="muted">(${esc(x.zeit)} Uhr)</span>` : ""}</div>`).join("")}
-    <div class="muted" style="margin-top:8px">Jede Stunde dauert ${STUNDE_MIN()} Minuten. Nach der 2. und 4. Stunde ist Pause zum Spielen mit ${esc(st.katze.name)}.</div>
+    <details style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">⚙️ Schul-Einstellungen</summary>${schulEinstHtml()}</details>
+    <div class="muted" style="margin-top:8px">Jede Stunde: ${e.stunde} Min · Pause nach ${e.pauseNach} Min Unterricht · Pausenlänge ${e.pauseLang} Min</div>
     <button class="act" id="losBtn" onclick="schulweg()">🎒 Los, zur Schule!</button></div></div>`;
 }
+function schulEinstHtml(){
+  const e = SE(), sel = (k, werte, einheit) => `<select style="font-size:16px;padding:6px;border-radius:8px" onchange="setSchul('${k}',this.value)">${werte.map(w => `<option value="${w}" ${e[k] === w ? "selected" : ""}>${w} ${einheit}</option>`).join("")}</select>`;
+  return `<div style="display:grid;gap:8px;margin-top:8px">
+    <label>⏱ Eine Stunde dauert ${sel("stunde", [3, 4, 5, 8, 10], "Min")}</label>
+    <label>☀️ Pause kommt nach ${sel("pauseNach", [5, 8, 10, 12, 15, 20], "Min")} Unterricht</label>
+    <label>🧃 Die Pause dauert ${sel("pauseLang", [2, 3, 5, 8, 10], "Min")}</label></div>`;
+}
+function setSchul(k, v){ st.schulEinst = Object.assign(SE(), {[k]: +v}); save(); toast("✓ Gespeichert"); }
 function schulweg(){
   $("#losBtn").disabled = true; tone([523, 659], .12);
   const w = $("#weg").clientWidth; $("#laeufer").style.left = (w - 190) + "px";
   setTimeout(() => { tone([784, 659, 523], .25); toast("🔔 Die Schulglocke läutet!"); stundeStart(); }, 2800);
 }
 function stundeStart(){
-  const st_ = schultag, x = st_.plan[st_.i], art = fachArt(x.fach), nr = st_.i + 1;
-  const fragen = schulFragen(x.fach);
-  const kloZeit = Math.random() < .5 ? Math.floor(STUNDE_MIN() * 60 * (.3 + Math.random() * .4)) : -1;   // manchmal muss Mimi mal
-  let kloGezeigt = false;
-  starteRunde(`${nr}. Std · ${FACH_EMO[art]} ${x.fach}`, art === "sport" ? "qz" : art, fragen, {zeit: STUNDE_MIN() * 60, zurueck: "home()",
-    tick: s => { if (!kloGezeigt && kloZeit > 0 && s <= kloZeit){ kloGezeigt = true; kloAlarm(); } },
-    schule: (r, f, sterne) => { st_.ergebnis.push({fach: x.fach, r, f, sterne}); st_.muenzen += 3 + sterne * 2; st.coins += 3 + sterne * 2; save(); gong(); }});
+  const t = schultag, x = t.plan[t.i], art = fachArt(x.fach), nr = t.i + 1, e = SE();
+  const kloZeit = Math.random() < .4 ? Math.floor(e.stunde * 60 * (.3 + Math.random() * .4)) : -1;   // manchmal muss Mimi von selbst
+  let kloGezeigt = false, letzt = null;
+  t.radiert = false;
+  starteRunde(`${nr}. Std · ${FACH_EMO[art]} ${x.fach}`, art === "sport" ? "qz" : art, schulFragen(x.fach), {zeit: e.stunde * 60, zurueck: "home()",
+    tick: s => {
+      if (!kloGezeigt && kloZeit > 0 && s <= kloZeit){ kloGezeigt = true; kloAlarm(); }
+      const jetzt = Date.now(); if (letzt) t.seitPause += (jetzt - letzt) / 1000; letzt = jetzt;
+      if (t.seitPause >= e.pauseNach * 60 && s > 8){ letzt = null; pauseMittenDrin(); }        // Pause kommt wirklich – auch mitten in der Stunde
+    },
+    schule: (r, f, sterne) => { const extra = hat("gluecksbringer") ? 2 : 0; t.ergebnis.push({fach: x.fach, r, f, sterne}); const m = 3 + sterne * 2 + extra;
+      t.muenzen += m; st.coins += m; save(); gong(m); }});
   runde.mehr = () => schulFragen(x.fach).slice(0, 10);
+  runde.pauseReset = () => { letzt = null; };
 }
-function kloHtml(){ return `<div class="note" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">${katzeSvg(st.katze.an, 48, "ok")}<span style="flex:1"><b>„Miau! Ich muss mal!“</b> 🚽</span><button class="act" style="width:auto;margin:0;padding:10px 14px" onclick="kloGehen()">Aufs Klo bringen</button></div>`; }
-function kloAlarm(){ runde.kloOffen = true; tone([400, 420, 400], .12); const k = $("#klo"); if (k) k.innerHTML = kloHtml(); }
-function kloGehen(){ runde.kloOffen = false; const k = $("#klo"); if (k) k.innerHTML = ""; st.katze.gluecklich = Math.min(100, st.katze.gluecklich + 5); save(); pausieren("klo"); }
-/* kloAlarm muss die nächste Frage überleben: hud() malt #klo neu – deshalb Hinweis merken */
-function gong(){
+function pauseMittenDrin(){
+  const t = schultag; if (t.inPause) return;
+  runde.pause = Date.now(); t.lessonRunde = runde; stopTimer();
+  tone([784, 659, 523], .25); toast("🔔 Pause! Die Stunde geht danach weiter.");
+  grossePause(true);
+}
+function gong(m){
   tone([659, 523, 587, 392], .3);
-  const st_ = schultag, e = st_.ergebnis[st_.ergebnis.length - 1], letzte = st_.i + 1 >= st_.plan.length, pauseJetzt = !letzte && (st_.i === 1 || st_.i === 3);
-  $("#app").innerHTML = `<div class="card done"><div class="emo">🔔</div><div class="mid">Gong! Die ${st_.i + 1}. Stunde ist vorbei.</div>
-    <div class="stars">${"⭐".repeat(e.sterne)}${"☆".repeat(3 - e.sterne)}</div><div class="muted">${esc(e.fach)}: ${e.r} richtig${e.f ? ", " + e.f + " nicht ganz" : ""} · +${3 + e.sterne * 2} 🪙</div>
+  const t = schultag, e = t.ergebnis[t.ergebnis.length - 1], letzte = t.i + 1 >= t.plan.length, pauseJetzt = !letzte && t.seitPause >= SE().pauseNach * 60 - 30;
+  $("#app").innerHTML = `<div class="card done"><div class="emo">🔔</div><div class="mid">Gong! Die ${t.i + 1}. Stunde ist vorbei.</div>
+    <div class="stars">${"⭐".repeat(e.sterne)}${"☆".repeat(3 - e.sterne)}</div><div class="muted">${esc(e.fach)}: ${e.r} richtig${e.f ? ", " + e.f + " nicht ganz" : ""} · +${m} 🪙${hat("gluecksbringer") ? " (🍀 +2)" : ""}</div>
     ${katzeSvg(st.katze.an, 130, e.sterne >= 2 ? "froh" : "ok")}
-    <button class="act" onclick="${letzte ? "schulschluss()" : pauseJetzt ? "pausenSpiel()" : "naechsteStunde()"}">${letzte ? "🎒 Schulschluss!" : pauseJetzt ? "🧶 Pause! Mit " + esc(st.katze.name) + " spielen" : "Weiter zur " + (st_.i + 2) + ". Stunde ›"}</button></div>`;
+    <button class="act" onclick="${letzte ? "schulschluss()" : pauseJetzt ? "grossePause(false)" : "naechsteStunde()"}">${letzte ? "🎒 Schulschluss!" : pauseJetzt ? "☀️ Pause!" : "Weiter zur " + (t.i + 2) + ". Stunde ›"}</button></div>`;
 }
 function naechsteStunde(){ schultag.i++; stundeStart(); }
 
-/* ---------- Pausenspiel: Maus / Wollknäuel fangen */
-let pausenTimer = null;
-function pausenSpiel(){
-  const ziel = pick([["🐭","Fang die Maus!"],["🧶","Jag das Wollknäuel!"],["🦋","Fang den Schmetterling!"],["🐟","Schnapp dir den Fisch!"]]);
-  let punkte = 0, zeit = 20;
-  $("#app").innerHTML = `<div class="top"><b>🧶 Große Pause</b><span class="timer" id="pz">⏱ ${zeit}</span></div>
-  <div class="card" style="padding:10px"><div class="mid" style="text-align:center">${ziel[1]} <span id="pp">0</span></div>
-    <div id="feld" style="position:relative;height:340px;background:#F0FDF4;border-radius:16px;overflow:hidden;touch-action:manipulation">
+/* ---------- Fleißkärtchen & Radiergummi im Unterricht (eigene Ideen) */
+function schulAntwort(ok){
+  const t = schultag; if (!t || !runde || !runde.schule) return;
+  if (ok){ t.serie++; if (t.serie % 5 === 0){ t.fleiss++; const m = hat("federmappe") ? 4 : 2; st.coins += m; t.muenzen += m; save();
+      toast(`⭐ Fleißkärtchen! (${t.fleiss}) +${m} 🪙`); tone([1047, 1319], .1); } }
+  else { t.serie = 0;
+    if (hat("radiergummi") && !t.radiert){ const fb = $("#fb"); if (fb) fb.insertAdjacentHTML("beforeend", `<div><button class="spk" id="radier">🧽 Wegradieren (1× pro Stunde)</button></div>`);
+      const b = $("#radier"); if (b) b.onclick = e => { e.stopPropagation(); t.radiert = true; runde.f = Math.max(0, runde.f - 1); runde.r++; b.remove(); toast("🧽 Wegradiert – zählt nicht als Fehler!"); }; } }
+}
+
+/* ---------- Toilette */
+function kloHtml(){ return `<div class="note" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">${katzeSvg(st.katze.an, 48, "ok")}<span style="flex:1"><b>„Miau! Ich muss mal!“</b> 🚽</span><button class="act" style="width:auto;margin:0;padding:10px 14px" onclick="kloGehen()">Aufs Klo bringen</button></div>`; }
+function kloAlarm(){ runde.kloOffen = true; tone([400, 420, 400], .12); const k = $("#klo"); if (k) k.innerHTML = kloHtml(); }
+function kloGehen(){ if (runde){ runde.kloOffen = false; } const k = $("#klo"); if (k) k.innerHTML = ""; st.katze.gluecklich = Math.min(100, st.katze.gluecklich + 3); save();
+  if (schultag && schultag.inPause) kloOverlay(() => {}); else pausieren("klo"); }
+function kloOverlay(fertigCb){
+  const d = document.createElement("div"); d.id = "pauseOv";
+  d.style.cssText = "position:fixed;inset:0;background:rgba(17,24,39,.75);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px";
+  d.innerHTML = `<div class="card done" style="max-width:420px;width:100%"><div style="position:relative;display:inline-block">${katzeSvg(st.katze.an, 150, "froh")}<span style="position:absolute;right:-18px;bottom:0;font-size:54px">🚽</span></div>
+    <div class="mid">Mimi ist auf dem Klo …</div><div class="muted" id="kloTxt">Psst, nicht stören! 🙈</div><button class="act" id="weiterBtn" disabled>Bitte warten …</button></div>`;
+  document.body.appendChild(d); tone([300, 250], .2);
+  setTimeout(() => { const t = $("#kloTxt"), b = $("#weiterBtn"); if (t) t.textContent = "Spülung! 🚽💨 Mimi hat sich die Pfoten gewaschen. 🧼"; tone([500, 700, 900], .08);
+    if (b){ b.disabled = false; b.textContent = "✓ Fertig!"; b.onclick = () => { d.remove(); fertigCb(); }; } }, 5000);
+}
+
+/* ---------- Große Pause: Pausenhof */
+function grossePause(mittenDrin){
+  const t = schultag; t.inPause = true; t.mittenDrin = mittenDrin; t.pausenMuenzen = 0;
+  if (!mittenDrin){ t.lessonRunde = null; stopTimer(); }
+  t.pauseEnde = Date.now() + SE().pauseLang * 60000;
+  clearInterval(pausenUhr);
+  pausenUhr = setInterval(() => { const s = Math.max(0, Math.ceil((t.pauseEnde - Date.now()) / 1000)); document.querySelectorAll(".puhr").forEach(el => el.textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"));
+    if (s <= 0) pausenSchluss(); }, 500);
+  pausenMenu();
+}
+const pzeit = () => `<span class="timer puhr" style="background:#FEF3C7;border-radius:99px;padding:4px 10px">⏱</span>`;
+function pausenMenu(){
+  clearInterval(spielUhr); spielAktiv = null; const [stim] = katzeStimmung();
+  const knoepfe = [["🎮","Spiele","pausenSpiele()"],["🍎","Essen & Trinken","essen()"],["🚽","Toilette","kloGehen()"],["📄","Übungsblatt","uebungInPause()"],["🛒","Schulkiosk","kiosk()"],["🎒","Mein Ranzen","ranzen()"]];
+  $("#app").innerHTML = `<div class="top"><b>☀️ Große Pause</b>${pzeit()}</div>
+  <div class="card" style="overflow:hidden;padding:0"><div style="position:relative;height:190px;background:linear-gradient(#BAE6FD 0 55%,#D6D3D1 55%)">
+    <span style="position:absolute;left:10px;top:8px;font-size:28px">☀️</span><span style="position:absolute;right:12px;top:30px;font-size:44px">🏫</span>
+    <span style="position:absolute;left:16px;bottom:14px;font-size:30px">🌳</span><span style="position:absolute;right:20px;bottom:12px;font-size:26px">⚽</span>
+    <div id="hofKatze" style="position:absolute;left:50%;bottom:6px;transform:translateX(-50%)">${katzeSvg(st.katze.an, 120, stim === "schlaeft" ? "ok" : stim)}</div></div>
+    <div style="padding:10px 14px" class="muted">${esc(st.katze.name)}: „${pick(["Endlich Pause! Was machen wir? 😺","Spielen wir was?","Ich hab Hunger … 🐟","Die Stunde war anstrengend!"])}“ · ${"❤️".repeat(Math.ceil(st.katze.gluecklich / 20))}${"🤍".repeat(5 - Math.ceil(st.katze.gluecklich / 20))}</div></div>
+  <div class="grid" style="margin-top:12px;grid-template-columns:1fr 1fr 1fr">${knoepfe.map(([e, n, f]) => `<button class="item" style="padding:14px 4px;font-size:14px" onclick="${f}"><span class="e">${e}</span><b>${n}</b></button>`).join("")}</div>
+  <button class="act gray" onclick="pausenSchluss()">🔔 Pause früher beenden</button>`;
+}
+function pausenSchluss(){
+  const t = schultag; if (!t || !t.inPause) return;
+  clearInterval(pausenUhr); clearInterval(spielUhr); spielAktiv = null; t.inPause = false; t.seitPause = 0;
+  const ov = $("#pauseOv"); if (ov) ov.remove();
+  tone([659, 784, 659, 523], .25);
+  $("#app").innerHTML = `<div class="card done"><div class="emo">🔔</div><div class="mid">Die Pause ist vorbei!</div>${katzeSvg(st.katze.an, 140, "froh")}
+    <div class="muted">${t.pausenMuenzen ? "In der Pause verdient: +" + t.pausenMuenzen + " 🪙 · " : ""}Ab in die Klasse!</div>
+    <button class="act" onclick="${t.mittenDrin ? "zurueckInStunde()" : "naechsteStunde()"}">${t.mittenDrin ? "📚 Weiter mit der Stunde" : "📚 Zur " + (t.i + 2) + ". Stunde"}</button></div>`;
+}
+function zurueckInStunde(){
+  const t = schultag; runde = t.lessonRunde; if (!runde) return naechsteStunde();
+  runde.ende += Date.now() - runde.pause; runde.pause = 0; if (runde.pauseReset) runde.pauseReset();
+  startUhr(); zeige();
+}
+
+/* ---------- Pausen-Spiele */
+function pausenSpiele(){
+  clearInterval(spielUhr); spielAktiv = null;
+  const S = [["🐭","Fang die Maus","fangSpiel()","Tippe schnell auf die Maus"],["🃏","Memory","memorySpiel()","Finde die Paare"],["🐾","Mimi sagt …","simonSpiel()","Merk dir die Reihenfolge"],
+    ["⚡","Wer ist schneller?","reaktionSpiel()","Tippe, wenn Mimi „Jetzt!“ ruft"],["🐟","Fische fangen","fischSpiel()","Fang die fallenden Fische"]];
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="pausenMenu()">‹ Pausenhof</button><b>🎮 Spiele</b>${pzeit()}</div>
+  <div class="note">In jeder Pause kannst du bis zu 15 🪙 mit Spielen verdienen (schon: ${schultag.pausenMuenzen}).</div><div style="height:10px"></div>
+  <div class="games">${S.map(([e, n, f, b]) => `<button class="g" onclick="${f}"><span class="i">${e}</span><span><b>${n}</b><small>${b}</small></span></button>`).join("")}</div>`;
+}
+function spielBelohnung(punkte, text){
+  clearInterval(spielUhr); spielAktiv = null;
+  const m = Math.max(0, Math.min(15 - schultag.pausenMuenzen, Math.ceil(punkte)));
+  schultag.pausenMuenzen += m; st.coins += m; st.katze.gluecklich = Math.min(100, st.katze.gluecklich + 4); save();
+  if (m) sWin();
+  $("#app").innerHTML = `<div class="card done">${katzeSvg(st.katze.an, 140, "froh")}<div class="mid">${esc(text)}</div><div class="muted">${m ? "+" + m + " 🪙" : "Das Pausen-Limit für Münzen ist erreicht – aber Spaß macht's trotzdem!"} · ${esc(st.katze.name)} hatte Spaß 💜</div>
+    <div class="row2"><button class="act gray" onclick="pausenMenu()">Pausenhof</button><button class="act" onclick="pausenSpiele()">Anderes Spiel</button></div></div>`;
+}
+function fangSpiel(){
+  const ziel = pick([["🐭","Fang die Maus!"],["🧶","Jag das Wollknäuel!"],["🦋","Fang den Schmetterling!"]]);
+  let punkte = 0, zeit = 20, n = 0; neuesSpiel();
+  $("#app").innerHTML = `<div class="top"><b>${ziel[1]}</b><span class="timer" id="sz">⏱ 20</span></div>
+  <div class="card" style="padding:10px"><div class="mid" style="text-align:center">Gefangen: <span id="pp">0</span></div>
+    <div style="position:relative;height:360px;background:#F0FDF4;border-radius:16px;overflow:hidden;touch-action:manipulation">
       <div style="position:absolute;left:50%;bottom:6px;transform:translateX(-50%)" id="pk">${katzeSvg(st.katze.an, 90, "froh")}</div>
-      <button id="beute" style="position:absolute;border:0;background:none;font-size:46px;padding:4px;left:40%;top:30%">${ziel[0]}</button></div>
-    <button class="act gray" onclick="pauseEnde(${0})">Pause überspringen</button></div>`;
-  const feld = $("#feld"), b = $("#beute");
-  const spring = () => { b.style.left = R(2, 78) + "%"; b.style.top = R(2, 60) + "%"; };
+      <button id="beute" style="position:absolute;border:0;background:none;font-size:46px;padding:4px;left:40%;top:30%">${ziel[0]}</button></div></div>`;
+  const b = $("#beute"), spring = () => { b.style.left = R(2, 78) + "%"; b.style.top = R(2, 62) + "%"; };
   b.onclick = () => { punkte++; $("#pp").textContent = punkte; tone([900, 1200], .06); $("#pk").classList.remove("hop"); void $("#pk").offsetWidth; $("#pk").classList.add("hop"); spring(); };
-  clearInterval(pausenTimer);
-  let n = 0; pausenTimer = setInterval(() => { n++; if (n % 4 === 0) spring(); if (n % 4 === 0){ zeit--; const z = $("#pz"); if (z) z.textContent = "⏱ " + zeit; }
-    if (zeit <= 0){ clearInterval(pausenTimer); pauseEnde(punkte); } }, 250);
+  clearInterval(spielUhr); spielUhr = setInterval(() => { n++; if (n % 4 === 0){ spring(); zeit--; const z = $("#sz"); if (z) z.textContent = "⏱ " + zeit; } if (zeit <= 0) spielBelohnung(punkte / 2, punkte + "× gefangen!"); }, 250);
 }
-function pauseEnde(punkte){
-  clearInterval(pausenTimer);
-  const m = Math.min(10, Math.floor(punkte / 2)); st.coins += m; st.katze.gluecklich = Math.min(100, st.katze.gluecklich + 8); schultag.muenzen += m; save();
-  $("#app").innerHTML = `<div class="card done">${katzeSvg(st.katze.an, 150, "froh")}<div class="mid">${punkte ? punkte + "× gefangen! +" + m + " 🪙" : "Pause vorbei!"}</div>
-    <div class="muted">${esc(st.katze.name)} hatte viel Spaß 💜 Die Glocke läutet …</div><button class="act" onclick="naechsteStunde()">🔔 Zur ${schultag.i + 2}. Stunde</button></div>`;
+function memorySpiel(){
+  const bilder = shuffle(["🐟","🧶","🐭","🥛","🎀","🦋","🌸","🍀"]).slice(0, 6), karten = shuffle([...bilder, ...bilder]);
+  let offen = [], gefunden = 0, zuege = 0, sperre = false; const me = neuesSpiel();
+  const draw = () => { if (!aktiv(me)) return; $("#app").innerHTML = `<div class="top"><button class="back" onclick="pausenSpiele()">‹ Spiele</button><b>🃏 Memory</b>${pzeit()}</div>
+    <div class="card"><div class="muted" style="text-align:center">Züge: ${zuege} · Paare: ${gefunden}/6</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px">${karten.map((k, i) => { const sicht = offen.includes(i) || k === null;
+      return `<button data-i="${i}" style="aspect-ratio:1;border:0;border-radius:12px;font-size:34px;background:${k === null ? "#DCFCE7" : sicht ? "#fff" : "linear-gradient(135deg,#A855F7,#6D28D9)"};box-shadow:0 1px 3px rgba(0,0,0,.15)">${k === null ? "✓" : sicht ? k : "🐾"}</button>`; }).join("")}</div></div>`;
+    document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (sperre || offen.includes(i) || karten[i] === null) return;
+      offen.push(i); tone([600], .05); if (offen.length === 2){ zuege++; const [a, c] = offen;
+        if (karten[a] === karten[c]){ tone([800, 1000], .08); setTimeout(() => { if (!aktiv(me)) return; karten[a] = karten[c] = null; offen = []; gefunden++; if (gefunden === 6) spielBelohnung(Math.max(3, 16 - zuege), `Alle Paare in ${zuege} Zügen!`); else draw(); }, 400); }
+        else { sperre = true; setTimeout(() => { offen = []; sperre = false; draw(); }, 800); } }
+      draw(); }); };
+  draw();
 }
+function simonSpiel(){
+  const F = [["#F87171","🐟",523],["#60A5FA","🧶",659],["#FACC15","🐭",784],["#4ADE80","🦋",988]];
+  let folge = [], pos = 0, sperre = true; const me = neuesSpiel();
+  const draw = (msg) => { if (!aktiv(me)) return; $("#app").innerHTML = `<div class="top"><button class="back" onclick="pausenSpiele()">‹ Spiele</button><b>🐾 Mimi sagt …</b>${pzeit()}</div>
+    <div class="card"><div class="mid" style="text-align:center" id="sm">${msg}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+    ${F.map(([c, e], i) => `<button data-i="${i}" style="height:110px;border:0;border-radius:18px;font-size:44px;background:${c};opacity:.55">${e}</button>`).join("")}</div></div>`;
+    document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { if (sperre) return; const i = +b.dataset.i; blink(i);
+      if (i !== folge[pos]){ sperre = true; sBad(); setTimeout(() => aktiv(me) && spielBelohnung(folge.length - 1, `Du hast dir ${folge.length - 1} Schritte gemerkt!`), 700); return; }
+      pos++; if (pos === folge.length){ sperre = true; setTimeout(runde2, 700); } }); };
+  const blink = i => { if (!aktiv(me)) return; const b = document.querySelector(`[data-i="${i}"]`); if (!b) return; b.style.opacity = 1; tone([F[i][2]], .25); setTimeout(() => { if (b) b.style.opacity = .55; }, 350); };
+  const runde2 = () => { if (!aktiv(me)) return; folge.push(R(0, 3)); pos = 0; draw(`Schau genau hin … (${folge.length})`); sperre = true;
+    folge.forEach((i, k) => setTimeout(() => blink(i), 600 + k * 600)); setTimeout(() => { if (!aktiv(me)) return; sperre = false; const m = $("#sm"); if (m) m.textContent = "Jetzt du! Tippe nach."; }, 600 + folge.length * 600); };
+  draw("Mimi zeigt dir eine Reihenfolge – mach sie nach!"); setTimeout(runde2, 900);
+}
+function reaktionSpiel(){
+  let runde_ = 0, zeiten = [], start = 0, timeout = null, bereit = false; const me = neuesSpiel();
+  const draw = (msg, farbe) => { if (!aktiv(me)) return; $("#app").innerHTML = `<div class="top"><button class="back" onclick="pausenSpiele()">‹ Spiele</button><b>⚡ Wer ist schneller?</b>${pzeit()}</div>
+    <button id="rf" style="width:100%;height:380px;border:0;border-radius:20px;background:${farbe};color:#fff;font-size:26px;font-weight:800">${msg}</button>`;
+    $("#rf").onclick = klick; };
+  const neu = () => { if (runde_ >= 5){ const d = Math.round(zeiten.reduce((a, b) => a + b, 0) / zeiten.length); spielBelohnung(d < 350 ? 8 : d < 500 ? 6 : 4, `Im Schnitt ${d} Millisekunden – ${d < 350 ? "blitzschnell wie Mimi!" : "super schnell!"}`); return; }
+    bereit = false; draw("Warte … 🐾", "#6D28D9"); timeout = setTimeout(() => { if (!aktiv(me)) return; bereit = true; start = Date.now(); draw("JETZT! 🐱", "#10B981"); tone([880], .1); }, R(1200, 3200)); };
+  const klick = () => { if (!bereit){ clearTimeout(timeout); sBad(); draw("Zu früh! 😹 Tippen zum Weitermachen", "#EF4444"); $("#rf").onclick = neu; return; }
+    zeiten.push(Date.now() - start); runde_++; tone([1200], .05); bereit = false; draw(`${zeiten[zeiten.length - 1]} ms! Tippen für die nächste Runde (${runde_}/5)`, "#2563EB"); $("#rf").onclick = neu; };
+  draw("Tippe, wenn das Feld grün wird. Tippen zum Starten!", "#6D28D9"); $("#rf").onclick = neu;
+}
+function fischSpiel(){
+  let punkte = 0, zeit = 25, fische = [], n = 0, x = 50; neuesSpiel();
+  $("#app").innerHTML = `<div class="top"><b>🐟 Fische fangen</b><span class="timer" id="sz">⏱ 25</span></div>
+  <div class="card" style="padding:10px"><div class="muted" style="text-align:center">Schieb Mimi mit dem Finger hin und her! Gefangen: <b id="pp">0</b></div>
+  <div id="see" style="position:relative;height:380px;background:linear-gradient(#E0F2FE,#BAE6FD);border-radius:16px;overflow:hidden;touch-action:none">
+    <div id="mk" style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%)">${katzeSvg(st.katze.an, 80, "froh")}</div></div></div>`;
+  const see = $("#see"), mk = $("#mk");
+  const bewege = e => { const r = see.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; x = Math.max(8, Math.min(92, cx / r.width * 100)); mk.style.left = x + "%"; };
+  see.addEventListener("pointermove", bewege); see.addEventListener("touchmove", e => { bewege(e); e.preventDefault(); }, {passive: false});
+  clearInterval(spielUhr); spielUhr = setInterval(() => { n++;
+    if (n % 18 === 0){ const el = document.createElement("span"); el.textContent = Math.random() < .15 ? "👟" : "🐟"; el.style.cssText = `position:absolute;top:-30px;font-size:30px;left:${R(5, 88)}%`; see.appendChild(el); fische.push({el, y: -30, xp: parseFloat(el.style.left), boot: el.textContent === "👟"}); }
+    fische.forEach(f => { f.y += 4; f.el.style.top = f.y + "px";
+      if (!f.weg && f.y > 300 && f.y < 350 && Math.abs(f.xp + 4 - x) < 12){ f.weg = true; f.el.remove(); if (f.boot){ sBad(); punkte = Math.max(0, punkte - 1); } else { punkte++; tone([1000, 1300], .05); } $("#pp").textContent = punkte; }
+      if (f.y > 400 && !f.weg){ f.weg = true; f.el.remove(); } });
+    fische = fische.filter(f => !f.weg);
+    if (n % 25 === 0){ zeit--; const z = $("#sz"); if (z) z.textContent = "⏱ " + zeit; }
+    if (zeit <= 0) spielBelohnung(punkte / 2, `${punkte} Fische gefangen! 🐟`); }, 40);
+}
+
+/* ---------- Essen & Trinken */
+const ESSEN = [["🍎","Apfel",3,3,"gesund"],["🍌","Banane",3,3,"gesund"],["🥕","Karotte",2,2,"gesund"],["🥪","Käsebrot",5,4,"gesund"],["🥨","Brezel",4,2,""],
+  ["🥛","Milch",3,2,"gesund"],["🧃","Apfelschorle",3,1,""],["🍫","Schokoriegel",4,1,"süß"],["🧁","Muffin",5,1,"süß"],["🐟","Fisch für Mimi",6,5,"mimi"],["🥣","Katzenmilch für Mimi",4,3,"mimi"]];
+function essen(){
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="pausenMenu()">‹ Pausenhof</button><b>🍎 Pausenbrot</b>${pzeit()}</div>
+  <div class="card q" style="min-height:0"><div id="esser">${katzeSvg(st.katze.an, 150, "froh")}</div><div class="muted" id="essTxt">Was essen wir? Gesundes macht stärker 💪 · ${"❤️".repeat(Math.ceil(st.katze.gluecklich / 20))}</div></div>
+  ${hat("flasche") ? `<button class="act" style="background:#0EA5E9" onclick="trinken()">💧 Aus der Trinkflasche trinken (gratis)</button>` : ""}
+  <div class="shop" style="margin-top:12px">${ESSEN.map(([e, n, p, h, art], i) => `<button class="item" onclick="mampf(${i})"><span class="e">${e}</span><b>${n}</b><br><span class="muted">${p} 🪙 · +${h}❤️${art === "gesund" ? " 🌱" : ""}</span></button>`).join("")}</div>`;
+}
+function mampf(i){
+  const [e, n, p, h, art] = ESSEN[i];
+  if (st.coins < p){ toast("Nicht genug Münzen 😿"); sBad(); return; }
+  if (st.katze.gluecklich >= 100){ toast(`${st.katze.name} ist schon pappsatt 😺`); return; }
+  st.coins -= p; st.katze.gluecklich = Math.min(100, st.katze.gluecklich + h * 4); save();
+  const box = $("#esser"); box.insertAdjacentHTML("beforeend", `<span style="font-size:44px;position:relative;top:-60px;transition:all .6s" id="happen">${e}</span>`);
+  setTimeout(() => { const hp = $("#happen"); if (hp){ hp.style.transform = "scale(.2)"; hp.style.opacity = 0; } }, 50);
+  tone([500, 600, 500, 650], .07); box.classList.remove("hop"); void box.offsetWidth; box.classList.add("hop");
+  $("#essTxt").textContent = art === "süß" ? `Mmmh, lecker! 🍫 Aber nicht zu viel Süßes, sonst gibt's Bauchweh 😹` : art === "mimi" ? `Miaaau! Mein Lieblingsessen! 😻 +${h}❤️` : `Mampf, mampf! ${n} macht stark! 💪 +${h}❤️`;
+  setTimeout(() => { const hp = $("#happen"); if (hp) hp.remove(); }, 700);
+}
+function trinken(){ const d = (st.trinken || {}); if (d[today() + (schultag ? schultag.i : "")]){ toast("Du hast in dieser Pause schon getrunken 💧"); return; }
+  d[today() + (schultag ? schultag.i : "")] = 1; st.trinken = d; st.katze.gluecklich = Math.min(100, st.katze.gluecklich + 20); save(); tone([700, 600, 800], .08); toast("💧 Gluck, gluck – erfrischend! +1 ❤️"); }
+
+/* ---------- Übungsblatt in der Pause (freiwillig) */
+function uebungInPause(){
+  letztesSpiel = uebungInPause;
+  const fr = shuffle([...maMix(3), ...dePool(2).map(deRichtig), ...vPool(2).map(w => enMc(w))]);
+  starteRunde("Übungsblatt", "ma", fr, {zurueck: "pausenMenu()"});
+  runde.zurueck = "pausenMenu()";
+}
+
+/* ---------- Schulkiosk & Ranzen */
+function kiosk(){
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="${schultag && schultag.inPause ? "pausenMenu()" : "home()"}">‹ Zurück</button><b>🛒 Schulkiosk</b><span class="chip" style="background:#FEF3C7">🪙 ${st.coins}</span></div>
+  <div class="note">Manche Sachen helfen dir im Unterricht! Was du kaufst, kommt in deinen Ranzen.</div>
+  <div class="sec">✨ Hilfreich im Unterricht</div><div class="shop">${KIOSK.filter(k => k[4] !== "Sammelstück").map(kioskItem).join("")}</div>
+  <div class="sec">🎒 Neue Ranzen-Farbe</div><div class="shop">${Object.entries(RANZEN).map(([id, [deg, n, p]]) => { const own = !p || (st.ranzenBesitz || []).includes(id);
+    return `<button class="item ${st.ranzen === id || (!st.ranzen && id === "rot") ? "an" : ""}" onclick="ranzenKauf('${id}')"><span class="e" style="filter:hue-rotate(${deg}deg)">🎒</span><b>${n}</b><br><span class="muted">${(st.ranzen || "rot") === id ? "✓ benutzt" : own ? "nehmen" : p + " 🪙"}</span></button>`; }).join("")}</div>
+  <div class="sec">✏️ Schulsachen zum Sammeln</div><div class="shop">${KIOSK.filter(k => k[4] === "Sammelstück").map(kioskItem).join("")}</div>`;
+}
+function kioskItem([id, e, n, p, info]){ return `<button class="item ${hat(id) ? "an" : ""}" onclick="kioskKauf('${id}')"><span class="e">${e}</span><b>${n}</b><br><span class="muted">${hat(id) ? "✓ im Ranzen" : p + " 🪙"}</span>${info !== "Sammelstück" ? `<div style="font-size:11px;color:var(--brand);margin-top:3px">${info}</div>` : ""}</button>`; }
+function kioskKauf(id){ const k = KIOSK.find(x => x[0] === id); if (hat(id)) return;
+  if (st.coins < k[3]){ toast(`Du brauchst noch ${k[3] - st.coins} 🪙`); sBad(); return; }
+  st.coins -= k[3]; st.material = (st.material || []).concat(id); save(); sWin(); toast(`${k[1]} ${k[2]} gekauft!`); kiosk(); }
+function ranzenKauf(id){ const [, n, p] = RANZEN[id], own = !p || (st.ranzenBesitz || []).includes(id);
+  if (!own){ if (st.coins < p){ toast(`Du brauchst noch ${p - st.coins} 🪙`); sBad(); return; } st.coins -= p; st.ranzenBesitz = (st.ranzenBesitz || []).concat(id); sWin(); toast(`Neuer ${n}er Ranzen! 🎒`); }
+  st.ranzen = id; save(); kiosk(); }
+function ranzen(){
+  const mein = KIOSK.filter(k => hat(k[0]));
+  $("#app").innerHTML = `<div class="top"><button class="back" onclick="${schultag && schultag.inPause ? "pausenMenu()" : "home()"}">‹ Zurück</button><b>🎒 Mein Ranzen</b>${schultag && schultag.inPause ? pzeit() : "<span></span>"}</div>
+  <div class="card q" style="min-height:0">${ranzenHtml(90)}<div class="mid" style="font-size:17px">${mein.length} von ${KIOSK.length} Schulsachen</div>
+    <div class="muted">Fleißkärtchen heute: ${schultag ? schultag.fleiss : 0} ⭐</div></div>
+  <div class="shop" style="margin-top:12px">${mein.map(([id, e, n, , info]) => `<div class="item"><span class="e">${e}</span><b>${n}</b>${info !== "Sammelstück" ? `<div style="font-size:11px;color:var(--brand)">${info}</div>` : ""}</div>`).join("") || '<div class="muted">Noch leer – im Schulkiosk gibt es Schulsachen!</div>'}</div>
+  <button class="act" onclick="kiosk()">🛒 Zum Schulkiosk</button>`;
+}
+
 function schulschluss(){
-  const st_ = schultag, ges = st_.ergebnis.reduce((s, e) => s + e.sterne, 0), max = st_.ergebnis.length * 3, bonus = 10;
-  st.coins += bonus; st_.muenzen += bonus; st.katze.gluecklich = Math.min(100, st.katze.gluecklich + 15);
+  const t = schultag, ges = t.ergebnis.reduce((s, e) => s + e.sterne, 0), max = t.ergebnis.length * 3, bonus = 10;
+  clearInterval(pausenUhr); clearInterval(spielUhr);
+  st.coins += bonus; t.muenzen += bonus; st.katze.gluecklich = Math.min(100, st.katze.gluecklich + 15);
   st.schule = st.schule || {}; st.schule[today()] = {fertig: true, sterne: ges, max}; save(); confetti(); sWin();
   const note = ges / max >= .85 ? "1" : ges / max >= .7 ? "2" : ges / max >= .5 ? "3" : "4";
   $("#app").innerHTML = `<div class="card done"><div class="mid">🎒 Schulschluss!</div>${katzeSvg(st.katze.an, 160, "froh")}
     <div class="expl" style="text-align:left;margin-top:10px"><b>📜 ${esc(st.katze.name)}s Zeugnis von heute</b>
-    ${st_.ergebnis.map(e => `<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${FACH_EMO[fachArt(e.fach)]} ${esc(e.fach)}</span><span>${"⭐".repeat(e.sterne)}${"☆".repeat(3 - e.sterne)}</span></div>`).join("")}
-    <div style="border-top:1px solid #E5E7EB;margin-top:6px;padding-top:6px"><b>Gesamt: ${ges} von ${max} Sternen · Mimi-Note ${note}</b></div></div>
-    <div class="mid" style="font-size:18px;margin-top:10px">+${st_.muenzen} 🪙 verdient!</div>
+    ${t.ergebnis.map(e => `<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${FACH_EMO[fachArt(e.fach)]} ${esc(e.fach)}</span><span>${"⭐".repeat(e.sterne)}${"☆".repeat(3 - e.sterne)}</span></div>`).join("")}
+    <div style="border-top:1px solid #E5E7EB;margin-top:6px;padding-top:6px"><b>Gesamt: ${ges} von ${max} Sternen · Mimi-Note ${note}</b><br>Fleißkärtchen: ${t.fleiss} ⭐</div></div>
+    <div class="mid" style="font-size:18px;margin-top:10px">+${t.muenzen} 🪙 verdient!</div>
     <div class="muted">${esc(st.katze.name)} läuft glücklich nach Hause 🏡</div>
     <button class="act" onclick="home()">Nach Hause</button></div>`;
+  schultag = null;
 }
 
 /* ===================================================================== LESE-TAGEBUCH */
@@ -1214,7 +1438,7 @@ function elternSeite(){
     <div class="muted" style="margin-top:6px">Mathe-Stufen: ${Object.entries(st.mlevel).map(([t, l]) => esc(MATHE_NAMEN[t] || t) + " " + l).join(" · ") || "noch Stufe 1"}</div></div>
   <div style="height:12px"></div><div class="card"><b>Tagesziel</b><div class="row2" style="margin-top:8px">${[40, 60, 100, 150].map(g => `<button class="act ${st.goal === g ? "" : "gray"}" style="padding:10px" onclick="st.goal=${g};save();eltern()">${g} XP</button>`).join("")}</div>
     <div class="muted" style="margin-top:6px">60 XP ≈ 10–15 Minuten.</div>
-    <div style="margin-top:12px"><b>Mimis Schule: Länge einer Stunde</b></div><div class="row2" style="margin-top:8px">${[3, 4, 5, 8].map(m => `<button class="act ${STUNDE_MIN() === m ? "" : "gray"}" style="padding:10px" onclick="st.stundeMin=${m};save();elternSeite()">${m} Min</button>`).join("")}</div></div>
+    <div style="margin-top:12px"><b>🏫 Mimis Schule: Stunden & Pausen</b></div>${schulEinstHtml()}</div>
   <div style="height:12px"></div><div class="card"><b>🏆 Wochen-Challenge</b><div class="muted" style="margin:4px 0 8px">Belohnung, wenn sie an so vielen Tagen pro Woche (Mo–So) das Tagesziel schafft. Leer lassen = aus.</div>
     <label>Tage pro Woche: <select id="cz" style="font-size:16px;padding:6px">${[3,4,5,6,7].map(n => `<option ${st.challenge.ziel === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
     <input class="ans" id="cb" style="font-size:17px;text-align:left" maxlength="60" placeholder="Belohnung, z. B. Kinoabend" value="${esc(st.challenge.belohnung)}">
