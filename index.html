@@ -1037,8 +1037,8 @@ function stundenplanHeute(){
 function schulHeute(){ const tag = (st.schule || {})[today()]; return tag && tag.fertig ? "✓ geschafft!" : ""; }
 function fachArt(f){ f = String(f).toLowerCase();
   if (f.includes("mathe")) return "ma"; if (f.includes("engl")) return "en"; if (f.includes("deutsch")) return "de";
-  if (f.includes("sport")) return "sport"; if (f.includes("lernzeit") || f.includes("förder")) return "fe"; return "qz"; }
-const FACH_EMO = {ma:"🔢", en:"🇬🇧", de:"✍️", sport:"⚽", fe:"🎯", qz:"🧠"};
+  if (f.includes("sport")) return "sport"; if (f.includes("lernzeit") || f.includes("förder")) return "fe"; return wissenGruppe(f) || "qz"; }
+const FACH_EMO = {ma:"🔢", en:"🇬🇧", de:"✍️", sport:"⚽", fe:"🎯", qz:"🧠", ek:"🌍", pw:"🏛️", bio:"🌱", ge:"🏺", nw:"🔬", rel:"🕊️", mu:"🎵", ku:"🎨"};
 function schulFragen(fach){
   const art = fachArt(fach);
   if (art === "ma") return maMix(30);
@@ -1046,9 +1046,7 @@ function schulFragen(fach){
   if (art === "de") return dePool(30).map((w, i) => [deRichtig, deLuecke, deDiktat][i % 3](w)).concat(shuffle(D.wortarten).slice(0, 6).map(deWortart));
   if (art === "fe"){ const e = st.errors.map(deserial).filter(Boolean); return (e.length ? shuffle(e) : maMix(10)).concat(maMix(20)); }
   if (art === "sport") return sportFragen();
-  const passend = (D.quiz || []).filter(q => String(q.fach || "").toLowerCase().includes(String(fach).toLowerCase().slice(0, 4)));
-  const qs = (passend.length ? passend : D.quiz || []).map(quizFrage);
-  return shuffle(qs).concat(maMix(10)).slice(0, 30);
+  return wissenFragen(fach, 30);
 }
 function sportFragen(){
   const U = [["🤸","10 Hampelmänner"],["🦵","10 Kniebeugen"],["🐸","5 Froschsprünge"],["🦩","20 Sekunden auf einem Bein stehen"],["🙆","10× ganz groß strecken"],["🏃","20 Sekunden auf der Stelle rennen"],["🐈","5× Katzenbuckel machen"],["👐","10× Arme kreisen"]];
@@ -1056,6 +1054,155 @@ function sportFragen(){
     $("#app").innerHTML = hud() + `<div class="card q"><div class="emo">${e}</div><div class="mid">${esc(t)}</div><div class="muted">Mimi macht mit!</div>
       <button class="act ok" id="ok">✓ Geschafft!</button></div><div id="fb"></div><div id="ex"></div>`;
     $("#ok").onclick = () => { runde.r++; sOk(); addXp(6, null); weiter(); }; }}));
+}
+
+/* ---------- Fragen-Pool je Fach (5. Klasse) – damit in Erdkunde, Politik & Co. keine Mathe-Aufgaben kommen */
+const WISSEN = {
+ek: [
+ ["Wie viele Kontinente gibt es?","7",["5","6","9"],"Afrika, Antarktika, Asien, Australien, Europa, Nordamerika und Südamerika."],
+ ["Welcher Ozean ist der größte?","Pazifik",["Atlantik","Indischer Ozean","Arktischer Ozean"],"Der Pazifik ist größer als alle Kontinente zusammen."],
+ ["Welcher Kontinent ist der größte?","Asien",["Afrika","Europa","Nordamerika"],"Asien ist der größte Kontinent – dort leben auch die meisten Menschen."],
+ ["Welcher Kontinent ist der kleinste?","Australien",["Europa","Antarktika","Südamerika"],"Australien ist der kleinste Kontinent."],
+ ["Auf welchem Kontinent liegt Deutschland?","Europa",["Asien","Afrika","Nordamerika"],"Deutschland liegt mitten in Europa."],
+ ["Auf welchem Kontinent liegt Ägypten?","Afrika",["Asien","Europa","Südamerika"],"Ägypten liegt im Nordosten von Afrika."],
+ ["Was ist die Hauptstadt von Deutschland?","Berlin",["Bonn","Köln","München"],"Berlin ist die Hauptstadt und die größte Stadt Deutschlands."],
+ ["Was ist die Hauptstadt von Nordrhein-Westfalen?","Düsseldorf",["Köln","Dortmund","Bonn"],"Düsseldorf ist die Landeshauptstadt. Köln ist aber die größte Stadt in NRW."],
+ ["Welcher Fluss fließt durch Köln?","Rhein",["Main","Elbe","Donau"],"Der Rhein fließt durch Köln, Bonn und Düsseldorf."],
+ ["Wie viele Bundesländer hat Deutschland?","16",["12","14","18"],"Deutschland hat 16 Bundesländer, eins davon ist NRW."],
+ ["Wie viele Nachbarländer hat Deutschland?","9",["5","7","11"],"Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien, Niederlande."],
+ ["Welcher Berg ist der höchste in Deutschland?","Zugspitze",["Brocken","Feldberg","Watzmann"],"Die Zugspitze in den Alpen ist 2962 m hoch."],
+ ["An welche Meere grenzt Deutschland im Norden?","Nordsee und Ostsee",["Mittelmeer und Nordsee","Schwarzes Meer und Ostsee","Atlantik und Mittelmeer"],"Im Norden liegen die Nordsee und die Ostsee."],
+ ["Wo ist auf einer Karte meistens Norden?","Oben",["Unten","Links","Rechts"],"Karten sind fast immer so gedruckt, dass Norden oben ist."],
+ ["In welcher Himmelsrichtung geht die Sonne auf?","Im Osten",["Im Westen","Im Norden","Im Süden"],"Die Sonne geht im Osten auf und im Westen unter."],
+ ["Welche Himmelsrichtung liegt gegenüber von Osten?","Westen",["Norden","Süden","Nordosten"],"Osten und Westen liegen sich gegenüber, ebenso Norden und Süden."],
+ ["Wohin zeigt die Nadel eines Kompasses?","Nach Norden",["Nach Süden","Nach Osten","Nach Westen"],"Die Kompassnadel ist ein kleiner Magnet und zeigt nach Norden."],
+ ["Was erklärt die Legende einer Karte?","Was die Zeichen und Farben bedeuten",["Wer die Karte gemalt hat","Wie alt die Karte ist","Eine Sage aus alter Zeit"],"In der Legende (Zeichenerklärung) steht, was Farben und Symbole bedeuten."],
+ ["Maßstab 1 : 100 000 – wie weit ist 1 cm auf der Karte in Wirklichkeit?","1 km",["100 m","10 km","100 km"],"100 000 cm sind 1000 m, also 1 km."],
+ ["Wie heißt die Linie, die die Erde in Nord- und Südhalbkugel teilt?","Äquator",["Nullmeridian","Polarkreis","Wendekreis"],"Der Äquator ist der längste Breitenkreis."],
+ ["Durch welche Stadt verläuft der Nullmeridian?","London (Greenwich)",["Paris","Berlin","Rom"],"Der Nullmeridian verläuft durch Greenwich, einen Stadtteil von London."],
+ ["Was bedeutet die Farbe Grün auf einer physischen Karte?","Tiefland",["Hohes Gebirge","Wasser","Wüste"],"Grün = niedriges Land, Gelb/Braun = höheres Land, Blau = Wasser."],
+ ["Was bedeutet die Farbe Blau auf einer Karte?","Wasser",["Tiefland","Wald","Gebirge"],"Meere, Seen und Flüsse sind blau."],
+ ["Ab wie vielen Einwohnern ist eine Stadt eine Großstadt?","100 000",["10 000","50 000","1 Million"],"Großstadt = mindestens 100 000 Einwohner. Köln hat über 1 Million."],
+ ["Welcher Fluss hat die längste Strecke in Deutschland?","Rhein",["Donau","Elbe","Weser"],"Der Rhein fließt rund 865 km durch Deutschland."],
+ ["Was wird im Rheinischen Revier westlich von Köln abgebaut?","Braunkohle",["Gold","Salz","Diamanten"],"Dort gibt es große Braunkohle-Tagebaue, z. B. Garzweiler."],
+ ["Wofür war das Ruhrgebiet früher besonders bekannt?","Steinkohle und Stahl",["Weinbau","Fischfang","Tourismus am Meer"],"Im Ruhrgebiet gab es viele Zechen und Stahlwerke."],
+ ["Welcher Ozean liegt zwischen Europa und Amerika?","Atlantik",["Pazifik","Indischer Ozean","Südpolarmeer"],"Der Atlantische Ozean trennt Europa und Afrika von Amerika."]],
+pw: [
+ ["Wer wird von der Klasse gewählt, um sie zu vertreten?","Klassensprecher/in",["Schulleiter/in","Hausmeister/in","Klassenlehrer/in"],"Die Klasse wählt Klassensprecher/innen – das ist Demokratie in der Schule."],
+ ["Wofür steht „SV“ in der Schule?","Schülervertretung",["Schulverwaltung","Sportverein","Stundenvertretung"],"Die SV vertritt die Interessen aller Schülerinnen und Schüler."],
+ ["In welchem Jahr wurde die UN-Kinderrechtskonvention beschlossen?","1989",["1949","1999","2009"],"1989 haben die Vereinten Nationen die Kinderrechte beschlossen."],
+ ["Was ist ein Kinderrecht?","Das Recht auf Bildung",["Das Recht auf ein eigenes Handy","Das Recht, nie Hausaufgaben zu machen","Das Recht auf Taschengeld ab 3 Jahren"],"Kinder haben z. B. ein Recht auf Bildung, Schutz, Spiel und Freizeit."],
+ ["Bis zu welchem Alter ist man nach dem Gesetz ein Kind?","Unter 14 Jahren",["Unter 10 Jahren","Unter 12 Jahren","Unter 18 Jahren"],"Kinder sind unter 14, Jugendliche 14 bis 17 Jahre alt."],
+ ["Ab welchem Alter ist man volljährig?","18",["14","16","21"],"Mit 18 ist man in Deutschland volljährig."],
+ ["Ab welchem Alter darf man bei der Bundestagswahl wählen?","18",["14","16","21"],"Bei der Bundestagswahl darf man ab 18 Jahren wählen."],
+ ["Was ist ein Grundbedürfnis?","Essen und Trinken",["Eine Spielkonsole","Markenschuhe","Ein Urlaub am Meer"],"Grundbedürfnisse braucht jeder Mensch zum Leben: Essen, Trinken, Kleidung, Wohnung."],
+ ["Was sagt der „Taschengeldparagraf“?","Kinder ab 7 dürfen mit ihrem Taschengeld kleine Dinge selbst kaufen",["Eltern müssen jede Woche 10 € zahlen","Kinder dürfen alles kaufen","Taschengeld gibt es erst ab 18"],"Kleine Einkäufe vom eigenen Taschengeld sind erlaubt."],
+ ["Wer leitet die Verwaltung einer Stadt?","Der/die Bürgermeister/in",["Der/die Bundeskanzler/in","Der/die Schulleiter/in","Der/die Polizeichef/in"],"In großen Städten wie Köln heißt das Amt Oberbürgermeister/in."],
+ ["Wie heißt das Parlament, das alle Deutschen wählen?","Bundestag",["Landtag","Stadtrat","Bundesrat"],"Den Bundestag wählen alle wahlberechtigten Deutschen."],
+ ["In welcher Stadt sitzt der Bundestag?","Berlin",["Bonn","Köln","Frankfurt"],"Der Bundestag tagt im Reichstagsgebäude in Berlin."],
+ ["Was bedeutet „Demokratie“?","Herrschaft des Volkes",["Herrschaft eines Königs","Herrschaft der Reichen","Herrschaft der Lehrer"],"Das Wort kommt aus dem Griechischen: demos = Volk, kratia = Herrschaft."],
+ ["Was will Werbung vor allem erreichen?","Dass man etwas kauft",["Dass man weniger kauft","Dass man spart","Dass man nichts merkt"],"Werbung macht Produkte interessant, damit wir sie kaufen."],
+ ["Wie funktioniert eine Mehrheitsentscheidung?","Was die meisten Stimmen hat, gilt",["Der Lauteste entscheidet","Der Älteste entscheidet","Es wird gelost"],"Bei einer Abstimmung gewinnt die Mehrheit."],
+ ["Wie geht Artikel 1 des Grundgesetzes weiter: „Die Würde des Menschen ist …“?","unantastbar",["verhandelbar","freiwillig","bezahlbar"],"Jeder Mensch muss mit Respekt behandelt werden."],
+ ["Was ist Mobbing?","Jemand wird immer wieder absichtlich geärgert oder ausgeschlossen",["Ein einmaliger Streit","Ein Mannschaftsspiel","Eine Klassenfahrt"],"Mobbing passiert wiederholt und mit Absicht. Hol dir Hilfe bei Erwachsenen!"],
+ ["Welche Nummer ist die „Nummer gegen Kummer“ für Kinder?","116 111",["110","112","0800 123"],"Unter 116 111 kann man kostenlos und anonym über Sorgen sprechen."],
+ ["Wie heißt das Geld in Deutschland?","Euro",["Mark","Dollar","Franken"],"Seit 2002 bezahlen wir mit Euro-Scheinen und Münzen."],
+ ["Viele wollen etwas kaufen, aber es gibt nur wenig davon. Wie wird der Preis meistens?","Höher",["Niedriger","Gleich","Kostenlos"],"Hohe Nachfrage und wenig Angebot machen Dinge teurer."],
+ ["Was ist eine Patchworkfamilie?","Eltern bringen Kinder aus früheren Beziehungen mit",["Eine Familie mit sehr vielen Kindern","Eine Familie, die Decken näht","Großeltern, Eltern und Kinder in einem Haus"],"Wie ein Flickenteppich aus verschiedenen Teilen."],
+ ["Was solltest du im Internet nicht einfach teilen?","Deine Adresse und Passwörter",["Ein Bild von einer Blume","Deine Lieblingsfarbe","Einen Witz"],"Private Daten bleiben privat!"],
+ ["Wie viele Länder gehören zur Europäischen Union?","27",["12","20","35"],"Seit dem Austritt Großbritanniens 2020 sind es 27 Länder."],
+ ["Was ist Sparen?","Geld nicht ausgeben und für später zurücklegen",["Geld verschenken","Geld leihen","Alles sofort kaufen"],"Wer spart, kann sich später größere Wünsche erfüllen."]],
+bio: [
+ ["Woran erkennt man Säugetiere?","Die Jungen trinken Milch bei der Mutter",["Sie legen Eier mit harter Schale","Sie haben Federn","Sie atmen mit Kiemen"],"Säugetiere säugen ihre Jungen mit Milch."],
+ ["Welches Tier ist ein Säugetier?","Wal",["Hai","Pinguin","Krokodil"],"Wale leben im Meer, atmen aber Luft und säugen ihre Jungen."],
+ ["Wie viele Klassen von Wirbeltieren gibt es?","5",["3","4","7"],"Fische, Amphibien (Lurche), Reptilien, Vögel und Säugetiere."],
+ ["Zu welcher Tiergruppe gehört der Frosch?","Amphibien (Lurche)",["Reptilien","Fische","Säugetiere"],"Frösche leben als Kaulquappen im Wasser und später auch an Land."],
+ ["Was fressen Katzen hauptsächlich?","Fleisch",["Gras","Körner","Obst"],"Katzen sind Fleischfresser – wie Mimi! 🐟"],
+ ["Wie viele Zähne hat ein Milchgebiss?","20",["16","28","32"],"Das Milchgebiss hat 20 Zähne, das Erwachsenengebiss bis zu 32."],
+ ["Welches Gas geben Pflanzen bei Licht ab?","Sauerstoff",["Kohlenstoffdioxid","Stickstoff","Helium"],"Bei der Fotosynthese entsteht Sauerstoff, den wir atmen."],
+ ["Wo in der Blüte entsteht der Blütenstaub (Pollen)?","In den Staubblättern",["In den Kelchblättern","In der Wurzel","Im Stängel"],"Die Staubblätter bilden den Pollen."],
+ ["Was pumpt das Blut durch den Körper?","Das Herz",["Die Lunge","Der Magen","Die Leber"],"Das Herz ist ein Muskel und pumpt ununterbrochen."],
+ ["Wie viele Knochen hat ein erwachsener Mensch ungefähr?","206",["50","106","506"],"Ein Erwachsener hat etwa 206 Knochen."],
+ ["Von welchem Tier stammt der Hund ab?","Vom Wolf",["Vom Fuchs","Vom Bären","Von der Katze"],"Hunde wurden vor vielen tausend Jahren aus Wölfen gezüchtet."],
+ ["Wie viele Mägen hat eine Kuh?","4",["1","2","6"],"Pansen, Netzmagen, Blättermagen und Labmagen – Kühe sind Wiederkäuer."],
+ ["Warum sind Vogelknochen besonders leicht?","Sie sind hohl",["Sie sind aus Holz","Sie sind sehr klein","Vögel haben keine Knochen"],"Hohle Knochen helfen beim Fliegen."],
+ ["Welches Tier hält Winterschlaf?","Igel",["Fuchs","Reh","Spatz"],"Der Igel schläft im Winter, weil er dann kaum Futter findet."],
+ ["Womit atmen Fische?","Mit Kiemen",["Mit der Lunge","Mit der Haut allein","Mit den Flossen"],"Kiemen holen den Sauerstoff aus dem Wasser."]],
+ge: [
+ ["Wer hat die Stadt Köln gegründet?","Die Römer",["Die Griechen","Die Ägypter","Die Wikinger"],"Köln hieß bei den Römern „Colonia“ – daher der Name Köln."],
+ ["Wie lebten die Menschen in der Altsteinzeit?","Als Jäger und Sammler",["In großen Städten","Als Bauern mit Traktoren","In Burgen"],"Sie zogen umher und jagten Tiere und sammelten Pflanzen."],
+ ["Was passierte in der Jungsteinzeit?","Die Menschen wurden sesshaft und betrieben Ackerbau",["Die Menschen erfanden das Auto","Die Menschen bauten Pyramiden in Köln","Die Menschen lebten nur auf Bäumen"],"Sie bauten Häuser, hielten Tiere und bauten Getreide an."],
+ ["Wofür wurden die Pyramiden in Ägypten gebaut?","Als Gräber für Pharaonen",["Als Wohnhäuser","Als Schulen","Als Kornspeicher"],"Die Pharaonen wurden darin bestattet."],
+ ["Wie heißt die Schrift der alten Ägypter?","Hieroglyphen",["Runen","Keilschrift","Lateinschrift"],"Hieroglyphen sind Bilderzeichen."],
+ ["Welcher Fluss war für das alte Ägypten lebenswichtig?","Nil",["Rhein","Amazonas","Donau"],"Der Nil brachte jedes Jahr fruchtbaren Schlamm auf die Felder."],
+ ["Was ist eine Geschichtsquelle?","Alles, was aus der Vergangenheit übrig ist",["Ein Wasserbrunnen","Ein neuer Film","Eine Erfindung von heute"],"Quellen sind z. B. Briefe, Werkzeuge, Bilder oder Gebäude."],
+ ["Was bedeutet „v. Chr.“?","Vor Christi Geburt",["Vor Christoph","Viel Chronik","Von Christen"],"Die Jahre werden von Christi Geburt aus gezählt."],
+ ["Was liegt länger zurück?","100 v. Chr.",["100 n. Chr.","Beides gleich","Das Jahr 2000"],"Vor Christus liegt vor nach Christus."],
+ ["Woher stammen die Olympischen Spiele?","Aus Griechenland",["Aus Italien","Aus Ägypten","Aus Deutschland"],"Die ersten Spiele fanden in Olympia in Griechenland statt."],
+ ["Wo wurde die Gletschermumie Ötzi gefunden?","In den Alpen",["In der Wüste","Im Meer","In einer Pyramide"],"Ötzi wurde 1991 in einem Gletscher in den Ötztaler Alpen gefunden."]],
+nw: [
+ ["Bei wie viel Grad gefriert Wasser?","0 °C",["10 °C","−10 °C","100 °C"],"Unter 0 °C wird Wasser zu Eis."],
+ ["Bei wie viel Grad kocht Wasser?","100 °C",["50 °C","80 °C","200 °C"],"Bei 100 °C siedet Wasser und wird zu Wasserdampf."],
+ ["Welche drei Zustände kann Wasser haben?","Fest, flüssig, gasförmig",["Hart, weich, nass","Kalt, warm, heiß","Klein, mittel, groß"],"Eis, Wasser und Wasserdampf."],
+ ["Was zieht ein Magnet an?","Eisen",["Holz","Glas","Plastik"],"Magnete ziehen Eisen, Nickel und Kobalt an."],
+ ["Was passiert, wenn zwei gleiche Magnetpole zusammenkommen?","Sie stoßen sich ab",["Sie ziehen sich an","Nichts","Sie werden warm"],"Gleiche Pole stoßen sich ab, verschiedene ziehen sich an."],
+ ["Wann leuchtet eine Lampe im Stromkreis?","Wenn der Stromkreis geschlossen ist",["Wenn der Stromkreis offen ist","Nur am Tag","Wenn keine Batterie dran ist"],"Strom fließt nur in einem geschlossenen Kreis."],
+ ["Welcher Stoff leitet Strom gut?","Kupfer",["Holz","Gummi","Plastik"],"Metalle wie Kupfer sind gute Leiter. Kabel sind innen aus Kupfer."],
+ ["Womit misst man die Temperatur?","Mit einem Thermometer",["Mit einem Lineal","Mit einer Waage","Mit einem Kompass"],"Thermo = Wärme, Meter = messen."],
+ ["Wie entsteht ein Schatten?","Ein Gegenstand hält das Licht auf",["Licht wird lauter","Der Gegenstand wird kalt","Durch Wind"],"Licht breitet sich gerade aus. Hinter einem Gegenstand entsteht ein Schatten."],
+ ["Warum hört man im Weltall keinen Schall?","Es gibt dort keine Luft",["Es ist zu kalt","Es ist zu dunkel","Die Sterne sind zu laut"],"Schall braucht Luft oder einen anderen Stoff, um sich auszubreiten."]],
+rel: [
+ ["Was feiern Christen an Weihnachten?","Die Geburt von Jesus",["Die Auferstehung von Jesus","Den Beginn des Sommers","Das neue Jahr"],"Weihnachten ist das Fest der Geburt Jesu."],
+ ["Was feiern Christen an Ostern?","Die Auferstehung von Jesus",["Die Geburt von Jesus","Die Ernte","Den Winteranfang"],"Ostern ist das wichtigste Fest im Christentum."],
+ ["Wie heißt das heilige Buch im Islam?","Koran",["Bibel","Tora","Veden"],"Der Koran ist das heilige Buch der Muslime."],
+ ["Wie heißt das heilige Buch der Christen?","Bibel",["Koran","Tora","Talmud"],"Die Bibel besteht aus Altem und Neuem Testament."],
+ ["Wie heißt das Gotteshaus im Judentum?","Synagoge",["Moschee","Kirche","Tempel"],"Kirche (Christentum), Moschee (Islam), Synagoge (Judentum)."],
+ ["Wie heißt das Gotteshaus im Islam?","Moschee",["Synagoge","Kirche","Kapelle"],"In der Moschee beten Muslime."],
+ ["Welches Fest feiern Muslime am Ende des Fastenmonats Ramadan?","Zuckerfest",["Chanukka","Ostern","Erntedank"],"Nach dem Ramadan wird das Zuckerfest (Eid al-Fitr) gefeiert."],
+ ["Wie lautet die „Goldene Regel“?","Behandle andere so, wie du selbst behandelt werden möchtest",["Wer zuerst kommt, gewinnt","Gold ist wichtiger als Freunde","Immer recht haben"],"Diese Regel gibt es in vielen Religionen und Kulturen."]],
+mu: [
+ ["Wie viele Linien hat ein Notensystem?","5",["3","4","6"],"Noten stehen auf und zwischen 5 Linien."],
+ ["Wie viele Schläge dauert eine ganze Note im 4/4-Takt?","4",["1","2","3"],"Ganze Note = 4, halbe Note = 2, Viertelnote = 1 Schlag."],
+ ["Wie viele Schläge dauert eine halbe Note?","2",["1","3","4"],"Eine halbe Note ist halb so lang wie eine ganze."],
+ ["Was bedeutet „forte“ (f) in der Musik?","Laut",["Leise","Schnell","Langsam"],"forte = laut, piano = leise."],
+ ["Was bedeutet „piano“ (p)?","Leise",["Laut","Schnell","Hoch"],"piano kommt aus dem Italienischen und heißt leise."],
+ ["Zu welcher Instrumentengruppe gehört die Geige?","Streichinstrumente",["Blechblasinstrumente","Schlaginstrumente","Tasteninstrumente"],"Die Geige wird mit einem Bogen gestrichen."],
+ ["Zu welcher Gruppe gehört die Trompete?","Blechblasinstrumente",["Holzblasinstrumente","Streichinstrumente","Zupfinstrumente"],"Die Trompete ist aus Blech und wird angeblasen."],
+ ["In welcher Stadt wurde Ludwig van Beethoven geboren?","Bonn",["Köln","Wien","Berlin"],"Beethoven wurde 1770 in Bonn geboren."],
+ ["Welcher Schlüssel steht meistens am Anfang einer Melodie für hohe Töne?","Violinschlüssel",["Bassschlüssel","Hausschlüssel","Autoschlüssel"],"Der Violinschlüssel heißt auch G-Schlüssel."]],
+ku: [
+ ["Welche drei Grundfarben hat der Malkasten?","Rot, Gelb, Blau",["Rot, Grün, Weiß","Schwarz, Weiß, Grau","Orange, Lila, Grün"],"Aus Rot, Gelb und Blau kann man viele andere Farben mischen."],
+ ["Welche Farbe entsteht aus Gelb und Blau?","Grün",["Orange","Lila","Braun"],"Gelb + Blau = Grün."],
+ ["Welche Farbe entsteht aus Rot und Gelb?","Orange",["Grün","Lila","Rosa"],"Rot + Gelb = Orange."],
+ ["Welche Farbe entsteht aus Rot und Blau?","Violett (Lila)",["Grün","Orange","Gelb"],"Rot + Blau = Violett."],
+ ["Welche Farbe ist die Komplementärfarbe (Gegenfarbe) von Rot?","Grün",["Orange","Blau","Gelb"],"Im Farbkreis liegen Rot und Grün sich gegenüber."],
+ ["Welche Farbe gilt als „warme“ Farbe?","Orange",["Blau","Türkis","Grau"],"Rot, Orange und Gelb wirken warm, Blau wirkt kalt."],
+ ["Wer hat die „Mona Lisa“ gemalt?","Leonardo da Vinci",["Vincent van Gogh","Pablo Picasso","Claude Monet"],"Das Bild hängt im Louvre in Paris."],
+ ["Was mischt man zu einer Farbe, um sie heller zu machen?","Weiß",["Schwarz","Braun","Wasser allein"],"Mit Weiß wird eine Farbe heller, mit Schwarz dunkler."]]
+};
+function wissenGruppe(f){
+  const s = String(f || "").toLowerCase().trim(), kurz = s.replace(/[^a-zäöü]/g, "");
+  const K = {ek:["ek","geo"], pw:["pk","wp","po","pw","sw"], bio:["bi","bio"], ge:["ge","gs"], nw:["ph","ch","nw","te","tc"], rel:["rk","er","re","rel","pp","isl","eth"], mu:["mu"], ku:["ku","tx"]};
+  for (const [g, ab] of Object.entries(K)) if (ab.includes(kurz)) return g;
+  if (/erdkunde|geograph/.test(s)) return "ek";
+  if (/politik|wirtschaft|gesellschaft|sozial/.test(s)) return "pw";
+  if (/bio/.test(s)) return "bio";
+  if (/geschicht/.test(s)) return "ge";
+  if (/physik|chemie|naturwiss|technik/.test(s)) return "nw";
+  if (/relig|philosoph|ethik/.test(s)) return "rel";
+  if (/musik/.test(s)) return "mu";
+  if (/kunst|textil/.test(s)) return "ku";
+  return null;
+}
+const wissenFrage = g => ([frage, richtig, falsch, erkl]) => ({fach: {ek:"Erdkunde", pw:"Politik", bio:"Biologie", ge:"Geschichte", nw:"Naturwissenschaften", rel:"Religion", mu:"Musik", ku:"Kunst"}[g], frage, antworten: [richtig, ...falsch], richtig: 0, erklaerung: erkl});
+function wissenFragen(fach, n = 30){
+  const g = wissenGruppe(fach), gesellschaft = /gesellschaft/i.test(String(fach));
+  const gruppen = gesellschaft ? ["ek", "pw", "ge"] : g ? [g] : Object.keys(WISSEN);
+  const ausMail = (D.quiz || []).filter(q => g || gesellschaft ? gruppen.includes(wissenGruppe(q.fach)) : true);
+  const eigene = gruppen.flatMap(k => WISSEN[k].map(wissenFrage(k)));
+  let pool = shuffle(ausMail).concat(shuffle(eigene)), out = [];
+  while (out.length < n && pool.length) out = out.concat(pool.slice(0, n - out.length));
+  return out.map(quizFrage);
 }
 
 /* ---------- Schulkiosk: Schulmaterial (manches hilft im Unterricht) */
@@ -1108,7 +1255,7 @@ function stundeStart(){
   const kloZeit = Math.random() < .4 ? Math.floor(e.stunde * 60 * (.3 + Math.random() * .4)) : -1;   // manchmal muss Mimi von selbst
   let kloGezeigt = false, letzt = null;
   t.radiert = false;
-  starteRunde(`${nr}. Std · ${FACH_EMO[art]} ${x.fach}`, art === "sport" ? "qz" : art, schulFragen(x.fach), {zeit: e.stunde * 60, zurueck: "home()",
+  starteRunde(`${nr}. Std · ${FACH_EMO[art]} ${x.fach}`, ["ma", "en", "de", "fe"].includes(art) ? art : "qz", schulFragen(x.fach), {zeit: e.stunde * 60, zurueck: "home()",
     tick: s => {
       if (!kloGezeigt && kloZeit > 0 && s <= kloZeit){ kloGezeigt = true; kloAlarm(); }
       const jetzt = Date.now(); if (letzt) t.seitPause += (jetzt - letzt) / 1000; letzt = jetzt;
