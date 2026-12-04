@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-03",
+"stand": "2026-12-04",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -106,6 +106,76 @@
 "de": "jeden Tag",
 "emoji": "📅",
 "satz": "I brush my teeth every day."
+},
+{
+"d": "2026-12-04",
+"en": "the question",
+"de": "die Frage",
+"emoji": "❓",
+"satz": "She asks a question in class."
+},
+{
+"d": "2026-12-04",
+"en": "to ask",
+"de": "fragen",
+"emoji": "🗣️",
+"satz": "Can I ask you something?"
+},
+{
+"d": "2026-12-04",
+"en": "to answer",
+"de": "antworten",
+"emoji": "💬",
+"satz": "He answers the question quickly."
+},
+{
+"d": "2026-12-04",
+"en": "every",
+"de": "jeder/jede/jedes",
+"emoji": "🔁",
+"satz": "Every student has a book."
+},
+{
+"d": "2026-12-04",
+"en": "always",
+"de": "immer",
+"emoji": "⏰",
+"satz": "I always do my homework."
+},
+{
+"d": "2026-12-04",
+"en": "usually",
+"de": "normalerweise",
+"emoji": "📅",
+"satz": "We usually play football on Fridays."
+},
+{
+"d": "2026-12-04",
+"en": "sometimes",
+"de": "manchmal",
+"emoji": "🔀",
+"satz": "Sometimes it rains in summer."
+},
+{
+"d": "2026-12-04",
+"en": "never",
+"de": "nie",
+"emoji": "🚫",
+"satz": "She never eats meat."
+},
+{
+"d": "2026-12-04",
+"en": "to write",
+"de": "schreiben",
+"emoji": "✍️",
+"satz": "They write a letter to their friend."
+},
+{
+"d": "2026-12-04",
+"en": "the sentence",
+"de": "der Satz",
+"emoji": "📝",
+"satz": "Write a sentence about your room."
 }
 ],
 "hausaufgaben": [],
@@ -129,6 +199,24 @@
 },
 {
 "fach": "Lernzeit Mathe",
+"zeit": "13:25"
+}
+],
+"4": [
+{
+"fach": "Biologie",
+"zeit": "08:15"
+},
+{
+"fach": "Kunst",
+"zeit": "10:05"
+},
+{
+"fach": "Deutsch Ergänzung",
+"zeit": "12:35"
+},
+{
+"fach": "Musik",
 "zeit": "13:25"
 }
 ]
@@ -274,13 +362,201 @@
 }
 }
 ],
-"woerter": [],
+"woerter": [
+{
+"wort": "weil",
+"falsch": [
+"weihl",
+"weil´"
+],
+"regel": "Komma davor, weil ein Nebensatz folgt.",
+"luecke": {
+"anzeige": "w__l",
+"loesung": "ei",
+"optionen": [
+"ei",
+"ai"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "obwohl",
+"falsch": [
+"obwol",
+"obwohl´"
+],
+"regel": "Komma davor, es ist ein Nebensatz-Wort.",
+"luecke": {
+"anzeige": "ob__ohl",
+"loesung": "w",
+"optionen": [
+"w",
+"v"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "außerdem",
+"falsch": [
+"ausserdem",
+"außerdehm"
+],
+"regel": "Aufzählungswort, oft mit Komma davor.",
+"luecke": {
+"anzeige": "au__erdem",
+"loesung": "ß",
+"optionen": [
+"ß",
+"ss"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "trotzdem",
+"falsch": [
+"trotzdehm",
+"trozdem"
+],
+"regel": "Zwischen Hauptsätzen steht ein Komma.",
+"luecke": {
+"anzeige": "trot__dem",
+"loesung": "z",
+"optionen": [
+"z",
+"tz"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "nachdem",
+"falsch": [
+"nachdehm",
+"nach dem"
+],
+"regel": "Leitet Nebensatz ein, Komma davor.",
+"luecke": {
+"anzeige": "nach__em",
+"loesung": "d",
+"optionen": [
+"d",
+"t"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "Fahrrad",
+"falsch": [
+"Farrad",
+"Fahrad"
+],
+"regel": "Fahr-rad: zwei Wörter zusammengesetzt, zwei r.",
+"luecke": {
+"anzeige": "Fah__rad",
+"loesung": "r",
+"optionen": [
+"r",
+"rr"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "Fahrzeug",
+"falsch": [
+"Farzeug",
+"Fahrzeuk"
+],
+"regel": "Fahr- wie bei fahren, Zeug am Ende mit g.",
+"luecke": {
+"anzeige": "Fahr__eug",
+"loesung": "z",
+"optionen": [
+"z",
+"tz"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "Verabredung",
+"falsch": [
+"Veradbredung",
+"Verabredüng"
+],
+"regel": "Ver- ist eine Vorsilbe, dann abreden.",
+"luecke": {
+"anzeige": "Ver__bredung",
+"loesung": "a",
+"optionen": [
+"a",
+"e"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "Jahreszeit",
+"falsch": [
+"Jareszeit",
+"Jahreszeid"
+],
+"regel": "Jahr wie Jahr, Zeit am Ende mit t.",
+"luecke": {
+"anzeige": "Jahres__eit",
+"loesung": "z",
+"optionen": [
+"z",
+"tz"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "Unterricht",
+"falsch": [
+"Unterrricht",
+"Untericht"
+],
+"regel": "Unter-richt: zwei r, denn unter + richten.",
+"luecke": {
+"anzeige": "Unte__richt",
+"loesung": "r",
+"optionen": [
+"r",
+"rr"
+]
+},
+"d": "2026-12-04"
+},
+{
+"wort": "Erfinder",
+"falsch": [
+"Erfinda",
+"Erfindr"
+],
+"regel": "Er- ist Vorsilbe, -er am Ende wie bei Lehrer.",
+"luecke": {
+"anzeige": "Erfind__r",
+"loesung": "e",
+"optionen": [
+"e",
+"a"
+]
+},
+"d": "2026-12-04"
+}
+],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
 "schriftlich",
-"klammern",
 "runden",
+"stellenwert",
 "zstrahl"
 ]
 }

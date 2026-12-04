@@ -104,5 +104,75 @@
 "de": "jeden Tag",
 "emoji": "📅",
 "satz": "I brush my teeth every day."
+},
+{
+"d": "2026-12-04",
+"en": "the question",
+"de": "die Frage",
+"emoji": "❓",
+"satz": "She asks a question in class."
+},
+{
+"d": "2026-12-04",
+"en": "to ask",
+"de": "fragen",
+"emoji": "🗣️",
+"satz": "Can I ask you something?"
+},
+{
+"d": "2026-12-04",
+"en": "to answer",
+"de": "antworten",
+"emoji": "💬",
+"satz": "He answers the question quickly."
+},
+{
+"d": "2026-12-04",
+"en": "every",
+"de": "jeder/jede/jedes",
+"emoji": "🔁",
+"satz": "Every student has a book."
+},
+{
+"d": "2026-12-04",
+"en": "always",
+"de": "immer",
+"emoji": "⏰",
+"satz": "I always do my homework."
+},
+{
+"d": "2026-12-04",
+"en": "usually",
+"de": "normalerweise",
+"emoji": "📅",
+"satz": "We usually play football on Fridays."
+},
+{
+"d": "2026-12-04",
+"en": "sometimes",
+"de": "manchmal",
+"emoji": "🔀",
+"satz": "Sometimes it rains in summer."
+},
+{
+"d": "2026-12-04",
+"en": "never",
+"de": "nie",
+"emoji": "🚫",
+"satz": "She never eats meat."
+},
+{
+"d": "2026-12-04",
+"en": "to write",
+"de": "schreiben",
+"emoji": "✍️",
+"satz": "They write a letter to their friend."
+},
+{
+"d": "2026-12-04",
+"en": "the sentence",
+"de": "der Satz",
+"emoji": "📝",
+"satz": "Write a sentence about your room."
 }
 ]
