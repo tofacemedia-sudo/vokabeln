@@ -360,6 +360,158 @@
 "DK8": "Individuelle Lösung. Beispiel: Einleitender Satz: 'Ich interviewe heute die Erfinderin Maria Keller, weil sie eine faltbare Zahnbürste für Camping-Ausflüge entwickelt hat.' Fragen (mit mind. 4 verschiedenen Fragewörtern): 1. Was hat dich dazu inspiriert, diese Erfindung zu machen? 2. Warum war es dir wichtig, dass die Zahnbürste faltbar ist? 3. Wie lange hast du an deiner Erfindung gearbeitet? 4. Wann hattest du die erste Idee dazu? 5. Wo möchtest du deine Erfindung als Nächstes vorstellen? Bewertet werden: fünf sinnvolle Fragen, mind. vier unterschiedliche Fragewörter, passender einleitender Satz, vollständige Sätze mit Fragezeichen.",
 "DK9": "Der Dom hat einen hohen Turm. Er ragt weit über die Stadt hinaus. Die Fassade besteht aus grauem Stein, und sie glänzt besonders bei Sonnenschein. (Dom groß 1 P., Turm groß 1 P., Meinungssatz gestrichen 1 P., restlicher Text korrekt übernommen 2 P.)"
 }
+},
+{
+"fach": "Deutsch",
+"datum_ka": "08.12.2026",
+"datum_iso": "2026-12-08",
+"nr": 3,
+"gesamt": 4,
+"lernzettel": [
+"Eine Wegbeschreibung ist sachlich und nutzt klare Richtungswörter: links, rechts, geradeaus, gegenüber von, zwischen, neben, hinter.",
+"Eine Wegbeschreibung hat eine feste Reihenfolge: zuerst – dann – danach – zum Schluss.",
+"Eine sachliche Beschreibung enthält keine Meinung ('Ich finde...', 'viel schöner als...').",
+"Adjektive beschreiben, wie etwas ist (z.B. schnell, bunt, hoch). Sie werden gesteigert: klein – kleiner – am kleinsten.",
+"Nomen schreibt man immer groß, auch mitten im Satz.",
+"Pronomen (er, sie, es) ersetzen ein Nomen und müssen zum Geschlecht des Nomens passen."
+],
+"aufgaben": [
+{
+"id": "DK1",
+"titel": "Nomen-Rätsel: Auf dem Flohmarkt",
+"inhalt": [
+"Lies den Text genau durch. Schreibe danach alle Nomen (Namenwörter) aus dem Text in einer Liste groß geschrieben auf.",
+"auf dem flohmarkt verkauft eine frau alte bücher, ein mann bietet seine gitarre an und ein kind sucht nach einem günstigen fahrrad."
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK2",
+"titel": "Adjektiv-Zuordnung: Beim Detektiv im Einsatz",
+"inhalt": [
+"Ordne jedes Adjektiv dem passenden Nomen zu, indem du Buchstabe und Zahl verbindest (z.B. a-1):",
+"a) geheimnisvoll   b) klebrig   c) winzig   d) laut",
+"1) der Fingerabdruck   2) die Fußspur   3) das Geräusch   4) der Fall"
+],
+"punkte": 4,
+"emoji": "🕵️🔍👣",
+"bild_im_pdf": false
+},
+{
+"id": "DK3",
+"titel": "Dialog ergänzen: Fahrkarten kaufen am Schalter",
+"inhalt": [
+"Ergänze den Dialog am Fahrkartenschalter mit passenden Wörtern:",
+"Reisender: Guten Tag, ich hätte gern ___ Fahrkarte nach Hamburg.",
+"Verkäuferin: Möchten Sie ___ oder zweiter Klasse fahren?",
+"Reisender: Zweite Klasse ist in ___.",
+"Verkäuferin: Der Zug fährt um neun Uhr von Gleis ___ ab."
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK4",
+"titel": "Steigerungs-Rätsel: Auf dem Flohmarkt",
+"inhalt": [
+"Finde die gesuchte Form und schreibe sie auf:",
+"a) Gesucht ist der Komparativ von 'billig'. Er beginnt mit 'bi...' und endet auf '...er'.",
+"b) Gesucht ist der Superlativ von 'alt'. Er beginnt mit 'ält...' und endet auf '...sten'.",
+"c) Gesucht ist die Grundform zu 'seltener'. Sie hat sechs Buchstaben."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK5",
+"titel": "Fehlendes Verb einsetzen: Vor der Abfahrt",
+"inhalt": [
+"Setze das passende Verb aus dem Kasten in die richtige Form ein: (packen, suchen, rufen)",
+"Die Klasse ___ am Morgen ihre Taschen für die Fahrt.",
+"Der Lehrer ___ alle Schüler zum Bahnsteig.",
+"Zwei Mädchen ___ noch ihre Fahrkarten in der Tasche."
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK6",
+"titel": "Kochrezept in Reihenfolge bringen",
+"inhalt": [
+"Diese Sätze eines Rezeptes für Nudeln mit Soße sind durcheinandergeraten. Bringe sie in die richtige Reihenfolge (1-4):",
+"___ Zum Schluss rührst du die fertige Soße unter die Nudeln.",
+"___ Zuerst füllst du Wasser in einen großen Topf und bringst es zum Kochen.",
+"___ Dann gibst du die Nudeln in das kochende Wasser.",
+"___ Während die Nudeln kochen, brätst du Zwiebeln und Tomaten in einer Pfanne an."
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK7",
+"titel": "Fehler finden: Bericht vom Bahnhof verbessern",
+"inhalt": [
+"Im folgenden Text haben sich drei Fehler eingeschlichen: zwei kleingeschriebene Nomen und ein Meinungssatz. Finde alle Fehler und schreibe den Text richtig und sachlich ab:",
+"Der zug fährt pünktlich auf gleis drei ein. Er ist viel moderner als alle anderen Züge der Strecke. Die Türen öffnen sich automatisch, sobald der Zug hält."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK8",
+"titel": "Verbesserte Wegbeschreibung zur Jugendherberge schreiben",
+"inhalt": [
+"Eine Mitschülerin schreibt in ihrer Wegbeschreibung: 'Geh vom Bahnhof weg. Dann ist da die Jugendherberge.'",
+"Erkläre in ein bis zwei Sätzen, was an diesem Text unklar ist.",
+"Schreibe danach eine verbesserte Version mit mindestens drei Richtungs- oder Ortsangaben und mindestens vier zusammenhängenden Sätzen."
+],
+"punkte": 7,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK9",
+"titel": "Eigene Wegbeschreibung vom Klassenraum zur Bibliothek",
+"inhalt": [
+"Stell dir vor, eine neue Mitschülerin fragt dich nach dem Weg von eurem Klassenraum zur Schulbibliothek.",
+"Schreibe eine sachliche Wegbeschreibung mit mindestens fünf zusammenhängenden Sätzen.",
+"Verwende mindestens vier verschiedene Richtungs- oder Ortsangaben (z.B. geradeaus, links abbiegen, gegenüber von, neben)."
+],
+"punkte": 8,
+"emoji": "🚪➡️📚",
+"bild_im_pdf": false
+},
+{
+"id": "DK10",
+"titel": "Gemischte Fehlersuche: Großschreibung und Pronomen im Hafentext",
+"inhalt": [
+"In diesem Text wurden alle Nomen kleingeschrieben UND es hat sich ein falsches Pronomen eingeschlichen. Finde alle Fehler und schreibe den Text richtig ab:",
+"am hafen liegt ein altes segelschiff. die matrosen reparieren das segel. er ist schon ganz brüchig geworden."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+}
+],
+"loesungen": {
+"DK1": "Nomen: Flohmarkt, Frau, Bücher, Mann, Gitarre, Kind, Fahrrad",
+"DK2": "a-1 (der geheimnisvolle Fingerabdruck), b-2 (die klebrige Fußspur), c-3 (das winzige Geräusch), d-4 (der laute Fall) – je nach sinnvoller Zuordnung sind auch andere Kombinationen möglich, z.B. a-4, c-2, b-1, d-3",
+"DK3": "eine Fahrkarte nach Hamburg; erster oder zweiter Klasse; zweite Klasse ist in Ordnung/günstiger; Gleis 3 (oder andere passende Zahl)",
+"DK4": "a) billiger, b) ältesten, c) selten",
+"DK5": "a) packt, b) ruft, c) suchen",
+"DK6": "1: Zuerst füllst du Wasser in einen großen Topf und bringst es zum Kochen. 2: Dann gibst du die Nudeln in das kochende Wasser. 3: Während die Nudeln kochen, brätst du Zwiebeln und Tomaten in einer Pfanne an. 4: Zum Schluss rührst du die fertige Soße unter die Nudeln.",
+"DK7": "Der Zug fährt pünktlich auf Gleis drei ein. Die Türen öffnen sich automatisch, sobald der Zug hält. (korrigiert: Zug, Gleis großgeschrieben; Meinungssatz 'Er ist viel moderner als alle anderen Züge der Strecke.' entfernt)",
+"DK8": "Erklärung (2 P.): Es fehlen Richtungsangaben – man weiß nicht, in welche Richtung man vom Bahnhof weggehen soll und wie der Weg zur Jugendherberge genau verläuft. Verbesserte Wegbeschreibung (5 P., individuelle Lösung, Bewertungskriterien: mind. 3 Richtungs-/Ortsangaben = 3 P., mind. 4 zusammenhängende Sätze = 2 P.). Beispiel: 'Verlasse den Bahnhof durch den Haupteingang und gehe geradeaus bis zur Ampel. An der Ampel biegst du links in die Seestraße ein. Folge der Seestraße, bis du rechts eine große Wiese siehst. Gegenüber der Wiese steht die Jugendherberge.'",
+"DK9": "Individuelle Lösung (8 P.: mind. 5 zusammenhängende Sätze = 4 P., mind. 4 verschiedene Richtungs-/Ortsangaben = 4 P.). Beispiel: 'Verlasse den Klassenraum und gehe geradeaus den Flur entlang. An der zweiten Tür biegst du rechts ab. Gehe die Treppe hinunter bis ins Erdgeschoss. Dort gehst du links an der Mensa vorbei. Gegenüber dem Lehrerzimmer findest du die Bibliothek.'",
+"DK10": "Am Hafen liegt ein altes Segelschiff. Die Matrosen reparieren das Segel. Es ist schon ganz brüchig geworden. (Fehler: hafen→Hafen, segelschiff→Segelschiff, matrosen→Matrosen, segel→Segel, er→Es) (5 P., je gefundener/korrigierter Fehler 1 P.)"
+}
 }
 ],
 "woerter": [
