@@ -174,5 +174,40 @@
 "de": "der Satz",
 "emoji": "📝",
 "satz": "Write a sentence about your room."
+},
+{
+"d": "2026-12-06",
+"en": "the question word",
+"de": "das Fragewort",
+"emoji": "❓",
+"satz": "'What' is a question word."
+},
+{
+"d": "2026-12-06",
+"en": "to live",
+"de": "wohnen/leben",
+"emoji": "🏠",
+"satz": "I live in Cologne."
+},
+{
+"d": "2026-12-06",
+"en": "the weekend",
+"de": "das Wochenende",
+"emoji": "📅",
+"satz": "We go to the market every weekend."
+},
+{
+"d": "2026-12-06",
+"en": "the picture",
+"de": "das Bild",
+"emoji": "🖼️",
+"satz": "There is a picture on the wall."
+},
+{
+"d": "2026-12-06",
+"en": "to help",
+"de": "helfen",
+"emoji": "🤝",
+"satz": "I always help my mum at the market."
 }
 ]

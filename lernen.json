@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-04",
+"stand": "2026-12-06",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -176,6 +176,41 @@
 "de": "der Satz",
 "emoji": "📝",
 "satz": "Write a sentence about your room."
+},
+{
+"d": "2026-12-06",
+"en": "the question word",
+"de": "das Fragewort",
+"emoji": "❓",
+"satz": "'What' is a question word."
+},
+{
+"d": "2026-12-06",
+"en": "to live",
+"de": "wohnen/leben",
+"emoji": "🏠",
+"satz": "I live in Cologne."
+},
+{
+"d": "2026-12-06",
+"en": "the weekend",
+"de": "das Wochenende",
+"emoji": "📅",
+"satz": "We go to the market every weekend."
+},
+{
+"d": "2026-12-06",
+"en": "the picture",
+"de": "das Bild",
+"emoji": "🖼️",
+"satz": "There is a picture on the wall."
+},
+{
+"d": "2026-12-06",
+"en": "to help",
+"de": "helfen",
+"emoji": "🤝",
+"satz": "I always help my mum at the market."
 }
 ],
 "hausaufgaben": [],
@@ -701,14 +736,47 @@
 ]
 },
 "d": "2026-12-04"
+},
+{
+"wort": "Ritterburg",
+"falsch": [
+"Riterburg",
+"Rittaburg"
+],
+"regel": "Nach kurzem Vokal verdoppelt man den Konsonanten.",
+"luecke": {
+"anzeige": "Ri__erburg",
+"loesung": "tt",
+"optionen": [
+"tt",
+"t"
+]
+},
+"d": "2026-12-06"
+},
+{
+"wort": "Diktat",
+"falsch": [
+"Diktaht",
+"Diktart"
+],
+"regel": "Fremdwort, man schreibt es wie es klingt.",
+"luecke": {
+"anzeige": "Dik__t",
+"loesung": "ta",
+"optionen": [
+"ta",
+"da"
+]
+},
+"d": "2026-12-06"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
+"plusminus",
 "schriftlich",
-"runden",
-"stellenwert",
-"zstrahl"
+"vergleichen"
 ]
 }
