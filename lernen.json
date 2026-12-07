@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-06",
+"stand": "2026-12-07",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -211,6 +211,76 @@
 "de": "helfen",
 "emoji": "🤝",
 "satz": "I always help my mum at the market."
+},
+{
+"d": "2026-12-07",
+"en": "the bedroom",
+"de": "das Schlafzimmer",
+"emoji": "🛏️",
+"satz": "My bedroom is next to the bathroom."
+},
+{
+"d": "2026-12-07",
+"en": "the bed",
+"de": "das Bett",
+"emoji": "🛌",
+"satz": "There is a big bed in my room."
+},
+{
+"d": "2026-12-07",
+"en": "the desk",
+"de": "der Schreibtisch",
+"emoji": "🪑",
+"satz": "I do my homework at the desk."
+},
+{
+"d": "2026-12-07",
+"en": "the window",
+"de": "das Fenster",
+"emoji": "🪟",
+"satz": "The window in my room is very big."
+},
+{
+"d": "2026-12-07",
+"en": "the door",
+"de": "die Tür",
+"emoji": "🚪",
+"satz": "Please close the door of my room."
+},
+{
+"d": "2026-12-07",
+"en": "the lamp",
+"de": "die Lampe",
+"emoji": "💡",
+"satz": "I turn on the lamp when it is dark."
+},
+{
+"d": "2026-12-07",
+"en": "the poster",
+"de": "das Poster",
+"emoji": "🖼️",
+"satz": "I have a poster of my favourite band on the wall."
+},
+{
+"d": "2026-12-07",
+"en": "the carpet",
+"de": "der Teppich",
+"emoji": "🧶",
+"satz": "The carpet in my room is green."
+},
+{
+"d": "2026-12-07",
+"en": "the cupboard",
+"de": "der Schrank",
+"emoji": "🗄️",
+"satz": "My clothes are in the cupboard."
+},
+{
+"d": "2026-12-07",
+"en": "the mirror",
+"de": "der Spiegel",
+"emoji": "🪞",
+"satz": "There is a mirror next to the door."
 }
 ],
 "hausaufgaben": [],
@@ -253,6 +323,32 @@
 {
 "fach": "Musik",
 "zeit": "13:25"
+}
+],
+"0": [
+{
+"fach": "Mathe",
+"zeit": "08:15"
+},
+{
+"fach": "Islamischer Religionsunterricht 1",
+"zeit": "10:05"
+},
+{
+"fach": "Deutsch",
+"zeit": "10:55"
+},
+{
+"fach": "Erdkunde",
+"zeit": "12:35"
+},
+{
+"fach": "Musik",
+"zeit": "13:25"
+},
+{
+"fach": "Lernzeit Englisch",
+"zeit": "14:15"
 }
 ]
 },
@@ -547,6 +643,161 @@
 "DK9": "Individuelle Lösung (8 P.: mind. 5 zusammenhängende Sätze = 4 P., mind. 4 verschiedene Richtungs-/Ortsangaben = 4 P.). Beispiel: 'Verlasse den Klassenraum und gehe geradeaus den Flur entlang. An der zweiten Tür biegst du rechts ab. Gehe die Treppe hinunter bis ins Erdgeschoss. Dort gehst du links an der Mensa vorbei. Gegenüber dem Lehrerzimmer findest du die Bibliothek.'",
 "DK10": "Am Hafen liegt ein altes Segelschiff. Die Matrosen reparieren das Segel. Es ist schon ganz brüchig geworden. (Fehler: hafen→Hafen, segelschiff→Segelschiff, matrosen→Matrosen, segel→Segel, er→Es) (5 P., je gefundener/korrigierter Fehler 1 P.)"
 }
+},
+{
+"fach": "Deutsch",
+"datum_ka": "08.12.2026",
+"datum_iso": "2026-12-08",
+"nr": 4,
+"gesamt": 4,
+"lernzettel": [
+"Eine Wegbeschreibung ist sachlich und nutzt klare Richtungswörter: links, rechts, geradeaus, an der Kreuzung, gegenüber von, neben, zwischen.",
+"Adjektive beschreiben, wie etwas ist (z.B. groß, bunt, leise). Sie stehen oft vor einem Nomen oder nach 'ist/sind'.",
+"Adjektive steigern: Grundform - Komparativ (+er) - Superlativ (am +sten), z.B. schnell - schneller - am schnellsten. Achtung bei 'hoch' (höher) und 'gut' (besser, am besten).",
+"Eine sachliche Beschreibung enthält nur Fakten, keine persönliche Meinung (kein 'Ich finde...', 'viel schöner als...').",
+"Nomen schreibt man immer groß, auch wenn sie mitten im Satz oder nach einem Adjektiv stehen.",
+"Pronomen (er, sie, es) müssen zum Geschlecht des Nomens passen, das sie ersetzen: der Hund -> er, die Katze -> sie, das Pferd -> es."
+],
+"aufgaben": [
+{
+"id": "DK1",
+"titel": "Adjektive im Zoo-Text zählen und notieren",
+"inhalt": [
+"Lies den Text genau durch. Zähle, wie viele Adjektive im Text vorkommen, und schreibe sie alle in der richtigen Reihenfolge auf.",
+"Im Zoo liegt ein müder Löwe unter einem schattigen Baum. Daneben springt ein kleiner Affe über die niedrige Mauer. Die bunten Papageien sitzen auf einem dicken Ast und beobachten die lauten Besucher."
+],
+"punkte": 5,
+"emoji": "🦁🐒🦜",
+"bild_im_pdf": false
+},
+{
+"id": "DK2",
+"titel": "Tabelle mit Nomen aus Schwimmbad-Text ausfüllen",
+"inhalt": [
+"Lies den Text genau durch. Trage danach alle Nomen (Namenwörter), die du findest, in die Tabelle ein – groß geschrieben und in der richtigen Reihenfolge:",
+"am samstag springt der junge vom sprungturm ins becken und die badegäste klatschen laut.",
+"Tabelle: 1. Nomen ___  2. Nomen ___  3. Nomen ___  4. Nomen ___  5. Nomen ___"
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK3",
+"titel": "Sachlich oder Meinung unterscheiden",
+"inhalt": [
+"Kreuze an, ob der Satz eine sachliche Beschreibung oder eine Meinung ist:",
+"'Direkt neben dem Eingang befindet sich eine Gepäckausgabe.' sachlich / Meinung",
+"'Dieser Flughafen ist der langweiligste Ort der Welt.' sachlich / Meinung",
+"'Der Zug fährt um zehn Uhr auf Gleis fünf ab.' sachlich / Meinung"
+],
+"punkte": 3,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK4",
+"titel": "Steigerungsformen bei Olympia wahr oder falsch prüfen",
+"inhalt": [
+"Bei den Olympischen Spielen vergleichen Reporter die Sportler. Kreuze an, ob die genannte Steigerungsform richtig oder falsch ist, und schreibe bei falschen die richtige Form daneben:",
+"Der Komparativ von 'schnell' ist 'schnellster'. richtig / falsch ___",
+"Der Superlativ von 'stark' ist 'am stärksten'. richtig / falsch ___",
+"Der Komparativ von 'hoch' ist 'höher'. richtig / falsch ___"
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK5",
+"titel": "Passendes Pronomen auf dem Campingplatz einsetzen",
+"inhalt": [
+"Setze das passende Personalpronomen (er, sie, es) in die Lücke:",
+"Das Zelt steht direkt am Waldrand. ___ hat ein grünes Dach.",
+"Die Campingführerin erklärt die Regeln des Platzes. ___ spricht sehr deutlich.",
+"Der Schlafsack ist warm und weich. ___ liegt auf der Luftmatratze."
+],
+"punkte": 3,
+"emoji": "⛺🌲🔥",
+"bild_im_pdf": false
+},
+{
+"id": "DK6",
+"titel": "Durcheinandergeratene Marktgeschichte sortieren",
+"inhalt": [
+"Diese Sätze einer kleinen Geschichte vom Marktbesuch sind durcheinandergeraten. Bringe sie in die richtige Reihenfolge (1-4):",
+"___ Zum Schluss packt sie alles in ihren großen Korb und geht zufrieden nach Hause.",
+"___ Am Morgen macht sich Frau Meyer auf den Weg zum Wochenmarkt.",
+"___ Dort sucht sie zuerst frisches Obst und knackiges Gemüse aus.",
+"___ Danach kauft sie noch duftendes Brot beim Bäckerstand."
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK7",
+"titel": "Detektiv-Notizen: sachlich oder Meinung sortieren",
+"inhalt": [
+"Ein Detektiv hat sich Notizen zu einem Fall gemacht. Trage jeden Satz in die passende Spalte der Tabelle ein (Sachlich / Meinung):",
+"Die Tür war am Morgen verschlossen.",
+"Dieser Fall ist der spannendste, den ich je hatte.",
+"Der Täter trug schwarze Schuhe, Größe 42.",
+"Der Zeuge wirkt total unglaubwürdig.",
+"Tabelle mit zwei Spalten: Sachlich | Meinung"
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK8",
+"titel": "Eigene Geschichte zum Camping-Ausflug schreiben",
+"inhalt": [
+"Stell dir vor, du verbringst ein Wochenende auf einem Campingplatz am See.",
+"Schreibe eine kleine Geschichte mit mindestens fünf zusammenhängenden Sätzen darüber, was du dort erlebst.",
+"Verwende mindestens vier verschiedene Adjektive (z.B. groß, kalt, spannend, ruhig)."
+],
+"punkte": 8,
+"emoji": "⛺🏞️🔥",
+"bild_im_pdf": false
+},
+{
+"id": "DK9",
+"titel": "Zusammenhängenden Text mit Adjektiven und ohne Meinung schreiben",
+"inhalt": [
+"Schreibe einen kurzen Text (4-5 Sätze) über eine Wartehalle am Flughafen.",
+"Verwende mindestens vier verschiedene Adjektive und unterstreiche sie.",
+"Achte darauf, dass dein Text komplett sachlich bleibt und keine Meinungssätze enthält."
+],
+"punkte": 8,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "DK10",
+"titel": "Fehlersuche im Schwimmbad-Bericht korrigieren",
+"inhalt": [
+"In diesem Text wurden alle Nomen kleingeschrieben UND es hat sich eine falsche Verbform eingeschlichen. Finde alle Fehler und schreibe den Text richtig ab:",
+"im schwimmbad springt ein mutiger junge vom turm. die zuschauer klatschen begeistert. sie springen gerade zum dritten mal."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+}
+],
+"loesungen": {
+"DK1": "Adjektive: müder, schattigen, kleiner, niedrige, bunten, dicken, lauten (7 Adjektive)",
+"DK2": "1. Samstag  2. Junge  3. Sprungturm  4. Becken  5. Badegäste",
+"DK3": "a) sachlich (1 P.) b) Meinung (1 P.) c) sachlich (1 P.)",
+"DK4": "a) falsch – richtig ist 'schneller'\nb) richtig\nc) richtig",
+"DK5": "a) Es b) Sie c) Er",
+"DK6": "1 - Am Morgen macht sich Frau Meyer auf den Weg zum Wochenmarkt. / 2 - Dort sucht sie zuerst frisches Obst und knackiges Gemüse aus. / 3 - Danach kauft sie noch duftendes Brot beim Bäckerstand. / 4 - Zum Schluss packt sie alles in ihren großen Korb und geht zufrieden nach Hause.",
+"DK7": "Sachlich: 'Die Tür war am Morgen verschlossen.' und 'Der Täter trug schwarze Schuhe, Größe 42.'\nMeinung: 'Dieser Fall ist der spannendste, den ich je hatte.' und 'Der Zeuge wirkt total unglaubwürdig.'",
+"DK8": "Individuelle Schülerlösung, z.B.: Am Freitagabend bauen wir unser buntes Zelt am ruhigen See auf. In der Nacht ist es ganz still und der Himmel ist sternenklar. Am Morgen gehen wir im kalten Wasser schwimmen. Danach machen wir ein spannendes Lagerfeuer. Zum Abschluss essen wir leckere Stockbrote am knisternden Feuer.",
+"DK9": "Individuelle Lösung, z.B.: 'Die Wartehalle am Flughafen ist groß und hell. An der Decke hängen bunte Lampen. Vor den großen Fenstern stehen bequeme Sitzreihen. Auf einer digitalen Anzeigetafel stehen die aktuellen Abflugzeiten. Am Rand der Halle gibt es einen kleinen Kiosk.' (8 P.: mind. 4 verschiedene Adjektive unterstrichen 4 P. (je 1 P.), 4-5 zusammenhängende Sätze 2 P., keine Meinungssätze enthalten 2 P.)",
+"DK10": "Im Schwimmbad springt ein mutiger Junge vom Turm. Die Zuschauer klatschen begeistert. Er springt gerade zum dritten Mal."
+}
 }
 ],
 "woerter": [
@@ -770,13 +1021,133 @@
 ]
 },
 "d": "2026-12-06"
+},
+{
+"wort": "Schulranzen",
+"falsch": [
+"Schullranzen",
+"Schulrantzen"
+],
+"regel": "Schul + Ranzen: ein L reicht zum Lesen",
+"luecke": {
+"anzeige": "Schul__nzen",
+"loesung": "ra",
+"optionen": [
+"ra",
+"rra"
+]
+},
+"d": "2026-12-07"
+},
+{
+"wort": "Klassenarbeit",
+"falsch": [
+"Klassenarbeid",
+"Klasenarbeit"
+],
+"regel": "Klasse + Arbeit: zwei S wie bei Klasse",
+"luecke": {
+"anzeige": "Klassen__beit",
+"loesung": "ar",
+"optionen": [
+"ar",
+"er"
+]
+},
+"d": "2026-12-07"
+},
+{
+"wort": "Sommerferien",
+"falsch": [
+"Sommaferien",
+"Somerferien"
+],
+"regel": "Sommer + Ferien: zwei M wie bei Sommer",
+"luecke": {
+"anzeige": "So__merferien",
+"loesung": "m",
+"optionen": [
+"m",
+"mm"
+]
+},
+"d": "2026-12-07"
+},
+{
+"wort": "Wochenende",
+"falsch": [
+"Wochenenede",
+"Wohenende"
+],
+"regel": "Woche + Ende: ch hinter o bleibt",
+"luecke": {
+"anzeige": "Wo__enende",
+"loesung": "ch",
+"optionen": [
+"ch",
+"k"
+]
+},
+"d": "2026-12-07"
+},
+{
+"wort": "Fahrplan",
+"falsch": [
+"Farplan",
+"Fahrplahn"
+],
+"regel": "fahren hat ein h nach dem a",
+"luecke": {
+"anzeige": "Fa__rplan",
+"loesung": "h",
+"optionen": [
+"h",
+""
+]
+},
+"d": "2026-12-07"
+},
+{
+"wort": "nämlich",
+"falsch": [
+"nähmlich",
+"nemlich"
+],
+"regel": "nämlich kommt von Name, darum ä",
+"luecke": {
+"anzeige": "n__mlich",
+"loesung": "ä",
+"optionen": [
+"ä",
+"e"
+]
+},
+"d": "2026-12-07"
+},
+{
+"wort": "Wetterbericht",
+"falsch": [
+"Weterbericht",
+"Wetterberricht"
+],
+"regel": "Wetter hat zwei T wie bitter",
+"luecke": {
+"anzeige": "We__erbericht",
+"loesung": "tt",
+"optionen": [
+"tt",
+"t"
+]
+},
+"d": "2026-12-07"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
-"plusminus",
-"schriftlich",
-"vergleichen"
+"laengen",
+"abstand",
+"vergleichen",
+"zstrahl"
 ]
 }
