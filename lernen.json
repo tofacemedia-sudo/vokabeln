@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-07",
+"stand": "2026-12-08",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -281,6 +281,76 @@
 "de": "der Spiegel",
 "emoji": "🪞",
 "satz": "There is a mirror next to the door."
+},
+{
+"d": "2026-12-08",
+"en": "the curtain",
+"de": "der Vorhang",
+"emoji": "🪟",
+"satz": "The curtain in my room is blue."
+},
+{
+"d": "2026-12-08",
+"en": "the pillow",
+"de": "das Kissen",
+"emoji": "🛏️",
+"satz": "I put my head on the pillow."
+},
+{
+"d": "2026-12-08",
+"en": "the blanket",
+"de": "die Decke",
+"emoji": "🧣",
+"satz": "The blanket keeps me warm at night."
+},
+{
+"d": "2026-12-08",
+"en": "the drawer",
+"de": "die Schublade",
+"emoji": "🗄️",
+"satz": "I keep my socks in the drawer."
+},
+{
+"d": "2026-12-08",
+"en": "the floor",
+"de": "der Boden/Fußboden",
+"emoji": "🧱",
+"satz": "There are toys on the floor."
+},
+{
+"d": "2026-12-08",
+"en": "the ceiling",
+"de": "die Decke (Zimmerdecke)",
+"emoji": "🏠",
+"satz": "A lamp hangs from the ceiling."
+},
+{
+"d": "2026-12-08",
+"en": "to decorate",
+"de": "dekorieren/schmücken",
+"emoji": "🎨",
+"satz": "We decorate our room with posters."
+},
+{
+"d": "2026-12-08",
+"en": "the pet",
+"de": "das Haustier",
+"emoji": "🐾",
+"satz": "My pet sleeps under my bed."
+},
+{
+"d": "2026-12-08",
+"en": "tidy",
+"de": "ordentlich/aufgeräumt",
+"emoji": "🧹",
+"satz": "My room is always tidy."
+},
+{
+"d": "2026-12-08",
+"en": "messy",
+"de": "unordentlich/chaotisch",
+"emoji": "🧦",
+"satz": "His room is very messy today."
 }
 ],
 "hausaufgaben": [],
@@ -349,6 +419,24 @@
 {
 "fach": "Lernzeit Englisch",
 "zeit": "14:15"
+}
+],
+"1": [
+{
+"fach": "Deutsch",
+"zeit": "08:15"
+},
+{
+"fach": "Englisch",
+"zeit": "10:05"
+},
+{
+"fach": "Islamischer Religionsunterricht 1",
+"zeit": "12:35"
+},
+{
+"fach": "Lernzeit Deutsch",
+"zeit": "13:25"
 }
 ]
 },
@@ -1140,14 +1228,125 @@
 ]
 },
 "d": "2026-12-07"
+},
+{
+"wort": "fragte",
+"falsch": [
+"fragete",
+"frachte"
+],
+"regel": "Begleitsatz oft mit 'fragte' nach Rede.",
+"luecke": {
+"anzeige": "fra__te",
+"loesung": "g",
+"optionen": [
+"g",
+"ch"
+]
+},
+"d": "2026-12-08"
+},
+{
+"wort": "antwortete",
+"falsch": [
+"antwordete",
+"anwortete"
+],
+"regel": "Wörtliche Rede steht immer in Anführungszeichen.",
+"luecke": {
+"anzeige": "ant__ortete",
+"loesung": "w",
+"optionen": [
+"w",
+"v"
+]
+},
+"d": "2026-12-08"
+},
+{
+"wort": "flüsterte",
+"falsch": [
+"flüsderte",
+"flüstete"
+],
+"regel": "Begleitsatz kann vor, nach oder in der Rede stehen.",
+"luecke": null,
+"d": "2026-12-08"
+},
+{
+"wort": "erzählte",
+"falsch": [
+"erzälte",
+"erzehlte"
+],
+"regel": "Satzschlusszeichen steht innerhalb der Anführungszeichen.",
+"luecke": {
+"anzeige": "erz__hlte",
+"loesung": "ä",
+"optionen": [
+"ä",
+"e"
+]
+},
+"d": "2026-12-08"
+},
+{
+"wort": "Mittwoch",
+"falsch": [
+"Mitwoch",
+"Middwoch"
+],
+"regel": "Mitt-woch hat zwei t wie 'Mitte'.",
+"luecke": {
+"anzeige": "Mi__woch",
+"loesung": "tt",
+"optionen": [
+"tt",
+"t"
+]
+},
+"d": "2026-12-08"
+},
+{
+"wort": "Fehler",
+"falsch": [
+"Feler",
+"Fehla"
+],
+"regel": "Nach langem Vokal oft ein stummes h.",
+"luecke": {
+"anzeige": "Fe__ler",
+"loesung": "h",
+"optionen": [
+"h",
+"hh"
+]
+},
+"d": "2026-12-08"
+},
+{
+"wort": "Geschichte",
+"falsch": [
+"Geschichde",
+"Geschigte"
+],
+"regel": "Ge-schich-te: ch nach i wie bei 'ich'.",
+"luecke": {
+"anzeige": "Geschi__te",
+"loesung": "ch",
+"optionen": [
+"ch",
+"sch"
+]
+},
+"d": "2026-12-08"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
-"laengen",
+"zstrahl",
 "abstand",
-"vergleichen",
-"zstrahl"
+"plusminus"
 ]
 }

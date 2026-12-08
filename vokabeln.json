@@ -279,5 +279,75 @@
 "de": "der Spiegel",
 "emoji": "🪞",
 "satz": "There is a mirror next to the door."
+},
+{
+"d": "2026-12-08",
+"en": "the curtain",
+"de": "der Vorhang",
+"emoji": "🪟",
+"satz": "The curtain in my room is blue."
+},
+{
+"d": "2026-12-08",
+"en": "the pillow",
+"de": "das Kissen",
+"emoji": "🛏️",
+"satz": "I put my head on the pillow."
+},
+{
+"d": "2026-12-08",
+"en": "the blanket",
+"de": "die Decke",
+"emoji": "🧣",
+"satz": "The blanket keeps me warm at night."
+},
+{
+"d": "2026-12-08",
+"en": "the drawer",
+"de": "die Schublade",
+"emoji": "🗄️",
+"satz": "I keep my socks in the drawer."
+},
+{
+"d": "2026-12-08",
+"en": "the floor",
+"de": "der Boden/Fußboden",
+"emoji": "🧱",
+"satz": "There are toys on the floor."
+},
+{
+"d": "2026-12-08",
+"en": "the ceiling",
+"de": "die Decke (Zimmerdecke)",
+"emoji": "🏠",
+"satz": "A lamp hangs from the ceiling."
+},
+{
+"d": "2026-12-08",
+"en": "to decorate",
+"de": "dekorieren/schmücken",
+"emoji": "🎨",
+"satz": "We decorate our room with posters."
+},
+{
+"d": "2026-12-08",
+"en": "the pet",
+"de": "das Haustier",
+"emoji": "🐾",
+"satz": "My pet sleeps under my bed."
+},
+{
+"d": "2026-12-08",
+"en": "tidy",
+"de": "ordentlich/aufgeräumt",
+"emoji": "🧹",
+"satz": "My room is always tidy."
+},
+{
+"d": "2026-12-08",
+"en": "messy",
+"de": "unordentlich/chaotisch",
+"emoji": "🧦",
+"satz": "His room is very messy today."
 }
 ]
