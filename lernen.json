@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-10",
+"stand": "2026-12-11",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -491,6 +491,76 @@
 "de": "der Abend",
 "emoji": "🌙",
 "satz": "In the evening we sometimes watch a film."
+},
+{
+"d": "2026-12-11",
+"en": "the train station",
+"de": "der Bahnhof",
+"emoji": "🚉",
+"satz": "We meet at the train station every morning."
+},
+{
+"d": "2026-12-11",
+"en": "the ticket",
+"de": "die Fahrkarte",
+"emoji": "🎫",
+"satz": "Do you have your ticket for the train?"
+},
+{
+"d": "2026-12-11",
+"en": "the platform",
+"de": "der Bahnsteig",
+"emoji": "🛤️",
+"satz": "The train leaves from platform three."
+},
+{
+"d": "2026-12-11",
+"en": "to travel",
+"de": "reisen",
+"emoji": "🧳",
+"satz": "We travel to London every summer."
+},
+{
+"d": "2026-12-11",
+"en": "the journey",
+"de": "die Reise",
+"emoji": "🗺️",
+"satz": "The journey takes about two hours."
+},
+{
+"d": "2026-12-11",
+"en": "to arrive",
+"de": "ankommen",
+"emoji": "🏁",
+"satz": "The train usually arrives on time."
+},
+{
+"d": "2026-12-11",
+"en": "to leave",
+"de": "abfahren / verlassen",
+"emoji": "👋",
+"satz": "The bus leaves at nine o'clock."
+},
+{
+"d": "2026-12-11",
+"en": "late",
+"de": "spät / zu spät",
+"emoji": "⏰",
+"satz": "He is often late for school."
+},
+{
+"d": "2026-12-11",
+"en": "early",
+"de": "früh",
+"emoji": "🌅",
+"satz": "She always gets up early."
+},
+{
+"d": "2026-12-11",
+"en": "the suitcase",
+"de": "der Koffer",
+"emoji": "🧳",
+"satz": "My suitcase is very heavy."
 }
 ],
 "hausaufgaben": [],
@@ -1363,12 +1433,119 @@
 ]
 },
 "d": "2026-12-10"
+},
+{
+"wort": "seither",
+"falsch": [
+"seidher",
+"seitheer"
+],
+"regel": "seither = seit dieser Zeit",
+"luecke": null,
+"d": "2026-12-11"
+},
+{
+"wort": "widerspenstig",
+"falsch": [
+"wiederspenstig",
+"widaspenstig"
+],
+"regel": "wider wie in Widerspruch",
+"luecke": null,
+"d": "2026-12-11"
+},
+{
+"wort": "Verkehrsschild",
+"falsch": [
+"Verkersschild",
+"Verkehrschild"
+],
+"regel": "Verkehr kommt von kehren, mit h",
+"luecke": {
+"anzeige": "Ver__hrsschild",
+"loesung": "ke",
+"optionen": [
+"ke",
+"ge"
+]
+},
+"d": "2026-12-11"
+},
+{
+"wort": "Fußgänger",
+"falsch": [
+"Fuhsgänger",
+"Fusgänger"
+],
+"regel": "nach langem u folgt ß",
+"luecke": {
+"anzeige": "Fu__gänger",
+"loesung": "ß",
+"optionen": [
+"ß",
+"ss"
+]
+},
+"d": "2026-12-11"
+},
+{
+"wort": "Ampel",
+"falsch": [
+"Ampell",
+"Ambel"
+],
+"regel": "Ampel schreibt man nur mit einem p",
+"luecke": {
+"anzeige": "Am__el",
+"loesung": "p",
+"optionen": [
+"p",
+"pp"
+]
+},
+"d": "2026-12-11"
+},
+{
+"wort": "Erfindung",
+"falsch": [
+"Erfindun",
+"Erfiendung"
+],
+"regel": "von erfinden, dann -ung anhängen",
+"luecke": {
+"anzeige": "Erfind__",
+"loesung": "ung",
+"optionen": [
+"ung",
+"ong"
+]
+},
+"d": "2026-12-11"
+},
+{
+"wort": "Museum",
+"falsch": [
+"Museeum",
+"Musium"
+],
+"regel": "Museum kommt aus dem Griechischen, mit eu",
+"luecke": {
+"anzeige": "Mus__m",
+"loesung": "eu",
+"optionen": [
+"eu",
+"ä"
+]
+},
+"d": "2026-12-11"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
 "abstand",
-"zstrahl"
+"zstrahl",
+"vergleichen",
+"laengen"
 ]
 }
