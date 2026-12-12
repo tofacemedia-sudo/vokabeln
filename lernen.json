@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-11",
+"stand": "2026-12-12",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -561,6 +561,41 @@
 "de": "der Koffer",
 "emoji": "🧳",
 "satz": "My suitcase is very heavy."
+},
+{
+"d": "2026-12-12",
+"en": "the astronaut",
+"de": "der Astronaut",
+"emoji": "👨‍🚀",
+"satz": "The astronaut lives on the space station."
+},
+{
+"d": "2026-12-12",
+"en": "the spaceship",
+"de": "das Raumschiff",
+"emoji": "🚀",
+"satz": "The spaceship travels to Mars every month."
+},
+{
+"d": "2026-12-12",
+"en": "the planet",
+"de": "der Planet",
+"emoji": "🪐",
+"satz": "Every planet goes around the sun."
+},
+{
+"d": "2026-12-12",
+"en": "the star",
+"de": "der Stern",
+"emoji": "⭐",
+"satz": "At night I always see many stars."
+},
+{
+"d": "2026-12-12",
+"en": "to explore",
+"de": "erforschen",
+"emoji": "🔭",
+"satz": "Scientists explore space with big telescopes."
 }
 ],
 "hausaufgaben": [],
@@ -1538,14 +1573,200 @@
 ]
 },
 "d": "2026-12-11"
+},
+{
+"wort": "Geschwindigkeit",
+"falsch": [
+"Geschwindigkeid",
+"Geschwindikeit"
+],
+"regel": "Artikel-Probe: die Geschwindigkeit – also Nomen, groß!",
+"luecke": {
+"anzeige": "Geschwindig__it",
+"loesung": "ke",
+"optionen": [
+"ke",
+"ge"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "Richtung",
+"falsch": [
+"Richtug",
+"Richtumg"
+],
+"regel": "Artikel-Probe: die Richtung – also Nomen, groß!",
+"luecke": {
+"anzeige": "Rich__ng",
+"loesung": "tu",
+"optionen": [
+"tu",
+"to"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "Kreuzung",
+"falsch": [
+"Kreuszung",
+"Kreutzung"
+],
+"regel": "Artikel-Probe: die Kreuzung – also Nomen, groß!",
+"luecke": {
+"anzeige": "Kre__zung",
+"loesung": "u",
+"optionen": [
+"u",
+"au"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "Gegenstand",
+"falsch": [
+"Gegenstandt",
+"Gegenstant"
+],
+"regel": "Artikel-Probe: der Gegenstand – also Nomen, groß!",
+"luecke": {
+"anzeige": "Gegen__and",
+"loesung": "st",
+"optionen": [
+"st",
+"sd"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "Straße",
+"falsch": [
+"Strase",
+"Straase"
+],
+"regel": "Artikel-Probe: die Straße – also Nomen, groß!",
+"luecke": {
+"anzeige": "Stra__e",
+"loesung": "ß",
+"optionen": [
+"ß",
+"ss"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "Köln",
+"falsch": [
+"Kölln",
+"Koeln"
+],
+"regel": "Städtenamen sind immer Nomen und groß.",
+"luecke": {
+"anzeige": "K__ln",
+"loesung": "ö",
+"optionen": [
+"ö",
+"oe"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "Pronomen",
+"falsch": [
+"Pronohmen",
+"Pronomän"
+],
+"regel": "Fachwort aus Deutsch – Nomen, immer groß.",
+"luecke": {
+"anzeige": "Prono__n",
+"loesung": "me",
+"optionen": [
+"me",
+"mä"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "Lieblingsfarbe",
+"falsch": [
+"Liblingsfarbe",
+"Lieblingsfabe"
+],
+"regel": "Zusammengesetzte Nomen schreibt man groß.",
+"luecke": {
+"anzeige": "Lie__lingsfarbe",
+"loesung": "b",
+"optionen": [
+"b",
+"bb"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "vielleicht",
+"falsch": [
+"viellei cht",
+"vieleicht"
+],
+"regel": "Kleines Wort, kein Artikel möglich – klein schreiben.",
+"luecke": {
+"anzeige": "viel__icht",
+"loesung": "le",
+"optionen": [
+"le",
+"li"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "plötzlich",
+"falsch": [
+"plözlich",
+"plötzlig"
+],
+"regel": "Kein Artikel davor möglich – also klein.",
+"luecke": {
+"anzeige": "plö__lich",
+"loesung": "tz",
+"optionen": [
+"tz",
+"z"
+]
+},
+"d": "2026-12-12"
+},
+{
+"wort": "zwischen",
+"falsch": [
+"zwichen",
+"zwieschen"
+],
+"regel": "Kleines Wörtchen, kein Nomen – klein schreiben.",
+"luecke": {
+"anzeige": "zwi__chen",
+"loesung": "s",
+"optionen": [
+"s",
+"sch"
+]
+},
+"d": "2026-12-12"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
 "abstand",
-"zstrahl",
-"vergleichen",
-"laengen"
+"laengen",
+"vergleichen"
 ]
 }

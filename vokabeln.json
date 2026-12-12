@@ -559,5 +559,40 @@
 "de": "der Koffer",
 "emoji": "🧳",
 "satz": "My suitcase is very heavy."
+},
+{
+"d": "2026-12-12",
+"en": "the astronaut",
+"de": "der Astronaut",
+"emoji": "👨‍🚀",
+"satz": "The astronaut lives on the space station."
+},
+{
+"d": "2026-12-12",
+"en": "the spaceship",
+"de": "das Raumschiff",
+"emoji": "🚀",
+"satz": "The spaceship travels to Mars every month."
+},
+{
+"d": "2026-12-12",
+"en": "the planet",
+"de": "der Planet",
+"emoji": "🪐",
+"satz": "Every planet goes around the sun."
+},
+{
+"d": "2026-12-12",
+"en": "the star",
+"de": "der Stern",
+"emoji": "⭐",
+"satz": "At night I always see many stars."
+},
+{
+"d": "2026-12-12",
+"en": "to explore",
+"de": "erforschen",
+"emoji": "🔭",
+"satz": "Scientists explore space with big telescopes."
 }
 ]
