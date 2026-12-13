@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-12",
+"stand": "2026-12-13",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -596,6 +596,41 @@
 "de": "erforschen",
 "emoji": "🔭",
 "satz": "Scientists explore space with big telescopes."
+},
+{
+"d": "2026-12-13",
+"en": "the cake",
+"de": "der Kuchen",
+"emoji": "🎂",
+"satz": "We eat cake at the birthday party."
+},
+{
+"d": "2026-12-13",
+"en": "the present",
+"de": "das Geschenk",
+"emoji": "🎁",
+"satz": "She opens her present happily."
+},
+{
+"d": "2026-12-13",
+"en": "to bake",
+"de": "backen",
+"emoji": "🧁",
+"satz": "We bake cookies every Sunday."
+},
+{
+"d": "2026-12-13",
+"en": "the kitchen",
+"de": "die Küche",
+"emoji": "🍳",
+"satz": "My mum cooks dinner in the kitchen."
+},
+{
+"d": "2026-12-13",
+"en": "the circus",
+"de": "der Zirkus",
+"emoji": "🎪",
+"satz": "The children watch the circus show."
 }
 ],
 "hausaufgaben": [],
@@ -1760,13 +1795,184 @@
 ]
 },
 "d": "2026-12-12"
+},
+{
+"wort": "Dieb",
+"falsch": [
+"Diep",
+"Deib"
+],
+"regel": "Langes i oft als 'ie' geschrieben.",
+"luecke": {
+"anzeige": "D__b",
+"loesung": "ie",
+"optionen": [
+"ie",
+"i"
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "Biene",
+"falsch": [
+"Bihne",
+"Biehne"
+],
+"regel": "Langes i oft als 'ie' geschrieben.",
+"luecke": {
+"anzeige": "B__ne",
+"loesung": "ie",
+"optionen": [
+"ie",
+"i"
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "Tiger",
+"falsch": [
+"Tieger",
+"Teiger"
+],
+"regel": "Manchmal langes i ohne 'e' geschrieben.",
+"luecke": {
+"anzeige": "T__ger",
+"loesung": "i",
+"optionen": [
+"i",
+"ie"
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "Maschine",
+"falsch": [
+"Maschiene",
+"Maschihne"
+],
+"regel": "Fremdwörter: langes i oft ohne 'e'.",
+"luecke": {
+"anzeige": "Masch__ne",
+"loesung": "i",
+"optionen": [
+"i",
+"ie"
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "Spinne",
+"falsch": [
+"Spienne",
+"Spihne"
+],
+"regel": "Kurzes i, kein 'ie' nötig.",
+"luecke": {
+"anzeige": "Sp__nne",
+"loesung": "i",
+"optionen": [
+"i",
+"ie"
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "Piraten",
+"falsch": [
+"Peiraten",
+"Pirahten"
+],
+"regel": "Fremdwort: langes i ohne 'ie'.",
+"luecke": {
+"anzeige": "P__raten",
+"loesung": "i",
+"optionen": [
+"i",
+"ie"
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "Bahnhof",
+"falsch": [
+"Banhof",
+"Bahnhoff"
+],
+"regel": "Nach langem Vokal oft stummes h.",
+"luecke": {
+"anzeige": "Ba__nhof",
+"loesung": "h",
+"optionen": [
+"h",
+""
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "Olympiade",
+"falsch": [
+"Olümpiade",
+"Olimpiade"
+],
+"regel": "Fremdwort mit y statt i.",
+"luecke": {
+"anzeige": "Ol__mpiade",
+"loesung": "y",
+"optionen": [
+"y",
+"i"
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "Gleis",
+"falsch": [
+"Gleiß",
+"Gleies"
+],
+"regel": "ei und s, kein ß.",
+"luecke": {
+"anzeige": "Gle__s",
+"loesung": "i",
+"optionen": [
+"i",
+"ie"
+]
+},
+"d": "2026-12-13"
+},
+{
+"wort": "wiegen",
+"falsch": [
+"wigen",
+"wiehgen"
+],
+"regel": "Langes i als 'ie' bei Verben.",
+"luecke": {
+"anzeige": "w__gen",
+"loesung": "ie",
+"optionen": [
+"ie",
+"i"
+]
+},
+"d": "2026-12-13"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
+"zstrahl",
 "abstand",
-"laengen",
-"vergleichen"
+"vergleichen",
+"laengen"
 ]
 }
