@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-13",
+"stand": "2026-12-14",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -631,6 +631,76 @@
 "de": "der Zirkus",
 "emoji": "🎪",
 "satz": "The children watch the circus show."
+},
+{
+"d": "2026-12-14",
+"en": "the family",
+"de": "die Familie",
+"emoji": "👨‍👩‍👧‍👦",
+"satz": "I love my family."
+},
+{
+"d": "2026-12-14",
+"en": "the mother",
+"de": "die Mutter",
+"emoji": "👩",
+"satz": "My mother is very kind."
+},
+{
+"d": "2026-12-14",
+"en": "the father",
+"de": "der Vater",
+"emoji": "👨",
+"satz": "My father likes to cook."
+},
+{
+"d": "2026-12-14",
+"en": "the grandmother",
+"de": "die Großmutter",
+"emoji": "👵",
+"satz": "My grandmother bakes a cake every Sunday."
+},
+{
+"d": "2026-12-14",
+"en": "the grandfather",
+"de": "der Großvater",
+"emoji": "👴",
+"satz": "My grandfather tells funny stories."
+},
+{
+"d": "2026-12-14",
+"en": "the cousin",
+"de": "der Cousin / die Cousine",
+"emoji": "🧑",
+"satz": "My cousin lives in Berlin."
+},
+{
+"d": "2026-12-14",
+"en": "the aunt",
+"de": "die Tante",
+"emoji": "👩‍🦰",
+"satz": "My aunt visits us every weekend."
+},
+{
+"d": "2026-12-14",
+"en": "the uncle",
+"de": "der Onkel",
+"emoji": "👨‍🦱",
+"satz": "My uncle has a big dog."
+},
+{
+"d": "2026-12-14",
+"en": "to guess",
+"de": "raten",
+"emoji": "🤔",
+"satz": "Can you guess who this person is?"
+},
+{
+"d": "2026-12-14",
+"en": "to describe",
+"de": "beschreiben",
+"emoji": "💬",
+"satz": "Please describe your person to the class."
 }
 ],
 "hausaufgaben": [],
@@ -734,7 +804,166 @@
 }
 ]
 },
-"probearbeiten": [],
+"probearbeiten": [
+{
+"fach": "Mathe",
+"datum_ka": "21.12.2026",
+"datum_iso": "2026-12-21",
+"nr": 1,
+"gesamt": 4,
+"lernzettel": [
+"Beim Runden schaue ich auf die Ziffer rechts neben der Rundungsstelle: ab 5 wird aufgerundet, bei 0-4 abgerundet.",
+"Bei der schriftlichen Addition und Subtraktion rechne ich von rechts nach links und beachte Überträge bzw. Entbündeln genau.",
+"Der Abstand zweier Zahlen ist immer die größere Zahl minus die kleinere Zahl.",
+"Ein Punkt im Koordinatensystem wird als (x|y) geschrieben: zuerst gehe ich nach rechts (x-Wert), dann nach oben (y-Wert).",
+"Eine Figur ist achsensymmetrisch, wenn man sie entlang einer Linie falten kann und beide Hälften genau aufeinanderliegen.",
+"Bei Sachaufgaben lese ich den Text genau, schreibe die Rechnung auf und prüfe am Ende, ob das Ergebnis sinnvoll ist."
+],
+"aufgaben": [
+{
+"id": "MK1",
+"titel": "Kopfrechnen",
+"inhalt": [
+"49 + 36 = ___",
+"85 - 48 = ___",
+"7 · 6 = ___",
+"64 : 8 = ___"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK2",
+"titel": "Runden: Detektiv-Zahlenschloss knacken",
+"inhalt": [
+"Ein Detektiv muss ein Zahlenschloss mit 4 Ziffern knacken. Er findet folgende Hinweise:",
+"- Die Zahl liegt zwischen 6 000 und 7 000.",
+"- Auf Hunderter gerundet ergibt die Zahl 6 500.",
+"- Auf Zehner gerundet ergibt die Zahl 6 460.",
+"- Die Einerziffer der Zahl ist eine 7.",
+"a) Schreibe alle Zahlen auf, die zu den ersten drei Hinweisen passen könnten.",
+"b) Finde mit dem letzten Hinweis die eine richtige Zahl und schreibe sie auf: ___",
+"c) Erkläre in einem Satz, warum der Hinweis mit der Rundung auf Zehner wichtig war."
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK3",
+"titel": "Punkte auf dem Zahlenstrahl ablesen",
+"inhalt": [
+"Auf dem Zahlenstrahl sind die Punkte M, N und O markiert.",
+"Lies die Werte ab und trage sie in eine Tabelle ein: Punkt - Wert.",
+"Welcher Punkt liegt am weitesten links?"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": true
+},
+{
+"id": "MK4",
+"titel": "Schriftliche Addition und Subtraktion",
+"inhalt": [
+"Rechne schriftlich untereinander:",
+"5 368 + 2 756 = ___",
+"8 104 - 3 579 = ___"
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK5",
+"titel": "Zahlen vergleichen und ordnen",
+"inhalt": [
+"Vier Campingplätze haben folgende Besucherzahlen gezählt: 4 683, 4 863, 4 638, 4 836.",
+"Ordne die vier Zahlen der Größe nach, beginnend mit der kleinsten.",
+"Schreibe die größte Zahl in Worten auf."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK6",
+"titel": "Abstand auf dem Zeltplatz",
+"inhalt": [
+"Auf einem Campingplatz liegt der Eingang bei Meter 15, der Spielplatz bei Meter 63 entlang eines geraden Weges.",
+"Berechne den Abstand zwischen Eingang und Spielplatz.",
+"Die Rezeption liegt genau in der Mitte zwischen Eingang und Spielplatz. Bei welchem Meter liegt sie?"
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK7",
+"titel": "Piratenschatz im Koordinatensystem",
+"inhalt": [
+"Der Schatz liegt bei (5|2), das Piratenschiff bei (1|6).",
+"Beschreibe in eigenen Worten den Weg vom Schiff zum Schatz (nach rechts/links, nach oben/unten).",
+"Erfinde selbst einen dritten Punkt, der genau zwischen Schiff und Schatz auf halber Strecke liegt, und gib seine Koordinaten an."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": true
+},
+{
+"id": "MK8",
+"titel": "Symmetrieachse bei einer Figur zeichnen",
+"inhalt": [
+"Im Bild siehst du ein Rechteck.",
+"Zeichne alle Symmetrieachsen des Rechtecks ein.",
+"Ein Punkt liegt 2 Kästchen links von der senkrechten Mittelachse. Wie weit muss der gespiegelte Punkt rechts von der Achse liegen?"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": true
+},
+{
+"id": "MK9",
+"titel": "Sachaufgabe auf dem Markt",
+"inhalt": [
+"Auf dem Wochenmarkt verkauft ein Stand am Morgen 1 450 Äpfel.",
+"Im Laufe des Tages werden 680 weitere Äpfel nachgeliefert, aber 925 Äpfel werden verkauft.",
+"Am Nachmittag kommen noch einmal 340 Äpfel dazu.",
+"Wie viele Äpfel sind am Ende auf dem Stand? Zeige deinen Rechenweg in einzelnen Schritten.",
+"Runde das Endergebnis auf Hunderter."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK10",
+"titel": "Haustier-Rätsel mit Waage",
+"inhalt": [
+"Auf einer Waage liegen links eine geheime Anzahl Hundekekse plus 5 Kekse, rechts liegen genau 23 Kekse. Die Waage ist im Gleichgewicht.",
+"a) Wie viele Kekse lagen zuerst links (ohne die 5 dazugelegten)? Zeige deinen Rechenweg.",
+"b) Ein zweiter Hinweis verrät: Die gesuchte Zahl ist durch 3 teilbar. Prüfe, ob dein Ergebnis aus a) dazu passt.",
+"c) Falls es nicht passt, überlege dir selbst eine passende Keks-Geschichte mit zwei Hinweisen, die zusammenpassen."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+}
+],
+"loesungen": {
+"MK1": "49 + 36 = 85 (1 P.) | 85 - 48 = 37 (1 P.) | 7 · 6 = 42 (1 P.) | 64 : 8 = 8 (1 P.)",
+"MK2": "a) Zahlen zwischen 6 450 und 6 549, die auf Zehner gerundet 6 460 ergeben: 6 455 bis 6 464. b) Die gesuchte Zahl ist 6 457 (einzige Zahl in diesem Bereich mit Einerziffer 7). c) Durch die Rundung auf Zehner wird der Bereich von 100 möglichen Zahlen auf nur 10 Zahlen (6 455 bis 6 464) eingeschränkt, sodass die Einerziffer die Zahl eindeutig bestimmen kann.",
+"MK3": "M = 20, N = 55, O = 80 (3 P., je 1 P. pro Punkt) | Am weitesten links liegt M (1 P.)",
+"MK4": "5 368 + 2 756 = 8 124 (3 P.) | 8 104 - 3 579 = 4 525 (3 P.)",
+"MK5": "Reihenfolge klein nach groß: 4 638, 4 683, 4 836, 4 863 (3 P.) | Größte Zahl in Worten: viertausendachthundertdreiundsechzig (2 P.)",
+"MK6": "Abstand: 63-15=48 Meter (2 P.) | Rezeption bei Meter 15+48:2=15+24=39 (3 P.)",
+"MK7": "Vom Schiff bei (1|6) zum Schatz bei (5|2): Man geht 4 Einheiten nach rechts und 4 Einheiten nach unten. Der Punkt genau in der Mitte liegt bei (3|4) (Mittelwert aus x-Werten (1+5):2=3 und y-Werten (6+2):2=4).",
+"MK8": "Ein Rechteck (kein Quadrat) hat genau 2 Symmetrieachsen: eine waagerechte und eine senkrechte Mittellinie (2 P.) | Der gespiegelte Punkt muss ebenfalls 2 Kästchen von der Achse entfernt liegen, also 2 Kästchen rechts (2 P.)",
+"MK9": "Morgen: 1 450 (0 P., gegeben) | Nach Lieferung und Verkauf: 1 450 + 680 - 925 = 1 205 (2 P.) | Nach Nachmittag: 1 205 + 340 = 1 545 (2 P.) | Gerundet auf Hunderter: 1 500 (1 P.) | Rechenweg nachvollziehbar (1 P.)",
+"MK10": "a) Links müssen ohne die 5 zusätzlichen Kekse 18 Kekse gelegen haben, denn 18 + 5 = 23. b) 18 ist durch 3 teilbar (18 : 3 = 6), also passt das Ergebnis zum zweiten Hinweis. c) Individuelle Schülerlösung, z. B.: 'Links liegen x Kekse plus 4, rechts liegen 16 Kekse. Die Zahl ist durch 4 teilbar.' Lösung: x = 12, passt (12:4=3)."
+}
+}
+],
 "woerter": [
 {
 "wort": "weil",
@@ -1965,14 +2194,114 @@
 ]
 },
 "d": "2026-12-13"
+},
+{
+"wort": "Schloss",
+"falsch": [
+"Schloß",
+"Schlos"
+],
+"regel": "Nach kurzem Vokal schreibt man ss.",
+"luecke": {
+"anzeige": "Schlo__",
+"loesung": "ss",
+"optionen": [
+"ss",
+"ß"
+]
+},
+"d": "2026-12-14"
+},
+{
+"wort": "Fluss",
+"falsch": [
+"Fluß",
+"Flus"
+],
+"regel": "Nach kurzem Vokal steht ss, nicht ß.",
+"luecke": {
+"anzeige": "Flu__",
+"loesung": "ss",
+"optionen": [
+"ss",
+"ß"
+]
+},
+"d": "2026-12-14"
+},
+{
+"wort": "Gruß",
+"falsch": [
+"Gruss",
+"Grus"
+],
+"regel": "Nach langem Vokal schreibt man ß.",
+"luecke": {
+"anzeige": "Gru__",
+"loesung": "ß",
+"optionen": [
+"ß",
+"ss"
+]
+},
+"d": "2026-12-14"
+},
+{
+"wort": "Kissen",
+"falsch": [
+"Kißen",
+"Kisen"
+],
+"regel": "Nach kurzem Vokal schreibt man ss.",
+"luecke": {
+"anzeige": "Ki__en",
+"loesung": "ss",
+"optionen": [
+"ss",
+"ß"
+]
+},
+"d": "2026-12-14"
+},
+{
+"wort": "Fußball",
+"falsch": [
+"Fussball",
+"Fuhsball"
+],
+"regel": "Nach langem Vokal schreibt man ß.",
+"luecke": {
+"anzeige": "Fu__ball",
+"loesung": "ß",
+"optionen": [
+"ß",
+"ss"
+]
+},
+"d": "2026-12-14"
+},
+{
+"wort": "Rotkäppchen",
+"falsch": [
+"Rotkepchen",
+"Rottkäppchen"
+],
+"regel": "Märchenname: Rot-käpp-chen, mit Doppel-p.",
+"luecke": {
+"anzeige": "Rotkä__chen",
+"loesung": "pp",
+"optionen": [
+"pp",
+"p"
+]
+},
+"d": "2026-12-14"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
-"zstrahl",
 "abstand",
-"vergleichen",
-"laengen"
+"zstrahl"
 ]
 }

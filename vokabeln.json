@@ -629,5 +629,75 @@
 "de": "der Zirkus",
 "emoji": "🎪",
 "satz": "The children watch the circus show."
+},
+{
+"d": "2026-12-14",
+"en": "the family",
+"de": "die Familie",
+"emoji": "👨‍👩‍👧‍👦",
+"satz": "I love my family."
+},
+{
+"d": "2026-12-14",
+"en": "the mother",
+"de": "die Mutter",
+"emoji": "👩",
+"satz": "My mother is very kind."
+},
+{
+"d": "2026-12-14",
+"en": "the father",
+"de": "der Vater",
+"emoji": "👨",
+"satz": "My father likes to cook."
+},
+{
+"d": "2026-12-14",
+"en": "the grandmother",
+"de": "die Großmutter",
+"emoji": "👵",
+"satz": "My grandmother bakes a cake every Sunday."
+},
+{
+"d": "2026-12-14",
+"en": "the grandfather",
+"de": "der Großvater",
+"emoji": "👴",
+"satz": "My grandfather tells funny stories."
+},
+{
+"d": "2026-12-14",
+"en": "the cousin",
+"de": "der Cousin / die Cousine",
+"emoji": "🧑",
+"satz": "My cousin lives in Berlin."
+},
+{
+"d": "2026-12-14",
+"en": "the aunt",
+"de": "die Tante",
+"emoji": "👩‍🦰",
+"satz": "My aunt visits us every weekend."
+},
+{
+"d": "2026-12-14",
+"en": "the uncle",
+"de": "der Onkel",
+"emoji": "👨‍🦱",
+"satz": "My uncle has a big dog."
+},
+{
+"d": "2026-12-14",
+"en": "to guess",
+"de": "raten",
+"emoji": "🤔",
+"satz": "Can you guess who this person is?"
+},
+{
+"d": "2026-12-14",
+"en": "to describe",
+"de": "beschreiben",
+"emoji": "💬",
+"satz": "Please describe your person to the class."
 }
 ]
