@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-14",
+"stand": "2026-12-15",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -701,6 +701,76 @@
 "de": "beschreiben",
 "emoji": "💬",
 "satz": "Please describe your person to the class."
+},
+{
+"d": "2026-12-15",
+"en": "daily life",
+"de": "das tägliche Leben",
+"emoji": "📅",
+"satz": "I write about my daily life in my notebook."
+},
+{
+"d": "2026-12-15",
+"en": "to get up",
+"de": "aufstehen",
+"emoji": "⏰",
+"satz": "I get up at seven o'clock every day."
+},
+{
+"d": "2026-12-15",
+"en": "to have breakfast",
+"de": "frühstücken",
+"emoji": "🥣",
+"satz": "We have breakfast together in the kitchen."
+},
+{
+"d": "2026-12-15",
+"en": "free time",
+"de": "die Freizeit",
+"emoji": "🎨",
+"satz": "In my free time, I like to play football."
+},
+{
+"d": "2026-12-15",
+"en": "to watch TV",
+"de": "fernsehen",
+"emoji": "📺",
+"satz": "My brother likes to watch TV in the evening."
+},
+{
+"d": "2026-12-15",
+"en": "to listen to music",
+"de": "Musik hören",
+"emoji": "🎧",
+"satz": "She often listens to music after school."
+},
+{
+"d": "2026-12-15",
+"en": "to do homework",
+"de": "Hausaufgaben machen",
+"emoji": "📝",
+"satz": "I do my homework before dinner."
+},
+{
+"d": "2026-12-15",
+"en": "to meet friends",
+"de": "sich mit Freunden treffen",
+"emoji": "🤝",
+"satz": "We meet friends at the park on Saturday."
+},
+{
+"d": "2026-12-15",
+"en": "to go to bed",
+"de": "ins Bett gehen",
+"emoji": "🛏️",
+"satz": "I go to bed at nine o'clock."
+},
+{
+"d": "2026-12-15",
+"en": "the activity",
+"de": "die Aktivität",
+"emoji": "🏃",
+"satz": "Swimming is my favourite activity."
 }
 ],
 "hausaufgaben": [],
@@ -2296,12 +2366,218 @@
 ]
 },
 "d": "2026-12-14"
+},
+{
+"wort": "Teppich",
+"falsch": [
+"Tepich",
+"Teppig"
+],
+"regel": "Nach kurzem Vokal oft doppelter Konsonant.",
+"luecke": {
+"anzeige": "Te__ich",
+"loesung": "pp",
+"optionen": [
+"pp",
+"p"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Himmel",
+"falsch": [
+"Himel",
+"Himmell"
+],
+"regel": "Kurzes i, darum mm schreiben.",
+"luecke": {
+"anzeige": "Hi__el",
+"loesung": "mm",
+"optionen": [
+"mm",
+"m"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Sonne",
+"falsch": [
+"Sone",
+"Sonn"
+],
+"regel": "Kurzes o, deshalb nn schreiben.",
+"luecke": {
+"anzeige": "So__e",
+"loesung": "nn",
+"optionen": [
+"nn",
+"n"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Mutter",
+"falsch": [
+"Muter",
+"Mutta"
+],
+"regel": "Kurzes u, darum tt schreiben.",
+"luecke": {
+"anzeige": "Mu__er",
+"loesung": "tt",
+"optionen": [
+"tt",
+"t"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Ball",
+"falsch": [
+"Bal",
+"Bahl"
+],
+"regel": "Kurzes a, deshalb ll schreiben.",
+"luecke": {
+"anzeige": "Ba__",
+"loesung": "ll",
+"optionen": [
+"ll",
+"l"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Treppe",
+"falsch": [
+"Trepe",
+"Threppe"
+],
+"regel": "Kurzes e, darum pp schreiben.",
+"luecke": {
+"anzeige": "Tre__e",
+"loesung": "pp",
+"optionen": [
+"pp",
+"p"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Zimmer",
+"falsch": [
+"Zimer",
+"Zimmerr"
+],
+"regel": "Kurzes i, deshalb mm schreiben.",
+"luecke": {
+"anzeige": "Zi__er",
+"loesung": "mm",
+"optionen": [
+"mm",
+"m"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Hammer",
+"falsch": [
+"Hamer",
+"Hammar"
+],
+"regel": "Kurzes a, darum mm schreiben.",
+"luecke": {
+"anzeige": "Ha__er",
+"loesung": "mm",
+"optionen": [
+"mm",
+"m"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Planet",
+"falsch": [
+"Planett",
+"Blanet"
+],
+"regel": "Lang gesprochenes a, kein Doppelkonsonant.",
+"luecke": {
+"anzeige": "Pla__et",
+"loesung": "n",
+"optionen": [
+"n",
+"nn"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Rakete",
+"falsch": [
+"Rackete",
+"Raketee"
+],
+"regel": "Nach k kein ck, da ein Wortteil.",
+"luecke": {
+"anzeige": "Ra__ete",
+"loesung": "k",
+"optionen": [
+"k",
+"ck"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Weltraum",
+"falsch": [
+"Weltraun",
+"Weldraum"
+],
+"regel": "Nach t kommt immer r, nicht d.",
+"luecke": {
+"anzeige": "Wel__raum",
+"loesung": "t",
+"optionen": [
+"t",
+"d"
+]
+},
+"d": "2026-12-15"
+},
+{
+"wort": "Elefant",
+"falsch": [
+"Elephant",
+"Elefannt"
+],
+"regel": "Elefant schreibt man mit f, nicht ph.",
+"luecke": {
+"anzeige": "Ele__ant",
+"loesung": "f",
+"optionen": [
+"f",
+"ph"
+]
+},
+"d": "2026-12-15"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
 "abstand",
-"zstrahl"
+"zstrahl",
+"vergleichen",
+"stellenwert"
 ]
 }
