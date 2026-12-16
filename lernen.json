@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-15",
+"stand": "2026-12-16",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -771,6 +771,76 @@
 "de": "die Aktivität",
 "emoji": "🏃",
 "satz": "Swimming is my favourite activity."
+},
+{
+"d": "2026-12-16",
+"en": "daily",
+"de": "täglich",
+"emoji": "📅",
+"satz": "I do my daily homework after school."
+},
+{
+"d": "2026-12-16",
+"en": "the neighbour",
+"de": "der Nachbar",
+"emoji": "🏡",
+"satz": "Our neighbour has a big garden."
+},
+{
+"d": "2026-12-16",
+"en": "free time activity",
+"de": "Freizeitaktivität",
+"emoji": "🎨",
+"satz": "Swimming is my favourite free time activity."
+},
+{
+"d": "2026-12-16",
+"en": "to ride a bike",
+"de": "Rad fahren",
+"emoji": "🚴",
+"satz": "We ride our bikes to the park on Sundays."
+},
+{
+"d": "2026-12-16",
+"en": "to go shopping",
+"de": "einkaufen gehen",
+"emoji": "🛍️",
+"satz": "She likes to go shopping with her mum."
+},
+{
+"d": "2026-12-16",
+"en": "to read a book",
+"de": "ein Buch lesen",
+"emoji": "📖",
+"satz": "I read a book every evening before bed."
+},
+{
+"d": "2026-12-16",
+"en": "to play football",
+"de": "Fußball spielen",
+"emoji": "⚽",
+"satz": "The boys play football in the garden."
+},
+{
+"d": "2026-12-16",
+"en": "often",
+"de": "oft",
+"emoji": "🔁",
+"satz": "We often visit our grandparents at the weekend."
+},
+{
+"d": "2026-12-16",
+"en": "rarely",
+"de": "selten",
+"emoji": "🕰️",
+"satz": "He rarely watches TV in the morning."
+},
+{
+"d": "2026-12-16",
+"en": "the weather",
+"de": "das Wetter",
+"emoji": "🌦️",
+"satz": "The weather is cold and rainy today."
 }
 ],
 "hausaufgaben": [],
@@ -1031,6 +1101,167 @@
 "MK8": "Ein Rechteck (kein Quadrat) hat genau 2 Symmetrieachsen: eine waagerechte und eine senkrechte Mittellinie (2 P.) | Der gespiegelte Punkt muss ebenfalls 2 Kästchen von der Achse entfernt liegen, also 2 Kästchen rechts (2 P.)",
 "MK9": "Morgen: 1 450 (0 P., gegeben) | Nach Lieferung und Verkauf: 1 450 + 680 - 925 = 1 205 (2 P.) | Nach Nachmittag: 1 205 + 340 = 1 545 (2 P.) | Gerundet auf Hunderter: 1 500 (1 P.) | Rechenweg nachvollziehbar (1 P.)",
 "MK10": "a) Links müssen ohne die 5 zusätzlichen Kekse 18 Kekse gelegen haben, denn 18 + 5 = 23. b) 18 ist durch 3 teilbar (18 : 3 = 6), also passt das Ergebnis zum zweiten Hinweis. c) Individuelle Schülerlösung, z. B.: 'Links liegen x Kekse plus 4, rechts liegen 16 Kekse. Die Zahl ist durch 4 teilbar.' Lösung: x = 12, passt (12:4=3)."
+}
+},
+{
+"fach": "Mathe",
+"datum_ka": "21.12.2026",
+"datum_iso": "2026-12-21",
+"nr": 2,
+"gesamt": 4,
+"lernzettel": [
+"Runden: Schau dir die Ziffer rechts neben der Rundestelle an. Ist sie 0-4, wird abgerundet, ist sie 5-9, wird aufgerundet.",
+"Bei Koordinaten (x|y) gehst du ZUERST nach rechts/links (x-Wert), DANN nach oben (y-Wert).",
+"Schriftlich subtrahieren: Geht es an einer Stelle nicht, musst du bei der nächsten Stelle entbündeln (1 leihen).",
+"Eine Figur ist achsensymmetrisch, wenn du sie entlang einer Linie falten kannst und beide Hälften genau aufeinanderliegen.",
+"Der Abstand zweier Zahlen ist immer die größere Zahl minus die kleinere Zahl (nie negativ)."
+],
+"aufgaben": [
+{
+"id": "MK1",
+"titel": "Rechenkette fortsetzen",
+"inhalt": [
+"Starte bei 50 und rechne Schritt für Schritt im Kopf. Schreibe nach jedem Schritt das Zwischenergebnis auf:",
+"50 + 37 = ___",
+"dann - 19 = ___",
+"dann · 3 = ___",
+"dann : 4 = ___"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK2",
+"titel": "Zahl aus Rundungsangaben in Tabelle finden",
+"inhalt": [
+"Eine geheime Zahl liegt zwischen 3 000 und 4 000.",
+"Gerundet auf Hunderter ergibt sie 3 400.",
+"Gerundet auf Zehner ergibt sie 3 380.",
+"Die Einerziffer der Zahl ist 7.",
+"Wie lautet die geheime Zahl? ___"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK3",
+"titel": "Zahlenkarten zu Zahlen zusammensetzen",
+"inhalt": [
+"Du hast die vier Ziffernkarten 2, 5, 7 und 9.",
+"Bilde damit die größtmögliche vierstellige Zahl. ___",
+"Bilde damit die kleinstmögliche vierstellige Zahl (keine Null dabei, also kein Problem). ___",
+"Berechne den Unterschied zwischen der größten und der kleinsten Zahl. ___",
+"Schreibe die größtmögliche Zahl in Worten auf."
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK4",
+"titel": "Fehlende Zahl in schriftlicher Rechnung ergänzen",
+"inhalt": [
+"In den beiden Rechnungen fehlt jeweils eine Ziffer. Finde sie heraus und schreibe die vollständige Rechnung auf:",
+"3 4_6 + 2 158 = 5 604 (welche Ziffer steht an der Lücke?)",
+"6 203 - 2 7_9 = 3 404 (welche Ziffer steht an der Lücke?)"
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK5",
+"titel": "Mittelpunkt zweier Zahlenstrahl-Punkte bestimmen",
+"inhalt": [
+"Im Bild siehst du einen Zahlenstrahl mit den Punkten P und Q.",
+"Lies ab, bei welcher Zahl Punkt P liegt.",
+"Lies ab, bei welcher Zahl Punkt Q liegt.",
+"Berechne, bei welcher Zahl genau die Mitte zwischen P und Q liegt."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": true
+},
+{
+"id": "MK6",
+"titel": "Punkt im Koordinatensystem selbst einzeichnen und beschreiben",
+"inhalt": [
+"Stell dir ein Koordinatensystem von 0 bis 10 auf beiden Achsen vor.",
+"Ein Punkt M soll den x-Wert 4 und den doppelten Wert davon als y-Wert haben. Gib die Koordinaten von M an.",
+"Ein Punkt N soll genau auf der Winkelhalbierenden liegen, also x-Wert = y-Wert, und beide Werte sollen zusammen 6 ergeben. Gib die Koordinaten von N an.",
+"Welcher der beiden Punkte liegt weiter oben (höherer y-Wert)? Begründe."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK7",
+"titel": "Figur anhand Symmetrieachsenzahl erraten",
+"inhalt": [
+"Ein Quadrat hat 4 Symmetrieachsen, ein gleichseitiges Dreieck hat 3, ein Rechteck (kein Quadrat) hat 2 und ein gleichschenkliges Dreieck (nicht gleichseitig) hat 1.",
+"Welche dieser vier Figuren hat die meisten Symmetrieachsen?",
+"Welche Figur hat genau 2 Symmetrieachsen?",
+"Erkläre in einem Satz, warum ein Quadrat mehr Symmetrieachsen hat als ein normales Rechteck."
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK8",
+"titel": "Zoo-Sachaufgabe mit mehreren Schritten",
+"inhalt": [
+"Eine Schulklasse mit 24 Kindern besucht den Zoo. Der Eintritt kostet pro Kind 8 Euro.",
+"Weil die Klasse eine Gruppe ist, bekommt sie insgesamt 30 Euro Rabatt auf den Gesamtpreis.",
+"Außerdem kaufen 6 Kinder noch einen Souvenir-Elefanten für je 4 Euro dazu.",
+"Wie viel Euro muss die Klasse insgesamt bezahlen? Zeige deinen Rechenweg in einzelnen Schritten.",
+"Runde das Endergebnis auf Zehner."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK9",
+"titel": "Fehler in fremder Koordinatenbestimmung finden",
+"inhalt": [
+"Lenny soll einen Punkt F bestimmen, dessen x-Wert 5 mehr ist als sein y-Wert. Der y-Wert von F soll 4 sein.",
+"Lenny schreibt als Lösung auf: F liegt bei (4 | 9).",
+"Ist Lennys Lösung richtig? Wenn nicht, finde den Fehler und gib die richtigen Koordinaten von F an.",
+"Ein zweiter Punkt G hat die Koordinaten (9 | 0). Begründe in einem Satz, warum G auf der x-Achse liegt."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK10",
+"titel": "Zahlenrätsel mit Rundung und Quersumme",
+"inhalt": [
+"Gesucht ist eine vierstellige Zahl.",
+"Rundet man sie auf Hunderter, erhält man 7 500.",
+"Die Quersumme aller vier Ziffern soll genau 21 ergeben.",
+"Finde eine passende Zahl, schreibe sie auf und zeige durch Rechnung, dass beide Bedingungen stimmen."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+}
+],
+"loesungen": {
+"MK1": "50 + 37 = 87; 87 - 19 = 68; 68 · 3 = 204; 204 : 4 = 51",
+"MK2": "Die geheime Zahl ist 3 377 (gerundet auf Hunderter: 3 400; auf Zehner: 3 380; Einerziffer 7).",
+"MK3": "Größte Zahl: 9 752; kleinste Zahl: 2 579; Unterschied: 9 752 - 2 579 = 7 173; 9 752 in Worten: neuntausendsiebenhundertzweiundfünfzig.",
+"MK4": "a) 3 446 + 2 158 = 5 604, die fehlende Ziffer ist 4. b) 6 203 - 2 799 = 3 404, die fehlende Ziffer ist 9.",
+"MK5": "P liegt bei 20, Q liegt bei 70. Die Mitte liegt bei (20+70):2 = 45.",
+"MK6": "M liegt bei (4 | 8). N liegt bei (3 | 3) (da x=y und x+y=6). N liegt weiter unten, M liegt mit y=8 weiter oben.",
+"MK7": "Das Quadrat hat mit 4 Achsen die meisten. Das Rechteck hat genau 2 Symmetrieachsen. Ein Quadrat hat zusätzlich zu den beiden Mittelachsen auch die beiden Diagonalen als Symmetrieachsen, weil alle Seiten gleich lang sind, beim Rechteck aber nicht.",
+"MK8": "24 · 8 = 192 Euro; 192 - 30 = 162 Euro; 6 · 4 = 24 Euro; 162 + 24 = 186 Euro insgesamt. Gerundet auf Zehner: 190 Euro.",
+"MK9": "Lennys Lösung ist falsch. Richtig: x = y + 5 = 4 + 5 = 9, also F liegt bei (9 | 4). G liegt auf der x-Achse, weil sein y-Wert 0 ist – alle Punkte mit y-Wert 0 liegen auf der x-Achse.",
+"MK10": "Beispielzahl: 7536. Rundung auf Hunderter: Zehnerziffer ist 3 (kleiner als 5), also wird abgerundet auf 7500 ✓. Quersumme: 7+5+3+6=21 ✓. Die Zahl 7536 erfüllt beide Bedingungen."
 }
 }
 ],
@@ -2570,14 +2801,99 @@
 ]
 },
 "d": "2026-12-15"
+},
+{
+"wort": "Nachbar",
+"falsch": [
+"Nachba",
+"Nachbahr"
+],
+"regel": "Nachbar schreibt man ohne h",
+"luecke": {
+"anzeige": "Nach__r",
+"loesung": "ba",
+"optionen": [
+"ba",
+"bah"
+]
+},
+"d": "2026-12-16"
+},
+{
+"wort": "Freizeit",
+"falsch": [
+"Freizeid",
+"Freitzeit"
+],
+"regel": "Freizeit besteht aus frei und Zeit",
+"luecke": {
+"anzeige": "Frei__t",
+"loesung": "zei",
+"optionen": [
+"zei",
+"zey"
+]
+},
+"d": "2026-12-16"
+},
+{
+"wort": "täglich",
+"falsch": [
+"teglich",
+"täglisch"
+],
+"regel": "täglich kommt von Tag mit Umlaut ä",
+"luecke": {
+"anzeige": "t__glich",
+"loesung": "ä",
+"optionen": [
+"ä",
+"ae"
+]
+},
+"d": "2026-12-16"
+},
+{
+"wort": "Häufigkeit",
+"falsch": [
+"Heufigkeit",
+"Häufigkeid"
+],
+"regel": "Häufigkeit kommt von häufig mit äu",
+"luecke": {
+"anzeige": "H__figkeit",
+"loesung": "äu",
+"optionen": [
+"äu",
+"eu"
+]
+},
+"d": "2026-12-16"
+},
+{
+"wort": "Wiederholung",
+"falsch": [
+"Widerholung",
+"Wiederholuhng"
+],
+"regel": "Wiederholung beginnt mit wieder, nicht wider",
+"luecke": {
+"anzeige": "__derholung",
+"loesung": "Wie",
+"optionen": [
+"Wie",
+"Wi"
+]
+},
+"d": "2026-12-16"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
 "abstand",
-"zstrahl",
 "vergleichen",
+"zstrahl",
 "stellenwert"
 ]
 }
