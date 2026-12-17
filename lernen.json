@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-16",
+"stand": "2026-12-17",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -841,6 +841,76 @@
 "de": "das Wetter",
 "emoji": "🌦️",
 "satz": "The weather is cold and rainy today."
+},
+{
+"d": "2026-12-17",
+"en": "the net",
+"de": "das Netz",
+"emoji": "🥅",
+"satz": "The diver sees a fishing net under water."
+},
+{
+"d": "2026-12-17",
+"en": "the diver",
+"de": "der Taucher",
+"emoji": "🤿",
+"satz": "The diver swims near the colourful fish."
+},
+{
+"d": "2026-12-17",
+"en": "the fish",
+"de": "der Fisch",
+"emoji": "🐟",
+"satz": "A small fish swims very fast."
+},
+{
+"d": "2026-12-17",
+"en": "the shark",
+"de": "der Hai",
+"emoji": "🦈",
+"satz": "The shark swims near the ship."
+},
+{
+"d": "2026-12-17",
+"en": "the ocean",
+"de": "der Ozean",
+"emoji": "🌊",
+"satz": "The ocean is big and deep."
+},
+{
+"d": "2026-12-17",
+"en": "the clown",
+"de": "der Clown",
+"emoji": "🤡",
+"satz": "The clown makes everyone laugh."
+},
+{
+"d": "2026-12-17",
+"en": "the tent",
+"de": "das Zelt",
+"emoji": "⛺",
+"satz": "The circus tent is very colourful."
+},
+{
+"d": "2026-12-17",
+"en": "the trick",
+"de": "der Trick",
+"emoji": "🎩",
+"satz": "The magician shows a new trick."
+},
+{
+"d": "2026-12-17",
+"en": "to jump",
+"de": "springen",
+"emoji": "🤸",
+"satz": "The acrobat can jump very high."
+},
+{
+"d": "2026-12-17",
+"en": "the audience",
+"de": "das Publikum",
+"emoji": "👏",
+"satz": "The audience claps after the show."
 }
 ],
 "hausaufgaben": [],
@@ -2886,6 +2956,160 @@
 ]
 },
 "d": "2026-12-16"
+},
+{
+"wort": "Glück",
+"falsch": [
+"Glük",
+"Glueck"
+],
+"regel": "Nach kurzem Vokal schreibt man ck.",
+"luecke": {
+"anzeige": "Glü__",
+"loesung": "ck",
+"optionen": [
+"ck",
+"k",
+"kk"
+]
+},
+"d": "2026-12-17"
+},
+{
+"wort": "Brücke",
+"falsch": [
+"Brüke",
+"Brücke2"
+],
+"regel": "Brü-cke: kurzer Vokal, darum ck.",
+"luecke": {
+"anzeige": "Brü__e",
+"loesung": "ck",
+"optionen": [
+"ck",
+"k"
+]
+},
+"d": "2026-12-17"
+},
+{
+"wort": "Blitz",
+"falsch": [
+"Blizz",
+"Blits"
+],
+"regel": "Kurzer Vokal, dann tz am Ende.",
+"luecke": {
+"anzeige": "Bli__",
+"loesung": "tz",
+"optionen": [
+"tz",
+"z"
+]
+},
+"d": "2026-12-17"
+},
+{
+"wort": "Mücke",
+"falsch": [
+"Müke",
+"Mükke"
+],
+"regel": "Mü-cke: nach kurzem ü steht ck.",
+"luecke": {
+"anzeige": "Mü__e",
+"loesung": "ck",
+"optionen": [
+"ck",
+"k"
+]
+},
+"d": "2026-12-17"
+},
+{
+"wort": "Satz",
+"falsch": [
+"Saz",
+"Satz2"
+],
+"regel": "Nach kurzem a schreibt man tz.",
+"luecke": {
+"anzeige": "Sa__",
+"loesung": "tz",
+"optionen": [
+"tz",
+"z"
+]
+},
+"d": "2026-12-17"
+},
+{
+"wort": "backen",
+"falsch": [
+"baken",
+"backen2"
+],
+"regel": "Nach kurzem a steht ck beim Backen.",
+"luecke": {
+"anzeige": "ba__en",
+"loesung": "ck",
+"optionen": [
+"ck",
+"k"
+]
+},
+"d": "2026-12-17"
+},
+{
+"wort": "Spatz",
+"falsch": [
+"Spaz",
+"Spatzz"
+],
+"regel": "Kleiner Vogel: kurzer Vokal, darum tz.",
+"luecke": {
+"anzeige": "Spa__",
+"loesung": "tz",
+"optionen": [
+"tz",
+"z"
+]
+},
+"d": "2026-12-17"
+},
+{
+"wort": "Koordinate",
+"falsch": [
+"Kordinate",
+"Koordinahte"
+],
+"regel": "Ko-or-di-na-te: zwei o am Anfang.",
+"luecke": {
+"anzeige": "Ko__rdinate",
+"loesung": "o",
+"optionen": [
+"o",
+"oo"
+]
+},
+"d": "2026-12-17"
+},
+{
+"wort": "wiederholen",
+"falsch": [
+"widerholen",
+"wiederhollen"
+],
+"regel": "wieder = noch einmal, mit ie und d.",
+"luecke": {
+"anzeige": "w__derholen",
+"loesung": "ie",
+"optionen": [
+"ie",
+"ei"
+]
+},
+"d": "2026-12-17"
 }
 ],
 "wortarten": [],
@@ -2893,7 +3117,7 @@
 "mathe_themen": [
 "abstand",
 "vergleichen",
-"zstrahl",
+"runden",
 "stellenwert"
 ]
 }
