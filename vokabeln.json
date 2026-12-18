@@ -909,5 +909,54 @@
 "de": "das Publikum",
 "emoji": "👏",
 "satz": "The audience claps after the show."
+},
+{
+"d": "2026-12-18",
+"en": "to understand",
+"de": "verstehen",
+"emoji": "💡",
+"satz": "I understand the question."
+},
+{
+"d": "2026-12-18",
+"en": "the answer",
+"de": "die Antwort",
+"emoji": "💬",
+"satz": "What is the answer to the question?"
+},
+{
+"d": "2026-12-18",
+"en": "correct",
+"de": "richtig",
+"emoji": "✅",
+"satz": "Your answer is correct."
+},
+{
+"d": "2026-12-18",
+"en": "wrong",
+"de": "falsch",
+"emoji": "❌",
+"satz": "This answer is wrong."
+},
+{
+"d": "2026-12-18",
+"en": "the exam",
+"de": "die Klassenarbeit",
+"emoji": "📝",
+"satz": "We have an exam next week."
+},
+{
+"d": "2026-12-18",
+"en": "to practise",
+"de": "üben",
+"emoji": "🔁",
+"satz": "I practise English every day."
+},
+{
+"d": "2026-12-18",
+"en": "to repeat",
+"de": "wiederholen",
+"emoji": "🔂",
+"satz": "Please repeat the sentence."
 }
 ]

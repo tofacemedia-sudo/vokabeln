@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-17",
+"stand": "2026-12-18",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -911,6 +911,55 @@
 "de": "das Publikum",
 "emoji": "👏",
 "satz": "The audience claps after the show."
+},
+{
+"d": "2026-12-18",
+"en": "to understand",
+"de": "verstehen",
+"emoji": "💡",
+"satz": "I understand the question."
+},
+{
+"d": "2026-12-18",
+"en": "the answer",
+"de": "die Antwort",
+"emoji": "💬",
+"satz": "What is the answer to the question?"
+},
+{
+"d": "2026-12-18",
+"en": "correct",
+"de": "richtig",
+"emoji": "✅",
+"satz": "Your answer is correct."
+},
+{
+"d": "2026-12-18",
+"en": "wrong",
+"de": "falsch",
+"emoji": "❌",
+"satz": "This answer is wrong."
+},
+{
+"d": "2026-12-18",
+"en": "the exam",
+"de": "die Klassenarbeit",
+"emoji": "📝",
+"satz": "We have an exam next week."
+},
+{
+"d": "2026-12-18",
+"en": "to practise",
+"de": "üben",
+"emoji": "🔁",
+"satz": "I practise English every day."
+},
+{
+"d": "2026-12-18",
+"en": "to repeat",
+"de": "wiederholen",
+"emoji": "🔂",
+"satz": "Please repeat the sentence."
 }
 ],
 "hausaufgaben": [],
@@ -1332,6 +1381,164 @@
 "MK8": "24 · 8 = 192 Euro; 192 - 30 = 162 Euro; 6 · 4 = 24 Euro; 162 + 24 = 186 Euro insgesamt. Gerundet auf Zehner: 190 Euro.",
 "MK9": "Lennys Lösung ist falsch. Richtig: x = y + 5 = 4 + 5 = 9, also F liegt bei (9 | 4). G liegt auf der x-Achse, weil sein y-Wert 0 ist – alle Punkte mit y-Wert 0 liegen auf der x-Achse.",
 "MK10": "Beispielzahl: 7536. Rundung auf Hunderter: Zehnerziffer ist 3 (kleiner als 5), also wird abgerundet auf 7500 ✓. Quersumme: 7+5+3+6=21 ✓. Die Zahl 7536 erfüllt beide Bedingungen."
+}
+},
+{
+"fach": "Mathe",
+"datum_ka": "21.12.2026",
+"datum_iso": "2026-12-21",
+"nr": 3,
+"gesamt": 4,
+"lernzettel": [
+"Schriftliche Addition/Subtraktion: immer von rechts nach links rechnen, Überträge nicht vergessen, Stellen sauber untereinanderschreiben.",
+"Runden: Blick auf die Rundungsziffer – ab 5 wird aufgerundet, bei 0-4 abgerundet. Alle Stellen rechts von der Rundungsstelle werden zu Null.",
+"Abstand zweier Zahlen = größere Zahl minus kleinere Zahl. Auf dem Zahlenstrahl: abzählen zwischen den Punkten.",
+"Koordinaten im Koordinatensystem: immer zuerst x-Wert (rechts/links), dann y-Wert (hoch/runter) – Reihenfolge ist wichtig!",
+"Symmetrieachsen: Quadrat hat 4, Rechteck hat 2, gleichseitiges Dreieck hat 3, Kreis hat unendlich viele.",
+"Vertauschungsgesetz gilt bei Addition und Multiplikation, NICHT bei Subtraktion und Division."
+],
+"aufgaben": [
+{
+"id": "MK1",
+"titel": "Kopfrechnen im Olympia-Dorf",
+"inhalt": [
+"59 + 24 = ___",
+"83 - 46 = ___",
+"7 · 8 = ___",
+"63 : 9 = ___"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK2",
+"titel": "Schriftliche Addition und Subtraktion im Freizeitpark",
+"inhalt": [
+"An einem Wochenende kamen am Samstag 3 586 und am Sonntag 2 749 Besucher in den Freizeitpark. Rechne schriftlich: 3 586 + 2 749 = ___",
+"Von den insgesamt verkauften Tickets wurden 2 418 am Vormittag verkauft. Die Gesamtzahl der Tickets betrug 7 035. Rechne schriftlich: 7 035 - 2 418 = ___"
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK3",
+"titel": "Zuschauerzahlen im Fußballstadion vergleichen",
+"inhalt": [
+"Bei vier Heimspielen kamen diese Zuschauerzahlen ins Stadion: Spiel 1: 5 236, Spiel 2: 5 623, Spiel 3: 5 362, Spiel 4: 5 326.",
+"Schreibe alle vier Zahlen in Ziffern von der größten zur kleinsten auf: ___",
+"Berechne den Abstand zwischen der größten und der kleinsten Zuschauerzahl: ___",
+"Runde die Zuschauerzahl von Spiel 2 auf Hunderter: ___"
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK4",
+"titel": "Punkte auf dem Zahlenstrahl der Laufstrecke",
+"inhalt": [
+"Bei den Olympischen Spielen liegt eine Laufstrecke auf einem Zahlenstrahl von 0 bis 1000 Metern. Der Punkt L markiert die Position einer Läuferin.",
+"Bei welcher Zahl liegt Punkt L? ___",
+"Wie groß ist der Abstand von Punkt L bis zum Ziel bei 1000 Metern? ___"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": true
+},
+{
+"id": "MK5",
+"titel": "Flohmarkt-Stände auf dem Marktplan markieren",
+"inhalt": [
+"Lina soll den Stand für Bücher als Punkt B einzeichnen. Sie schreibt auf ihren Zettel: 'B liegt bei (3|1), denn x-Wert plus 2 ist der y-Wert.' Prüfe Linas Rechnung: Stimmt die Koordinate zur Regel? ___",
+"Wenn nicht: Bestimme die richtigen Koordinaten von B.",
+"Der Stand für Spielzeug ist Punkt S. Er liegt auf der x-Achse (y-Wert = 0) bei x-Wert 6. Bestimme die Koordinaten von S: ___",
+"Welcher der beiden Punkte liegt weiter von der y-Achse entfernt? Begründe in einem Satz."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK6",
+"titel": "Symmetrieachsen bei Medaillenformen",
+"inhalt": [
+"Bei den Olympischen Spielen gibt es verschiedene Abzeichen in geometrischen Formen: ein Quadrat, ein gleichschenkliges Dreieck (kein gleichseitiges) und einen Kreis.",
+"Welche der drei Formen hat die meisten Symmetrieachsen? ___",
+"Wie viele Symmetrieachsen hat das gleichschenklige Dreieck? ___",
+"Erkläre in einem Satz, warum der Kreis unendlich viele Symmetrieachsen besitzt."
+],
+"punkte": 5,
+"emoji": "🏅⭐🔺",
+"bild_im_pdf": false
+},
+{
+"id": "MK7",
+"titel": "Rezeptmengen beim Backen verdoppeln",
+"inhalt": [
+"Für einen Kuchen braucht man 250 g Mehl, 125 g Zucker und 180 g Butter.",
+"Tom möchte die doppelte Menge backen. Berechne, wie viel Gramm er von jeder Zutat braucht.",
+"Tom rechnet die Gesamtmenge aller verdoppelten Zutaten zusammen und erhält 1 070 g. Rechne nach: Stimmt sein Ergebnis? ___",
+"Wenn nicht: Schreibe die richtige Rechnung mit dem korrekten Ergebnis auf."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK8",
+"titel": "Doppelte Bedingung im Olympia-Zahlenrätsel",
+"inhalt": [
+"Eine vierstellige Startnummer bei den Olympischen Spielen hat an der Tausenderstelle eine 2 und an der Hunderterstelle eine 4.",
+"Die Summe aus Zehnerziffer und Einerziffer soll genau 12 ergeben.",
+"Außerdem soll die gesamte Zahl durch 2 teilbar sein (also eine gerade Einerziffer haben).",
+"Finde eine passende vierstellige Zahl, schreibe sie auf, und begründe in einem Satz, warum sie alle Bedingungen erfüllt."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK9",
+"titel": "Mehrschrittige Sachaufgabe zur Fackelstaffel",
+"inhalt": [
+"Der Fackellauf zu den Olympischen Spielen startet bei Streckenkilometer 240.",
+"Nach dem ersten Abschnitt ist die Fackel bei Kilometer 385 angekommen.",
+"Nach dem zweiten Abschnitt ist sie bei Kilometer 710 angekommen.",
+"Berechne den Abstand des ersten Abschnitts (von Start bis Kilometer 385).",
+"Berechne den Abstand des zweiten Abschnitts (von Kilometer 385 bis Kilometer 710).",
+"Ein Zuschauer behauptet: 'Der zweite Abschnitt ist mehr als doppelt so lang wie der erste.' Prüfe diese Behauptung durch Rechnung und entscheide, ob sie stimmt."
+],
+"punkte": 7,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK10",
+"titel": "Punkt spiegeln an der Symmetrieachse des Fahnenmasts",
+"inhalt": [
+"Eine Flaggen-Figur soll an einer senkrechten Symmetrieachse gespiegelt werden. Ein Punkt der linken Flagge liegt 4 Kästchen links von der Achse und 2 Kästchen oberhalb der Mittellinie.",
+"Ein Mitschüler zeichnet den gespiegelten Punkt 5 Kästchen rechts von der Achse und 2 Kästchen oberhalb ein.",
+"Erkläre, warum das falsch ist.",
+"Schreibe auf, wie viele Kästchen rechts von der Achse und wie viele Kästchen oberhalb der Mittellinie der Punkt richtig liegen müsste."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+}
+],
+"loesungen": {
+"MK1": "59 + 24 = 83 (1 P.) / 83 - 46 = 37 (1 P.) / 7 · 8 = 56 (1 P.) / 63 : 9 = 7 (1 P.)",
+"MK2": "3 586 + 2 749 = 6 335 (3 P.) / 7 035 - 2 418 = 4 617 (3 P.)",
+"MK3": "a) Von groß nach klein: 5 623, 5 362, 5 326, 5 236. b) Abstand = 5 623 - 5 236 = 387. c) 5 623 gerundet auf Hunderter = 5 600.",
+"MK4": "Punkt L liegt bei 650 (2 P.) / Abstand bis 1000: 1000 - 650 = 350 Meter (2 P.)",
+"MK5": "a) Linas Rechnung stimmt nicht: Bei x=3 müsste y=3+2=5 sein, nicht 1. b) Der richtige Punkt ist B(3|5). c) S liegt auf der x-Achse bei x=6, also S(6|0). d) Punkt S liegt weiter von der y-Achse entfernt, da sein x-Wert (6) größer ist als der x-Wert von B (3).",
+"MK6": "Der Kreis hat die meisten Symmetrieachsen (unendlich viele) (2 P.) / Das gleichschenklige Dreieck hat 1 Symmetrieachse (2 P.) / Der Kreis besitzt unendlich viele Symmetrieachsen, weil jede Linie durch den Mittelpunkt ihn in zwei spiegelgleiche Hälften teilt (1 P.)",
+"MK7": "a) Doppelte Menge: 500 g Mehl, 250 g Zucker, 360 g Butter. b) Gesamtsumme: 500 + 250 + 360 = 1 110 g. Toms Ergebnis (1 070 g) ist falsch. c) Richtige Rechnung: 500 g + 250 g + 360 g = 1 110 g.",
+"MK8": "Mögliche Zahl z.B. 2 448: Tausender=2, Hunderter=4, Zehnerziffer+Einerziffer=4+8=12, Einerziffer 8 ist gerade, also durch 2 teilbar (5 P., jede passende Zahl mit korrekter Begründung zählt)",
+"MK9": "Erster Abschnitt: 385 - 240 = 145 km (2 P.) / Zweiter Abschnitt: 710 - 385 = 325 km (2 P.) / Doppeltes des ersten Abschnitts: 2 · 145 = 290 km. Da 325 > 290, stimmt die Behauptung (3 P.)",
+"MK10": "Falsch, weil der gespiegelte Punkt genau den gleichen Abstand zur Achse haben muss wie das Original, nicht einen anderen (z.B. nicht 5 statt 4 Kästchen) (3 P.) / Richtig läge der Punkt 4 Kästchen rechts von der Achse und 2 Kästchen oberhalb der Mittellinie (2 P.)"
 }
 }
 ],
@@ -3110,6 +3317,176 @@
 ]
 },
 "d": "2026-12-17"
+},
+{
+"wort": "Ruhe",
+"falsch": [
+"Rue",
+"Ruuhe"
+],
+"regel": "Ruhe – h macht das u lang",
+"luecke": {
+"anzeige": "Ru__e",
+"loesung": "h",
+"optionen": [
+"h",
+""
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "Stuhl",
+"falsch": [
+"Stul",
+"Stuul"
+],
+"regel": "Stuhl – mit Dehnungs-h vor l",
+"luecke": {
+"anzeige": "St__l",
+"loesung": "uh",
+"optionen": [
+"uh",
+"u"
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "Zahl",
+"falsch": [
+"Zal",
+"Zaal"
+],
+"regel": "Zahl – h dehnt das a",
+"luecke": {
+"anzeige": "Za__",
+"loesung": "hl",
+"optionen": [
+"hl",
+"l"
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "Wohnung",
+"falsch": [
+"Wonung",
+"Wohnug"
+],
+"regel": "Wohnung – h nach o, Wohnort merken",
+"luecke": {
+"anzeige": "Wo__nung",
+"loesung": "h",
+"optionen": [
+"h",
+""
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "fahren",
+"falsch": [
+"faren",
+"farhen"
+],
+"regel": "fahren – wie bei Fahrrad, mit h",
+"luecke": {
+"anzeige": "fa__ren",
+"loesung": "h",
+"optionen": [
+"h",
+""
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "Schneemann",
+"falsch": [
+"Schneman",
+"Schneeman"
+],
+"regel": "Schneemann – zwei n am Ende",
+"luecke": {
+"anzeige": "Schnee__ann",
+"loesung": "m",
+"optionen": [
+"m",
+"mm"
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "Hut",
+"falsch": [
+"Huht",
+"Hutt"
+],
+"regel": "Hut – kurzer Vokal, kein Dehnungs-h",
+"luecke": {
+"anzeige": "H__t",
+"loesung": "u",
+"optionen": [
+"u",
+"uh"
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "Geburtstag",
+"falsch": [
+"Geburstag",
+"Gebuhrtstag"
+],
+"regel": "Geburtstag – von geboren, ohne h",
+"luecke": {
+"anzeige": "Gebur__stag",
+"loesung": "t",
+"optionen": [
+"t",
+"th"
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "Geschenk",
+"falsch": [
+"Geschengk",
+"Gäschenk"
+],
+"regel": "Geschenk – von schenken denken",
+"luecke": {
+"anzeige": "Gesch__nk",
+"loesung": "e",
+"optionen": [
+"e",
+"ä"
+]
+},
+"d": "2026-12-18"
+},
+{
+"wort": "früher",
+"falsch": [
+"frueher",
+"frücher"
+],
+"regel": "früher – ü mit Umlaut-Punkten",
+"luecke": {
+"anzeige": "fr__her",
+"loesung": "ü",
+"optionen": [
+"ü",
+"ue"
+]
+},
+"d": "2026-12-18"
 }
 ],
 "wortarten": [],
@@ -3117,7 +3494,7 @@
 "mathe_themen": [
 "abstand",
 "vergleichen",
-"runden",
-"stellenwert"
+"schriftlich",
+"zstrahl"
 ]
 }
