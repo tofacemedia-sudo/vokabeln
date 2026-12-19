@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-18",
+"stand": "2026-12-19",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -960,6 +960,13 @@
 "de": "wiederholen",
 "emoji": "🔂",
 "satz": "Please repeat the sentence."
+},
+{
+"d": "2026-12-19",
+"en": "yes/no question",
+"de": "Ja/Nein-Frage",
+"emoji": "🙋",
+"satz": "Do you like football? is a yes/no question."
 }
 ],
 "hausaufgaben": [],
@@ -3487,6 +3494,108 @@
 ]
 },
 "d": "2026-12-18"
+},
+{
+"wort": "Wald",
+"falsch": [
+"Walt",
+"Waldt"
+],
+"regel": "Verlängern: Wälder – darum d am Ende.",
+"luecke": {
+"anzeige": "Wal__",
+"loesung": "d",
+"optionen": [
+"d",
+"t"
+]
+},
+"d": "2026-12-19"
+},
+{
+"wort": "Tag",
+"falsch": [
+"Tak",
+"Takk"
+],
+"regel": "Verlängern: Tage – deshalb g am Ende.",
+"luecke": {
+"anzeige": "Ta__",
+"loesung": "g",
+"optionen": [
+"g",
+"k"
+]
+},
+"d": "2026-12-19"
+},
+{
+"wort": "Weg",
+"falsch": [
+"Wek",
+"Weck"
+],
+"regel": "Verlängern: Wege – darum g, nicht k.",
+"luecke": {
+"anzeige": "We__",
+"loesung": "g",
+"optionen": [
+"g",
+"k"
+]
+},
+"d": "2026-12-19"
+},
+{
+"wort": "Hemd",
+"falsch": [
+"Hemt",
+"Hembd"
+],
+"regel": "Verlängern: Hemden – man hört d.",
+"luecke": {
+"anzeige": "Hem__",
+"loesung": "d",
+"optionen": [
+"d",
+"t"
+]
+},
+"d": "2026-12-19"
+},
+{
+"wort": "Frage",
+"falsch": [
+"Frahge",
+"Fraage"
+],
+"regel": "Frage schreibt man ohne Dehnungs-h.",
+"luecke": {
+"anzeige": "Fra__e",
+"loesung": "g",
+"optionen": [
+"g",
+"gh"
+]
+},
+"d": "2026-12-19"
+},
+{
+"wort": "Übung",
+"falsch": [
+"Ühbung",
+"Ybung"
+],
+"regel": "Übung beginnt mit Ü, nicht Y.",
+"luecke": {
+"anzeige": "__bung",
+"loesung": "Ü",
+"optionen": [
+"Ü",
+"Y"
+]
+},
+"d": "2026-12-19"
 }
 ],
 "wortarten": [],
@@ -3494,7 +3603,7 @@
 "mathe_themen": [
 "abstand",
 "vergleichen",
-"schriftlich",
-"zstrahl"
+"zstrahl",
+"stellenwert"
 ]
 }

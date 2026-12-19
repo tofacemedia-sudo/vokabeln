@@ -958,5 +958,12 @@
 "de": "wiederholen",
 "emoji": "🔂",
 "satz": "Please repeat the sentence."
+},
+{
+"d": "2026-12-19",
+"en": "yes/no question",
+"de": "Ja/Nein-Frage",
+"emoji": "🙋",
+"satz": "Do you like football? is a yes/no question."
 }
 ]
