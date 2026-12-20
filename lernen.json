@@ -1547,6 +1547,154 @@
 "MK9": "Erster Abschnitt: 385 - 240 = 145 km (2 P.) / Zweiter Abschnitt: 710 - 385 = 325 km (2 P.) / Doppeltes des ersten Abschnitts: 2 · 145 = 290 km. Da 325 > 290, stimmt die Behauptung (3 P.)",
 "MK10": "Falsch, weil der gespiegelte Punkt genau den gleichen Abstand zur Achse haben muss wie das Original, nicht einen anderen (z.B. nicht 5 statt 4 Kästchen) (3 P.) / Richtig läge der Punkt 4 Kästchen rechts von der Achse und 2 Kästchen oberhalb der Mittellinie (2 P.)"
 }
+},
+{
+"fach": "Mathe",
+"datum_ka": "21.12.2026",
+"datum_iso": "2026-12-21",
+"nr": 4,
+"gesamt": 4,
+"lernzettel": [
+"Beim schriftlichen Rechnen immer Einer unter Einer, Zehner unter Zehner schreiben und bei der Subtraktion sauber entbündeln.",
+"Beim Runden schaue immer auf die Ziffer rechts neben der Rundestelle: 0-4 abrunden, 5-9 aufrunden.",
+"Der Abstand zweier Zahlen ist die größere Zahl minus die kleinere Zahl (immer positiv).",
+"Im Koordinatensystem gilt: zuerst den x-Wert (rechts), dann den y-Wert (hoch) ablesen oder eintragen.",
+"Eine Figur ist achsensymmetrisch, wenn man sie entlang einer Linie so falten kann, dass beide Hälften genau aufeinanderliegen.",
+"Ein Quadrat hat 4, ein gleichseitiges Dreieck 3, ein Rechteck (kein Quadrat) 2 und ein Kreis unendlich viele Symmetrieachsen."
+],
+"aufgaben": [
+{
+"id": "MK1",
+"titel": "Zirkus-Zahlenrätsel mit zwei Bedingungen",
+"inhalt": [
+"Im Zirkus zählt der Dompteur seine Löwen und Tiger zusammen. Finde die gesuchte Zahl mit beiden Hinweisen.",
+"Die Zahl ist das Dreifache von 12, davon werden noch 7 abgezogen. Wie heißt die Zahl? ___",
+"Eine zweite Zahl ist halb so groß wie 50, dazu werden 14 addiert. Wie heißt die zweite Zahl? ___",
+"Bilde nun die Summe der beiden gefundenen Zahlen: ___"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK3",
+"titel": "Reihenfolge der Rechenschritte am Strand",
+"inhalt": [
+"Lea baut am Strand Sandburgen. Die Rechenschritte zu ihrer Aufgabe sind durcheinandergeraten. Bringe sie in die richtige Reihenfolge, indem du sie nummerierst (1 bis 4).",
+"Lea hatte 45 Muscheln. Sie fand noch 18 dazu. Dann verschenkte sie 12 an ihre Schwester. Am Ende teilte sie den Rest gleichmäßig auf 3 Eimer auf.",
+"___ Ergebnis durch 3 teilen",
+"___ 45 und 18 addieren",
+"___ 12 abziehen",
+"___ Anzahl in jedem Eimer notieren",
+"Berechne am Ende, wie viele Muscheln in jedem Eimer liegen: ___"
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK4",
+"titel": "Zahlenstrahl am Meer: Zwei Boote",
+"inhalt": [
+"Im Bild siehst du einen Zahlenstrahl mit den Punkten E (Position von Boot 1) und F (Position von Boot 2).",
+"Trage in eine Tabelle ein: Wert von E, Wert von F.",
+"Berechne den Abstand zwischen E und F.",
+"Berechne außerdem die Mitte zwischen E und F."
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": true
+},
+{
+"id": "MK5",
+"titel": "Eigene Sachaufgabe zu Zirkus-Eintrittskarten",
+"inhalt": [
+"Erfinde eine eigene kurze Textaufgabe zum Zirkus, bei der eine Besucherzahl zuerst berechnet und anschließend gerundet werden muss.",
+"Deine Aufgabe soll mindestens zwei Rechenschritte (z.B. addieren und subtrahieren) enthalten.",
+"Schreibe deine Aufgabe hier auf: ___",
+"Löse deine eigene Aufgabe und runde das Ergebnis auf Hunderter: ___"
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK6",
+"titel": "Wegbeschreibung zwischen zwei Bauernhof-Punkten",
+"inhalt": [
+"Auf dem Bauernhof liegt der Stall S bei den Koordinaten (2|2) und die Scheune T bei den Koordinaten (7|5).",
+"Beschreibe in eigenen Worten, wie man im Koordinatensystem vom Stall S zur Scheune T gelangt (wie viele Schritte nach rechts und wie viele nach oben).",
+"Gib außerdem an, wie viele Einheiten S und T jeweils von der y-Achse entfernt liegen."
+],
+"punkte": 5,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK7",
+"titel": "Symmetrieachsen bei Zirkus-Requisiten zuordnen",
+"inhalt": [
+"Im Zirkus gibt es verschiedene Gegenstände mit bestimmten Formen. Ordne jeder Form die passende Anzahl der Symmetrieachsen zu, indem du Linien ziehst (in Worten beschreiben, da kein Zeichnen möglich).",
+"Formen: Kreis (Zirkusmanege), gleichseitiges Dreieck (Zirkuszelt-Spitze), Quadrat (Jongliertuch), Rechteck ohne Quadrat (Plakat).",
+"Mögliche Anzahlen: unendlich viele, 2, 3, 4.",
+"Schreibe zu jeder Form die passende Anzahl auf: Kreis - ___, Dreieck - ___, Quadrat - ___, Rechteck - ___"
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK8",
+"titel": "Geschenke einpacken – mehrschrittige Sachaufgabe",
+"inhalt": [
+"Eine Familie hat 1 850 Euro für Weihnachtsgeschenke gespart.",
+"Sie geben 680 Euro für Spielzeug und 540 Euro für Kleidung aus.",
+"Danach bekommen sie noch 120 Euro als Rückerstattung für ein zurückgegebenes Geschenk.",
+"Wie viel Geld ist am Ende noch übrig? Zeige deinen Rechenweg in einzelnen Schritten.",
+"Runde das Endergebnis auf Hunderter."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK9",
+"titel": "Behauptung über Symmetrieachsen am Zirkuszelt widerlegen",
+"inhalt": [
+"Finn behauptet: 'Ein Rechteck hat immer genauso viele Symmetrieachsen wie ein Quadrat, nämlich 4.'",
+"Ist Finns Behauptung richtig? Widerlege sie, falls sie falsch ist.",
+"Erkläre in ein bis zwei Sätzen, wie viele Symmetrieachsen ein Rechteck (kein Quadrat) tatsächlich hat und warum das anders ist als beim Quadrat."
+],
+"punkte": 4,
+"emoji": "",
+"bild_im_pdf": false
+},
+{
+"id": "MK10",
+"titel": "Weihnachtsmarkt-Zahlenrätsel",
+"inhalt": [
+"Gesucht ist eine vierstellige Zahl.",
+"Sie hat an der Tausenderstelle eine 4 und an der Hunderterstelle eine 6.",
+"Die Summe aus Zehnerziffer und Einerziffer ergibt genau 11.",
+"Rundet man die gesuchte Zahl auf Zehner, bleibt die Zehnerziffer unverändert (es wird nicht aufgerundet).",
+"Finde eine passende Zahl, schreibe sie auf und begründe in zwei Sätzen, warum sie zu allen drei Bedingungen passt."
+],
+"punkte": 6,
+"emoji": "",
+"bild_im_pdf": false
+}
+],
+"loesungen": {
+"MK1": "Erste Zahl: 12·3-7 = 29. Zweite Zahl: 50:2+14 = 39. Summe: 29+39 = 68.",
+"MK3": "Reihenfolge: 1) 45+18 addieren, 2) 12 abziehen, 3) Ergebnis durch 3 teilen, 4) Anzahl notieren. Rechnung: 45+18=63, 63-12=51, 51:3=17. In jedem Eimer liegen 17 Muscheln.",
+"MK4": "E liegt bei 30, F liegt bei 70. Abstand: 70-30=40. Mitte: (30+70):2=50.",
+"MK5": "Individuelle Schülerlösung – Beispiel: 'Im Zirkus kamen am Samstag 245 Besucher, am Sonntag 189 mehr dazu, aber 60 gingen vorzeitig. Wie viele waren es am Ende, gerundet auf Hunderter?' Rechnung: 245+189-60=374, gerundet auf Hunderter = 400.",
+"MK6": "Vom Stall S (2|2) zur Scheune T (7|5) geht man 5 Schritte nach rechts (7-2=5) und 3 Schritte nach oben (5-2=3). S ist 2 Einheiten von der y-Achse entfernt, T ist 7 Einheiten von der y-Achse entfernt.",
+"MK7": "Kreis - unendlich viele, Dreieck - 3, Quadrat - 4, Rechteck - 2.",
+"MK8": "1 850 - 680 = 1 170 (1 P.) / 1 170 - 540 = 630 (1 P.) / 630 + 120 = 750 Euro übrig (2 P.) / Gerundet auf Hunderter: 800 (2 P.)",
+"MK9": "Finns Behauptung ist falsch. Ein Rechteck (kein Quadrat) hat nur 2 Symmetrieachsen (eine waagerechte und eine senkrechte Mittellinie), weil seine Seiten unterschiedlich lang sind. Ein Quadrat hat dagegen 4 Symmetrieachsen, da zusätzlich die beiden Diagonalen Symmetrieachsen sind.",
+"MK10": "Mehrere Zahlen passen, z.B. 4 674: Tausenderziffer 4, Hunderterziffer 6, Zehnerziffer 7, Einerziffer 4 (7+4=11), beim Runden auf Zehner bleibt die Zehnerziffer 7 (Einerziffer 4 < 5, also abrunden auf 4670). Auch 4 683 oder 4 692 wären gültige Lösungen."
+}
 }
 ],
 "woerter": [
