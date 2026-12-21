@@ -965,5 +965,75 @@
 "de": "Ja/Nein-Frage",
 "emoji": "🙋",
 "satz": "Do you like football? is a yes/no question."
+},
+{
+"d": "2026-12-21",
+"en": "the number",
+"de": "die Zahl",
+"emoji": "🔢",
+"satz": "Say the number out loud, please."
+},
+{
+"d": "2026-12-21",
+"en": "the game",
+"de": "das Spiel",
+"emoji": "🎮",
+"satz": "We play a fun game in class today."
+},
+{
+"d": "2026-12-21",
+"en": "to count",
+"de": "zählen",
+"emoji": "🧮",
+"satz": "Can you count to one hundred?"
+},
+{
+"d": "2026-12-21",
+"en": "the team",
+"de": "die Mannschaft",
+"emoji": "🤝",
+"satz": "Our team wins the game together."
+},
+{
+"d": "2026-12-21",
+"en": "to listen",
+"de": "zuhören",
+"emoji": "👂",
+"satz": "Please listen carefully to the teacher."
+},
+{
+"d": "2026-12-21",
+"en": "to follow",
+"de": "folgen",
+"emoji": "➡️",
+"satz": "You must follow the rules of the game."
+},
+{
+"d": "2026-12-21",
+"en": "the rule",
+"de": "die Regel",
+"emoji": "📜",
+"satz": "Simon says is an easy rule to learn."
+},
+{
+"d": "2026-12-21",
+"en": "quiet",
+"de": "leise/ruhig",
+"emoji": "🤫",
+"satz": "Be quiet when the teacher is talking."
+},
+{
+"d": "2026-12-21",
+"en": "loud",
+"de": "laut",
+"emoji": "📢",
+"satz": "The children are very loud in the gym."
+},
+{
+"d": "2026-12-21",
+"en": "together",
+"de": "zusammen",
+"emoji": "👫",
+"satz": "We play the cooperative game together."
 }
 ]
