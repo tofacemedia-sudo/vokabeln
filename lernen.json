@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-21",
+"stand": "2026-12-23",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -1037,6 +1037,76 @@
 "de": "zusammen",
 "emoji": "👫",
 "satz": "We play the cooperative game together."
+},
+{
+"d": "2026-12-23",
+"en": "the holiday",
+"de": "die Ferien/der Urlaub",
+"emoji": "🏖️",
+"satz": "We go to the sea every summer holiday."
+},
+{
+"d": "2026-12-23",
+"en": "the beach",
+"de": "der Strand",
+"emoji": "🏝️",
+"satz": "The children play games on the beach."
+},
+{
+"d": "2026-12-23",
+"en": "the sand",
+"de": "der Sand",
+"emoji": "⏳",
+"satz": "We build a castle in the sand."
+},
+{
+"d": "2026-12-23",
+"en": "the wave",
+"de": "die Welle",
+"emoji": "🌊",
+"satz": "A big wave splashes over my feet."
+},
+{
+"d": "2026-12-23",
+"en": "to swim",
+"de": "schwimmen",
+"emoji": "🏊",
+"satz": "They swim in the cold ocean."
+},
+{
+"d": "2026-12-23",
+"en": "sunny",
+"de": "sonnig",
+"emoji": "☀️",
+"satz": "It is sunny every day at the beach."
+},
+{
+"d": "2026-12-23",
+"en": "to pack",
+"de": "packen",
+"emoji": "🧳",
+"satz": "I pack my suitcase for the class trip."
+},
+{
+"d": "2026-12-23",
+"en": "the recipe",
+"de": "das Rezept",
+"emoji": "📜",
+"satz": "The recipe is easy to follow."
+},
+{
+"d": "2026-12-23",
+"en": "to mix",
+"de": "mischen/vermengen",
+"emoji": "🥣",
+"satz": "We mix the flour and the eggs."
+},
+{
+"d": "2026-12-23",
+"en": "delicious",
+"de": "lecker",
+"emoji": "😋",
+"satz": "The cake tastes delicious."
 }
 ],
 "hausaufgaben": [],
@@ -1140,633 +1210,7 @@
 }
 ]
 },
-"probearbeiten": [
-{
-"fach": "Mathe",
-"datum_ka": "21.12.2026",
-"datum_iso": "2026-12-21",
-"nr": 1,
-"gesamt": 4,
-"lernzettel": [
-"Beim Runden schaue ich auf die Ziffer rechts neben der Rundungsstelle: ab 5 wird aufgerundet, bei 0-4 abgerundet.",
-"Bei der schriftlichen Addition und Subtraktion rechne ich von rechts nach links und beachte Überträge bzw. Entbündeln genau.",
-"Der Abstand zweier Zahlen ist immer die größere Zahl minus die kleinere Zahl.",
-"Ein Punkt im Koordinatensystem wird als (x|y) geschrieben: zuerst gehe ich nach rechts (x-Wert), dann nach oben (y-Wert).",
-"Eine Figur ist achsensymmetrisch, wenn man sie entlang einer Linie falten kann und beide Hälften genau aufeinanderliegen.",
-"Bei Sachaufgaben lese ich den Text genau, schreibe die Rechnung auf und prüfe am Ende, ob das Ergebnis sinnvoll ist."
-],
-"aufgaben": [
-{
-"id": "MK1",
-"titel": "Kopfrechnen",
-"inhalt": [
-"49 + 36 = ___",
-"85 - 48 = ___",
-"7 · 6 = ___",
-"64 : 8 = ___"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK2",
-"titel": "Runden: Detektiv-Zahlenschloss knacken",
-"inhalt": [
-"Ein Detektiv muss ein Zahlenschloss mit 4 Ziffern knacken. Er findet folgende Hinweise:",
-"- Die Zahl liegt zwischen 6 000 und 7 000.",
-"- Auf Hunderter gerundet ergibt die Zahl 6 500.",
-"- Auf Zehner gerundet ergibt die Zahl 6 460.",
-"- Die Einerziffer der Zahl ist eine 7.",
-"a) Schreibe alle Zahlen auf, die zu den ersten drei Hinweisen passen könnten.",
-"b) Finde mit dem letzten Hinweis die eine richtige Zahl und schreibe sie auf: ___",
-"c) Erkläre in einem Satz, warum der Hinweis mit der Rundung auf Zehner wichtig war."
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK3",
-"titel": "Punkte auf dem Zahlenstrahl ablesen",
-"inhalt": [
-"Auf dem Zahlenstrahl sind die Punkte M, N und O markiert.",
-"Lies die Werte ab und trage sie in eine Tabelle ein: Punkt - Wert.",
-"Welcher Punkt liegt am weitesten links?"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": true
-},
-{
-"id": "MK4",
-"titel": "Schriftliche Addition und Subtraktion",
-"inhalt": [
-"Rechne schriftlich untereinander:",
-"5 368 + 2 756 = ___",
-"8 104 - 3 579 = ___"
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK5",
-"titel": "Zahlen vergleichen und ordnen",
-"inhalt": [
-"Vier Campingplätze haben folgende Besucherzahlen gezählt: 4 683, 4 863, 4 638, 4 836.",
-"Ordne die vier Zahlen der Größe nach, beginnend mit der kleinsten.",
-"Schreibe die größte Zahl in Worten auf."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK6",
-"titel": "Abstand auf dem Zeltplatz",
-"inhalt": [
-"Auf einem Campingplatz liegt der Eingang bei Meter 15, der Spielplatz bei Meter 63 entlang eines geraden Weges.",
-"Berechne den Abstand zwischen Eingang und Spielplatz.",
-"Die Rezeption liegt genau in der Mitte zwischen Eingang und Spielplatz. Bei welchem Meter liegt sie?"
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK7",
-"titel": "Piratenschatz im Koordinatensystem",
-"inhalt": [
-"Der Schatz liegt bei (5|2), das Piratenschiff bei (1|6).",
-"Beschreibe in eigenen Worten den Weg vom Schiff zum Schatz (nach rechts/links, nach oben/unten).",
-"Erfinde selbst einen dritten Punkt, der genau zwischen Schiff und Schatz auf halber Strecke liegt, und gib seine Koordinaten an."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": true
-},
-{
-"id": "MK8",
-"titel": "Symmetrieachse bei einer Figur zeichnen",
-"inhalt": [
-"Im Bild siehst du ein Rechteck.",
-"Zeichne alle Symmetrieachsen des Rechtecks ein.",
-"Ein Punkt liegt 2 Kästchen links von der senkrechten Mittelachse. Wie weit muss der gespiegelte Punkt rechts von der Achse liegen?"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": true
-},
-{
-"id": "MK9",
-"titel": "Sachaufgabe auf dem Markt",
-"inhalt": [
-"Auf dem Wochenmarkt verkauft ein Stand am Morgen 1 450 Äpfel.",
-"Im Laufe des Tages werden 680 weitere Äpfel nachgeliefert, aber 925 Äpfel werden verkauft.",
-"Am Nachmittag kommen noch einmal 340 Äpfel dazu.",
-"Wie viele Äpfel sind am Ende auf dem Stand? Zeige deinen Rechenweg in einzelnen Schritten.",
-"Runde das Endergebnis auf Hunderter."
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK10",
-"titel": "Haustier-Rätsel mit Waage",
-"inhalt": [
-"Auf einer Waage liegen links eine geheime Anzahl Hundekekse plus 5 Kekse, rechts liegen genau 23 Kekse. Die Waage ist im Gleichgewicht.",
-"a) Wie viele Kekse lagen zuerst links (ohne die 5 dazugelegten)? Zeige deinen Rechenweg.",
-"b) Ein zweiter Hinweis verrät: Die gesuchte Zahl ist durch 3 teilbar. Prüfe, ob dein Ergebnis aus a) dazu passt.",
-"c) Falls es nicht passt, überlege dir selbst eine passende Keks-Geschichte mit zwei Hinweisen, die zusammenpassen."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-}
-],
-"loesungen": {
-"MK1": "49 + 36 = 85 (1 P.) | 85 - 48 = 37 (1 P.) | 7 · 6 = 42 (1 P.) | 64 : 8 = 8 (1 P.)",
-"MK2": "a) Zahlen zwischen 6 450 und 6 549, die auf Zehner gerundet 6 460 ergeben: 6 455 bis 6 464. b) Die gesuchte Zahl ist 6 457 (einzige Zahl in diesem Bereich mit Einerziffer 7). c) Durch die Rundung auf Zehner wird der Bereich von 100 möglichen Zahlen auf nur 10 Zahlen (6 455 bis 6 464) eingeschränkt, sodass die Einerziffer die Zahl eindeutig bestimmen kann.",
-"MK3": "M = 20, N = 55, O = 80 (3 P., je 1 P. pro Punkt) | Am weitesten links liegt M (1 P.)",
-"MK4": "5 368 + 2 756 = 8 124 (3 P.) | 8 104 - 3 579 = 4 525 (3 P.)",
-"MK5": "Reihenfolge klein nach groß: 4 638, 4 683, 4 836, 4 863 (3 P.) | Größte Zahl in Worten: viertausendachthundertdreiundsechzig (2 P.)",
-"MK6": "Abstand: 63-15=48 Meter (2 P.) | Rezeption bei Meter 15+48:2=15+24=39 (3 P.)",
-"MK7": "Vom Schiff bei (1|6) zum Schatz bei (5|2): Man geht 4 Einheiten nach rechts und 4 Einheiten nach unten. Der Punkt genau in der Mitte liegt bei (3|4) (Mittelwert aus x-Werten (1+5):2=3 und y-Werten (6+2):2=4).",
-"MK8": "Ein Rechteck (kein Quadrat) hat genau 2 Symmetrieachsen: eine waagerechte und eine senkrechte Mittellinie (2 P.) | Der gespiegelte Punkt muss ebenfalls 2 Kästchen von der Achse entfernt liegen, also 2 Kästchen rechts (2 P.)",
-"MK9": "Morgen: 1 450 (0 P., gegeben) | Nach Lieferung und Verkauf: 1 450 + 680 - 925 = 1 205 (2 P.) | Nach Nachmittag: 1 205 + 340 = 1 545 (2 P.) | Gerundet auf Hunderter: 1 500 (1 P.) | Rechenweg nachvollziehbar (1 P.)",
-"MK10": "a) Links müssen ohne die 5 zusätzlichen Kekse 18 Kekse gelegen haben, denn 18 + 5 = 23. b) 18 ist durch 3 teilbar (18 : 3 = 6), also passt das Ergebnis zum zweiten Hinweis. c) Individuelle Schülerlösung, z. B.: 'Links liegen x Kekse plus 4, rechts liegen 16 Kekse. Die Zahl ist durch 4 teilbar.' Lösung: x = 12, passt (12:4=3)."
-}
-},
-{
-"fach": "Mathe",
-"datum_ka": "21.12.2026",
-"datum_iso": "2026-12-21",
-"nr": 2,
-"gesamt": 4,
-"lernzettel": [
-"Runden: Schau dir die Ziffer rechts neben der Rundestelle an. Ist sie 0-4, wird abgerundet, ist sie 5-9, wird aufgerundet.",
-"Bei Koordinaten (x|y) gehst du ZUERST nach rechts/links (x-Wert), DANN nach oben (y-Wert).",
-"Schriftlich subtrahieren: Geht es an einer Stelle nicht, musst du bei der nächsten Stelle entbündeln (1 leihen).",
-"Eine Figur ist achsensymmetrisch, wenn du sie entlang einer Linie falten kannst und beide Hälften genau aufeinanderliegen.",
-"Der Abstand zweier Zahlen ist immer die größere Zahl minus die kleinere Zahl (nie negativ)."
-],
-"aufgaben": [
-{
-"id": "MK1",
-"titel": "Rechenkette fortsetzen",
-"inhalt": [
-"Starte bei 50 und rechne Schritt für Schritt im Kopf. Schreibe nach jedem Schritt das Zwischenergebnis auf:",
-"50 + 37 = ___",
-"dann - 19 = ___",
-"dann · 3 = ___",
-"dann : 4 = ___"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK2",
-"titel": "Zahl aus Rundungsangaben in Tabelle finden",
-"inhalt": [
-"Eine geheime Zahl liegt zwischen 3 000 und 4 000.",
-"Gerundet auf Hunderter ergibt sie 3 400.",
-"Gerundet auf Zehner ergibt sie 3 380.",
-"Die Einerziffer der Zahl ist 7.",
-"Wie lautet die geheime Zahl? ___"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK3",
-"titel": "Zahlenkarten zu Zahlen zusammensetzen",
-"inhalt": [
-"Du hast die vier Ziffernkarten 2, 5, 7 und 9.",
-"Bilde damit die größtmögliche vierstellige Zahl. ___",
-"Bilde damit die kleinstmögliche vierstellige Zahl (keine Null dabei, also kein Problem). ___",
-"Berechne den Unterschied zwischen der größten und der kleinsten Zahl. ___",
-"Schreibe die größtmögliche Zahl in Worten auf."
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK4",
-"titel": "Fehlende Zahl in schriftlicher Rechnung ergänzen",
-"inhalt": [
-"In den beiden Rechnungen fehlt jeweils eine Ziffer. Finde sie heraus und schreibe die vollständige Rechnung auf:",
-"3 4_6 + 2 158 = 5 604 (welche Ziffer steht an der Lücke?)",
-"6 203 - 2 7_9 = 3 404 (welche Ziffer steht an der Lücke?)"
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK5",
-"titel": "Mittelpunkt zweier Zahlenstrahl-Punkte bestimmen",
-"inhalt": [
-"Im Bild siehst du einen Zahlenstrahl mit den Punkten P und Q.",
-"Lies ab, bei welcher Zahl Punkt P liegt.",
-"Lies ab, bei welcher Zahl Punkt Q liegt.",
-"Berechne, bei welcher Zahl genau die Mitte zwischen P und Q liegt."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": true
-},
-{
-"id": "MK6",
-"titel": "Punkt im Koordinatensystem selbst einzeichnen und beschreiben",
-"inhalt": [
-"Stell dir ein Koordinatensystem von 0 bis 10 auf beiden Achsen vor.",
-"Ein Punkt M soll den x-Wert 4 und den doppelten Wert davon als y-Wert haben. Gib die Koordinaten von M an.",
-"Ein Punkt N soll genau auf der Winkelhalbierenden liegen, also x-Wert = y-Wert, und beide Werte sollen zusammen 6 ergeben. Gib die Koordinaten von N an.",
-"Welcher der beiden Punkte liegt weiter oben (höherer y-Wert)? Begründe."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK7",
-"titel": "Figur anhand Symmetrieachsenzahl erraten",
-"inhalt": [
-"Ein Quadrat hat 4 Symmetrieachsen, ein gleichseitiges Dreieck hat 3, ein Rechteck (kein Quadrat) hat 2 und ein gleichschenkliges Dreieck (nicht gleichseitig) hat 1.",
-"Welche dieser vier Figuren hat die meisten Symmetrieachsen?",
-"Welche Figur hat genau 2 Symmetrieachsen?",
-"Erkläre in einem Satz, warum ein Quadrat mehr Symmetrieachsen hat als ein normales Rechteck."
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK8",
-"titel": "Zoo-Sachaufgabe mit mehreren Schritten",
-"inhalt": [
-"Eine Schulklasse mit 24 Kindern besucht den Zoo. Der Eintritt kostet pro Kind 8 Euro.",
-"Weil die Klasse eine Gruppe ist, bekommt sie insgesamt 30 Euro Rabatt auf den Gesamtpreis.",
-"Außerdem kaufen 6 Kinder noch einen Souvenir-Elefanten für je 4 Euro dazu.",
-"Wie viel Euro muss die Klasse insgesamt bezahlen? Zeige deinen Rechenweg in einzelnen Schritten.",
-"Runde das Endergebnis auf Zehner."
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK9",
-"titel": "Fehler in fremder Koordinatenbestimmung finden",
-"inhalt": [
-"Lenny soll einen Punkt F bestimmen, dessen x-Wert 5 mehr ist als sein y-Wert. Der y-Wert von F soll 4 sein.",
-"Lenny schreibt als Lösung auf: F liegt bei (4 | 9).",
-"Ist Lennys Lösung richtig? Wenn nicht, finde den Fehler und gib die richtigen Koordinaten von F an.",
-"Ein zweiter Punkt G hat die Koordinaten (9 | 0). Begründe in einem Satz, warum G auf der x-Achse liegt."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK10",
-"titel": "Zahlenrätsel mit Rundung und Quersumme",
-"inhalt": [
-"Gesucht ist eine vierstellige Zahl.",
-"Rundet man sie auf Hunderter, erhält man 7 500.",
-"Die Quersumme aller vier Ziffern soll genau 21 ergeben.",
-"Finde eine passende Zahl, schreibe sie auf und zeige durch Rechnung, dass beide Bedingungen stimmen."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-}
-],
-"loesungen": {
-"MK1": "50 + 37 = 87; 87 - 19 = 68; 68 · 3 = 204; 204 : 4 = 51",
-"MK2": "Die geheime Zahl ist 3 377 (gerundet auf Hunderter: 3 400; auf Zehner: 3 380; Einerziffer 7).",
-"MK3": "Größte Zahl: 9 752; kleinste Zahl: 2 579; Unterschied: 9 752 - 2 579 = 7 173; 9 752 in Worten: neuntausendsiebenhundertzweiundfünfzig.",
-"MK4": "a) 3 446 + 2 158 = 5 604, die fehlende Ziffer ist 4. b) 6 203 - 2 799 = 3 404, die fehlende Ziffer ist 9.",
-"MK5": "P liegt bei 20, Q liegt bei 70. Die Mitte liegt bei (20+70):2 = 45.",
-"MK6": "M liegt bei (4 | 8). N liegt bei (3 | 3) (da x=y und x+y=6). N liegt weiter unten, M liegt mit y=8 weiter oben.",
-"MK7": "Das Quadrat hat mit 4 Achsen die meisten. Das Rechteck hat genau 2 Symmetrieachsen. Ein Quadrat hat zusätzlich zu den beiden Mittelachsen auch die beiden Diagonalen als Symmetrieachsen, weil alle Seiten gleich lang sind, beim Rechteck aber nicht.",
-"MK8": "24 · 8 = 192 Euro; 192 - 30 = 162 Euro; 6 · 4 = 24 Euro; 162 + 24 = 186 Euro insgesamt. Gerundet auf Zehner: 190 Euro.",
-"MK9": "Lennys Lösung ist falsch. Richtig: x = y + 5 = 4 + 5 = 9, also F liegt bei (9 | 4). G liegt auf der x-Achse, weil sein y-Wert 0 ist – alle Punkte mit y-Wert 0 liegen auf der x-Achse.",
-"MK10": "Beispielzahl: 7536. Rundung auf Hunderter: Zehnerziffer ist 3 (kleiner als 5), also wird abgerundet auf 7500 ✓. Quersumme: 7+5+3+6=21 ✓. Die Zahl 7536 erfüllt beide Bedingungen."
-}
-},
-{
-"fach": "Mathe",
-"datum_ka": "21.12.2026",
-"datum_iso": "2026-12-21",
-"nr": 3,
-"gesamt": 4,
-"lernzettel": [
-"Schriftliche Addition/Subtraktion: immer von rechts nach links rechnen, Überträge nicht vergessen, Stellen sauber untereinanderschreiben.",
-"Runden: Blick auf die Rundungsziffer – ab 5 wird aufgerundet, bei 0-4 abgerundet. Alle Stellen rechts von der Rundungsstelle werden zu Null.",
-"Abstand zweier Zahlen = größere Zahl minus kleinere Zahl. Auf dem Zahlenstrahl: abzählen zwischen den Punkten.",
-"Koordinaten im Koordinatensystem: immer zuerst x-Wert (rechts/links), dann y-Wert (hoch/runter) – Reihenfolge ist wichtig!",
-"Symmetrieachsen: Quadrat hat 4, Rechteck hat 2, gleichseitiges Dreieck hat 3, Kreis hat unendlich viele.",
-"Vertauschungsgesetz gilt bei Addition und Multiplikation, NICHT bei Subtraktion und Division."
-],
-"aufgaben": [
-{
-"id": "MK1",
-"titel": "Kopfrechnen im Olympia-Dorf",
-"inhalt": [
-"59 + 24 = ___",
-"83 - 46 = ___",
-"7 · 8 = ___",
-"63 : 9 = ___"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK2",
-"titel": "Schriftliche Addition und Subtraktion im Freizeitpark",
-"inhalt": [
-"An einem Wochenende kamen am Samstag 3 586 und am Sonntag 2 749 Besucher in den Freizeitpark. Rechne schriftlich: 3 586 + 2 749 = ___",
-"Von den insgesamt verkauften Tickets wurden 2 418 am Vormittag verkauft. Die Gesamtzahl der Tickets betrug 7 035. Rechne schriftlich: 7 035 - 2 418 = ___"
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK3",
-"titel": "Zuschauerzahlen im Fußballstadion vergleichen",
-"inhalt": [
-"Bei vier Heimspielen kamen diese Zuschauerzahlen ins Stadion: Spiel 1: 5 236, Spiel 2: 5 623, Spiel 3: 5 362, Spiel 4: 5 326.",
-"Schreibe alle vier Zahlen in Ziffern von der größten zur kleinsten auf: ___",
-"Berechne den Abstand zwischen der größten und der kleinsten Zuschauerzahl: ___",
-"Runde die Zuschauerzahl von Spiel 2 auf Hunderter: ___"
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK4",
-"titel": "Punkte auf dem Zahlenstrahl der Laufstrecke",
-"inhalt": [
-"Bei den Olympischen Spielen liegt eine Laufstrecke auf einem Zahlenstrahl von 0 bis 1000 Metern. Der Punkt L markiert die Position einer Läuferin.",
-"Bei welcher Zahl liegt Punkt L? ___",
-"Wie groß ist der Abstand von Punkt L bis zum Ziel bei 1000 Metern? ___"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": true
-},
-{
-"id": "MK5",
-"titel": "Flohmarkt-Stände auf dem Marktplan markieren",
-"inhalt": [
-"Lina soll den Stand für Bücher als Punkt B einzeichnen. Sie schreibt auf ihren Zettel: 'B liegt bei (3|1), denn x-Wert plus 2 ist der y-Wert.' Prüfe Linas Rechnung: Stimmt die Koordinate zur Regel? ___",
-"Wenn nicht: Bestimme die richtigen Koordinaten von B.",
-"Der Stand für Spielzeug ist Punkt S. Er liegt auf der x-Achse (y-Wert = 0) bei x-Wert 6. Bestimme die Koordinaten von S: ___",
-"Welcher der beiden Punkte liegt weiter von der y-Achse entfernt? Begründe in einem Satz."
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK6",
-"titel": "Symmetrieachsen bei Medaillenformen",
-"inhalt": [
-"Bei den Olympischen Spielen gibt es verschiedene Abzeichen in geometrischen Formen: ein Quadrat, ein gleichschenkliges Dreieck (kein gleichseitiges) und einen Kreis.",
-"Welche der drei Formen hat die meisten Symmetrieachsen? ___",
-"Wie viele Symmetrieachsen hat das gleichschenklige Dreieck? ___",
-"Erkläre in einem Satz, warum der Kreis unendlich viele Symmetrieachsen besitzt."
-],
-"punkte": 5,
-"emoji": "🏅⭐🔺",
-"bild_im_pdf": false
-},
-{
-"id": "MK7",
-"titel": "Rezeptmengen beim Backen verdoppeln",
-"inhalt": [
-"Für einen Kuchen braucht man 250 g Mehl, 125 g Zucker und 180 g Butter.",
-"Tom möchte die doppelte Menge backen. Berechne, wie viel Gramm er von jeder Zutat braucht.",
-"Tom rechnet die Gesamtmenge aller verdoppelten Zutaten zusammen und erhält 1 070 g. Rechne nach: Stimmt sein Ergebnis? ___",
-"Wenn nicht: Schreibe die richtige Rechnung mit dem korrekten Ergebnis auf."
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK8",
-"titel": "Doppelte Bedingung im Olympia-Zahlenrätsel",
-"inhalt": [
-"Eine vierstellige Startnummer bei den Olympischen Spielen hat an der Tausenderstelle eine 2 und an der Hunderterstelle eine 4.",
-"Die Summe aus Zehnerziffer und Einerziffer soll genau 12 ergeben.",
-"Außerdem soll die gesamte Zahl durch 2 teilbar sein (also eine gerade Einerziffer haben).",
-"Finde eine passende vierstellige Zahl, schreibe sie auf, und begründe in einem Satz, warum sie alle Bedingungen erfüllt."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK9",
-"titel": "Mehrschrittige Sachaufgabe zur Fackelstaffel",
-"inhalt": [
-"Der Fackellauf zu den Olympischen Spielen startet bei Streckenkilometer 240.",
-"Nach dem ersten Abschnitt ist die Fackel bei Kilometer 385 angekommen.",
-"Nach dem zweiten Abschnitt ist sie bei Kilometer 710 angekommen.",
-"Berechne den Abstand des ersten Abschnitts (von Start bis Kilometer 385).",
-"Berechne den Abstand des zweiten Abschnitts (von Kilometer 385 bis Kilometer 710).",
-"Ein Zuschauer behauptet: 'Der zweite Abschnitt ist mehr als doppelt so lang wie der erste.' Prüfe diese Behauptung durch Rechnung und entscheide, ob sie stimmt."
-],
-"punkte": 7,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK10",
-"titel": "Punkt spiegeln an der Symmetrieachse des Fahnenmasts",
-"inhalt": [
-"Eine Flaggen-Figur soll an einer senkrechten Symmetrieachse gespiegelt werden. Ein Punkt der linken Flagge liegt 4 Kästchen links von der Achse und 2 Kästchen oberhalb der Mittellinie.",
-"Ein Mitschüler zeichnet den gespiegelten Punkt 5 Kästchen rechts von der Achse und 2 Kästchen oberhalb ein.",
-"Erkläre, warum das falsch ist.",
-"Schreibe auf, wie viele Kästchen rechts von der Achse und wie viele Kästchen oberhalb der Mittellinie der Punkt richtig liegen müsste."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-}
-],
-"loesungen": {
-"MK1": "59 + 24 = 83 (1 P.) / 83 - 46 = 37 (1 P.) / 7 · 8 = 56 (1 P.) / 63 : 9 = 7 (1 P.)",
-"MK2": "3 586 + 2 749 = 6 335 (3 P.) / 7 035 - 2 418 = 4 617 (3 P.)",
-"MK3": "a) Von groß nach klein: 5 623, 5 362, 5 326, 5 236. b) Abstand = 5 623 - 5 236 = 387. c) 5 623 gerundet auf Hunderter = 5 600.",
-"MK4": "Punkt L liegt bei 650 (2 P.) / Abstand bis 1000: 1000 - 650 = 350 Meter (2 P.)",
-"MK5": "a) Linas Rechnung stimmt nicht: Bei x=3 müsste y=3+2=5 sein, nicht 1. b) Der richtige Punkt ist B(3|5). c) S liegt auf der x-Achse bei x=6, also S(6|0). d) Punkt S liegt weiter von der y-Achse entfernt, da sein x-Wert (6) größer ist als der x-Wert von B (3).",
-"MK6": "Der Kreis hat die meisten Symmetrieachsen (unendlich viele) (2 P.) / Das gleichschenklige Dreieck hat 1 Symmetrieachse (2 P.) / Der Kreis besitzt unendlich viele Symmetrieachsen, weil jede Linie durch den Mittelpunkt ihn in zwei spiegelgleiche Hälften teilt (1 P.)",
-"MK7": "a) Doppelte Menge: 500 g Mehl, 250 g Zucker, 360 g Butter. b) Gesamtsumme: 500 + 250 + 360 = 1 110 g. Toms Ergebnis (1 070 g) ist falsch. c) Richtige Rechnung: 500 g + 250 g + 360 g = 1 110 g.",
-"MK8": "Mögliche Zahl z.B. 2 448: Tausender=2, Hunderter=4, Zehnerziffer+Einerziffer=4+8=12, Einerziffer 8 ist gerade, also durch 2 teilbar (5 P., jede passende Zahl mit korrekter Begründung zählt)",
-"MK9": "Erster Abschnitt: 385 - 240 = 145 km (2 P.) / Zweiter Abschnitt: 710 - 385 = 325 km (2 P.) / Doppeltes des ersten Abschnitts: 2 · 145 = 290 km. Da 325 > 290, stimmt die Behauptung (3 P.)",
-"MK10": "Falsch, weil der gespiegelte Punkt genau den gleichen Abstand zur Achse haben muss wie das Original, nicht einen anderen (z.B. nicht 5 statt 4 Kästchen) (3 P.) / Richtig läge der Punkt 4 Kästchen rechts von der Achse und 2 Kästchen oberhalb der Mittellinie (2 P.)"
-}
-},
-{
-"fach": "Mathe",
-"datum_ka": "21.12.2026",
-"datum_iso": "2026-12-21",
-"nr": 4,
-"gesamt": 4,
-"lernzettel": [
-"Beim schriftlichen Rechnen immer Einer unter Einer, Zehner unter Zehner schreiben und bei der Subtraktion sauber entbündeln.",
-"Beim Runden schaue immer auf die Ziffer rechts neben der Rundestelle: 0-4 abrunden, 5-9 aufrunden.",
-"Der Abstand zweier Zahlen ist die größere Zahl minus die kleinere Zahl (immer positiv).",
-"Im Koordinatensystem gilt: zuerst den x-Wert (rechts), dann den y-Wert (hoch) ablesen oder eintragen.",
-"Eine Figur ist achsensymmetrisch, wenn man sie entlang einer Linie so falten kann, dass beide Hälften genau aufeinanderliegen.",
-"Ein Quadrat hat 4, ein gleichseitiges Dreieck 3, ein Rechteck (kein Quadrat) 2 und ein Kreis unendlich viele Symmetrieachsen."
-],
-"aufgaben": [
-{
-"id": "MK1",
-"titel": "Zirkus-Zahlenrätsel mit zwei Bedingungen",
-"inhalt": [
-"Im Zirkus zählt der Dompteur seine Löwen und Tiger zusammen. Finde die gesuchte Zahl mit beiden Hinweisen.",
-"Die Zahl ist das Dreifache von 12, davon werden noch 7 abgezogen. Wie heißt die Zahl? ___",
-"Eine zweite Zahl ist halb so groß wie 50, dazu werden 14 addiert. Wie heißt die zweite Zahl? ___",
-"Bilde nun die Summe der beiden gefundenen Zahlen: ___"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK3",
-"titel": "Reihenfolge der Rechenschritte am Strand",
-"inhalt": [
-"Lea baut am Strand Sandburgen. Die Rechenschritte zu ihrer Aufgabe sind durcheinandergeraten. Bringe sie in die richtige Reihenfolge, indem du sie nummerierst (1 bis 4).",
-"Lea hatte 45 Muscheln. Sie fand noch 18 dazu. Dann verschenkte sie 12 an ihre Schwester. Am Ende teilte sie den Rest gleichmäßig auf 3 Eimer auf.",
-"___ Ergebnis durch 3 teilen",
-"___ 45 und 18 addieren",
-"___ 12 abziehen",
-"___ Anzahl in jedem Eimer notieren",
-"Berechne am Ende, wie viele Muscheln in jedem Eimer liegen: ___"
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK4",
-"titel": "Zahlenstrahl am Meer: Zwei Boote",
-"inhalt": [
-"Im Bild siehst du einen Zahlenstrahl mit den Punkten E (Position von Boot 1) und F (Position von Boot 2).",
-"Trage in eine Tabelle ein: Wert von E, Wert von F.",
-"Berechne den Abstand zwischen E und F.",
-"Berechne außerdem die Mitte zwischen E und F."
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": true
-},
-{
-"id": "MK5",
-"titel": "Eigene Sachaufgabe zu Zirkus-Eintrittskarten",
-"inhalt": [
-"Erfinde eine eigene kurze Textaufgabe zum Zirkus, bei der eine Besucherzahl zuerst berechnet und anschließend gerundet werden muss.",
-"Deine Aufgabe soll mindestens zwei Rechenschritte (z.B. addieren und subtrahieren) enthalten.",
-"Schreibe deine Aufgabe hier auf: ___",
-"Löse deine eigene Aufgabe und runde das Ergebnis auf Hunderter: ___"
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK6",
-"titel": "Wegbeschreibung zwischen zwei Bauernhof-Punkten",
-"inhalt": [
-"Auf dem Bauernhof liegt der Stall S bei den Koordinaten (2|2) und die Scheune T bei den Koordinaten (7|5).",
-"Beschreibe in eigenen Worten, wie man im Koordinatensystem vom Stall S zur Scheune T gelangt (wie viele Schritte nach rechts und wie viele nach oben).",
-"Gib außerdem an, wie viele Einheiten S und T jeweils von der y-Achse entfernt liegen."
-],
-"punkte": 5,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK7",
-"titel": "Symmetrieachsen bei Zirkus-Requisiten zuordnen",
-"inhalt": [
-"Im Zirkus gibt es verschiedene Gegenstände mit bestimmten Formen. Ordne jeder Form die passende Anzahl der Symmetrieachsen zu, indem du Linien ziehst (in Worten beschreiben, da kein Zeichnen möglich).",
-"Formen: Kreis (Zirkusmanege), gleichseitiges Dreieck (Zirkuszelt-Spitze), Quadrat (Jongliertuch), Rechteck ohne Quadrat (Plakat).",
-"Mögliche Anzahlen: unendlich viele, 2, 3, 4.",
-"Schreibe zu jeder Form die passende Anzahl auf: Kreis - ___, Dreieck - ___, Quadrat - ___, Rechteck - ___"
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK8",
-"titel": "Geschenke einpacken – mehrschrittige Sachaufgabe",
-"inhalt": [
-"Eine Familie hat 1 850 Euro für Weihnachtsgeschenke gespart.",
-"Sie geben 680 Euro für Spielzeug und 540 Euro für Kleidung aus.",
-"Danach bekommen sie noch 120 Euro als Rückerstattung für ein zurückgegebenes Geschenk.",
-"Wie viel Geld ist am Ende noch übrig? Zeige deinen Rechenweg in einzelnen Schritten.",
-"Runde das Endergebnis auf Hunderter."
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK9",
-"titel": "Behauptung über Symmetrieachsen am Zirkuszelt widerlegen",
-"inhalt": [
-"Finn behauptet: 'Ein Rechteck hat immer genauso viele Symmetrieachsen wie ein Quadrat, nämlich 4.'",
-"Ist Finns Behauptung richtig? Widerlege sie, falls sie falsch ist.",
-"Erkläre in ein bis zwei Sätzen, wie viele Symmetrieachsen ein Rechteck (kein Quadrat) tatsächlich hat und warum das anders ist als beim Quadrat."
-],
-"punkte": 4,
-"emoji": "",
-"bild_im_pdf": false
-},
-{
-"id": "MK10",
-"titel": "Weihnachtsmarkt-Zahlenrätsel",
-"inhalt": [
-"Gesucht ist eine vierstellige Zahl.",
-"Sie hat an der Tausenderstelle eine 4 und an der Hunderterstelle eine 6.",
-"Die Summe aus Zehnerziffer und Einerziffer ergibt genau 11.",
-"Rundet man die gesuchte Zahl auf Zehner, bleibt die Zehnerziffer unverändert (es wird nicht aufgerundet).",
-"Finde eine passende Zahl, schreibe sie auf und begründe in zwei Sätzen, warum sie zu allen drei Bedingungen passt."
-],
-"punkte": 6,
-"emoji": "",
-"bild_im_pdf": false
-}
-],
-"loesungen": {
-"MK1": "Erste Zahl: 12·3-7 = 29. Zweite Zahl: 50:2+14 = 39. Summe: 29+39 = 68.",
-"MK3": "Reihenfolge: 1) 45+18 addieren, 2) 12 abziehen, 3) Ergebnis durch 3 teilen, 4) Anzahl notieren. Rechnung: 45+18=63, 63-12=51, 51:3=17. In jedem Eimer liegen 17 Muscheln.",
-"MK4": "E liegt bei 30, F liegt bei 70. Abstand: 70-30=40. Mitte: (30+70):2=50.",
-"MK5": "Individuelle Schülerlösung – Beispiel: 'Im Zirkus kamen am Samstag 245 Besucher, am Sonntag 189 mehr dazu, aber 60 gingen vorzeitig. Wie viele waren es am Ende, gerundet auf Hunderter?' Rechnung: 245+189-60=374, gerundet auf Hunderter = 400.",
-"MK6": "Vom Stall S (2|2) zur Scheune T (7|5) geht man 5 Schritte nach rechts (7-2=5) und 3 Schritte nach oben (5-2=3). S ist 2 Einheiten von der y-Achse entfernt, T ist 7 Einheiten von der y-Achse entfernt.",
-"MK7": "Kreis - unendlich viele, Dreieck - 3, Quadrat - 4, Rechteck - 2.",
-"MK8": "1 850 - 680 = 1 170 (1 P.) / 1 170 - 540 = 630 (1 P.) / 630 + 120 = 750 Euro übrig (2 P.) / Gerundet auf Hunderter: 800 (2 P.)",
-"MK9": "Finns Behauptung ist falsch. Ein Rechteck (kein Quadrat) hat nur 2 Symmetrieachsen (eine waagerechte und eine senkrechte Mittellinie), weil seine Seiten unterschiedlich lang sind. Ein Quadrat hat dagegen 4 Symmetrieachsen, da zusätzlich die beiden Diagonalen Symmetrieachsen sind.",
-"MK10": "Mehrere Zahlen passen, z.B. 4 674: Tausenderziffer 4, Hunderterziffer 6, Zehnerziffer 7, Einerziffer 4 (7+4=11), beim Runden auf Zehner bleibt die Zehnerziffer 7 (Einerziffer 4 < 5, also abrunden auf 4670). Auch 4 683 oder 4 692 wären gültige Lösungen."
-}
-}
-],
+"probearbeiten": [],
 "woerter": [
 {
 "wort": "weil",
@@ -3899,13 +3343,133 @@
 ]
 },
 "d": "2026-12-21"
+},
+{
+"wort": "Vogel",
+"falsch": [
+"Fogel",
+"Vogell"
+],
+"regel": "V am Wortanfang spricht man oft wie F.",
+"luecke": {
+"anzeige": "__ogel",
+"loesung": "V",
+"optionen": [
+"V",
+"F"
+]
+},
+"d": "2026-12-23"
+},
+{
+"wort": "Vater",
+"falsch": [
+"Fater",
+"Vatter"
+],
+"regel": "Vater schreibt man mit V, nicht F.",
+"luecke": {
+"anzeige": "__ater",
+"loesung": "V",
+"optionen": [
+"V",
+"F"
+]
+},
+"d": "2026-12-23"
+},
+{
+"wort": "Vase",
+"falsch": [
+"Faze",
+"Vahse"
+],
+"regel": "Die Vase kommt aus dem Fremdwort, mit V.",
+"luecke": {
+"anzeige": "__ase",
+"loesung": "V",
+"optionen": [
+"V",
+"F"
+]
+},
+"d": "2026-12-23"
+},
+{
+"wort": "verstehen",
+"falsch": [
+"ferstehen",
+"verstehn"
+],
+"regel": "Die Vorsilbe ver- schreibt man immer mit V.",
+"luecke": {
+"anzeige": "__erstehen",
+"loesung": "v",
+"optionen": [
+"v",
+"f"
+]
+},
+"d": "2026-12-23"
+},
+{
+"wort": "Vulkan",
+"falsch": [
+"Fulkan",
+"Vulkahn"
+],
+"regel": "Vulkan ist ein Fremdwort, man schreibt V.",
+"luecke": {
+"anzeige": "__ulkan",
+"loesung": "V",
+"optionen": [
+"V",
+"F"
+]
+},
+"d": "2026-12-23"
+},
+{
+"wort": "Adjektiv",
+"falsch": [
+"Adjektif",
+"Atjektiv"
+],
+"regel": "Adjektiv endet mit einem stimmhaften v wie w.",
+"luecke": {
+"anzeige": "Adjekti__",
+"loesung": "v",
+"optionen": [
+"v",
+"f"
+]
+},
+"d": "2026-12-23"
+},
+{
+"wort": "schwierig",
+"falsch": [
+"schwirig",
+"schwiehrig"
+],
+"regel": "Schwierig schreibt man mit ie, lang gesprochen.",
+"luecke": {
+"anzeige": "schw__rig",
+"loesung": "ie",
+"optionen": [
+"ie",
+"i"
+]
+},
+"d": "2026-12-23"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
-"abstand",
+"schriftlich",
+"runden",
 "vergleichen",
-"runden"
+"klammern"
 ]
 }
