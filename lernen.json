@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-27",
+"stand": "2026-12-28",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -1303,6 +1303,76 @@
 "de": "der Knochen",
 "emoji": "🦴",
 "satz": "The dog buries a bone in the garden."
+},
+{
+"d": "2026-12-28",
+"en": "the snow",
+"de": "der Schnee",
+"emoji": "❄️",
+"satz": "The snow is white and cold."
+},
+{
+"d": "2026-12-28",
+"en": "cold",
+"de": "kalt",
+"emoji": "🥶",
+"satz": "It is very cold in winter."
+},
+{
+"d": "2026-12-28",
+"en": "the birthday",
+"de": "der Geburtstag",
+"emoji": "🎂",
+"satz": "Today is my birthday."
+},
+{
+"d": "2026-12-28",
+"en": "the candle",
+"de": "die Kerze",
+"emoji": "🕯️",
+"satz": "There are ten candles on the cake."
+},
+{
+"d": "2026-12-28",
+"en": "the balloon",
+"de": "der Luftballon",
+"emoji": "🎈",
+"satz": "The balloon is red and round."
+},
+{
+"d": "2026-12-28",
+"en": "the guest",
+"de": "der Gast",
+"emoji": "🧑‍🤝‍🧑",
+"satz": "Many guests come to the party."
+},
+{
+"d": "2026-12-28",
+"en": "the oven",
+"de": "der Backofen",
+"emoji": "🍞",
+"satz": "The cake is in the oven."
+},
+{
+"d": "2026-12-28",
+"en": "the flour",
+"de": "das Mehl",
+"emoji": "🌾",
+"satz": "We need flour to bake a cake."
+},
+{
+"d": "2026-12-28",
+"en": "the egg",
+"de": "das Ei",
+"emoji": "🥚",
+"satz": "Put two eggs in the bowl."
+},
+{
+"d": "2026-12-28",
+"en": "the bowl",
+"de": "die Schüssel",
+"emoji": "🥣",
+"satz": "Mix the eggs in the bowl."
 }
 ],
 "hausaufgaben": [],
@@ -3833,9 +3903,9 @@
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
+"plusminus",
+"einmaleins",
 "runden",
-"schriftlich",
-"abstand",
-"vergleichen"
+"schriftlich"
 ]
 }
