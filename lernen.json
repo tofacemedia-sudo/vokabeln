@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-28",
+"stand": "2026-12-29",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -1373,6 +1373,76 @@
 "de": "die Schüssel",
 "emoji": "🥣",
 "satz": "Mix the eggs in the bowl."
+},
+{
+"d": "2026-12-29",
+"en": "the castle",
+"de": "die Burg",
+"emoji": "🏰",
+"satz": "The knight lives in a big castle."
+},
+{
+"d": "2026-12-29",
+"en": "the knight",
+"de": "der Ritter",
+"emoji": "⚔️",
+"satz": "The knight wears heavy armour."
+},
+{
+"d": "2026-12-29",
+"en": "the king",
+"de": "der König",
+"emoji": "👑",
+"satz": "The king sits on a golden throne."
+},
+{
+"d": "2026-12-29",
+"en": "the queen",
+"de": "die Königin",
+"emoji": "👸",
+"satz": "The queen wears a beautiful dress."
+},
+{
+"d": "2026-12-29",
+"en": "the sword",
+"de": "das Schwert",
+"emoji": "🗡️",
+"satz": "The knight carries a sharp sword."
+},
+{
+"d": "2026-12-29",
+"en": "the dragon",
+"de": "der Drache",
+"emoji": "🐉",
+"satz": "A dragon lives near the old castle."
+},
+{
+"d": "2026-12-29",
+"en": "the tower",
+"de": "der Turm",
+"emoji": "🗼",
+"satz": "You can see the village from the tower."
+},
+{
+"d": "2026-12-29",
+"en": "the season",
+"de": "die Jahreszeit",
+"emoji": "🍂",
+"satz": "Autumn is my favourite season."
+},
+{
+"d": "2026-12-29",
+"en": "rainy",
+"de": "regnerisch",
+"emoji": "🌧️",
+"satz": "It is rainy today, so we stay inside."
+},
+{
+"d": "2026-12-29",
+"en": "to cook",
+"de": "kochen",
+"emoji": "🍳",
+"satz": "My mother likes to cook dinner."
 }
 ],
 "hausaufgaben": [],
@@ -3898,14 +3968,51 @@
 ]
 },
 "d": "2026-12-26"
+},
+{
+"wort": "seitdem",
+"falsch": [
+"seidem",
+"seitem"
+],
+"regel": "seitdem mit 'seit', weil es um Zeit geht",
+"luecke": null,
+"d": "2026-12-29"
+},
+{
+"wort": "wiedersehen",
+"falsch": [
+"widersehen",
+"wiedersehn"
+],
+"regel": "wiedersehen = noch einmal sehen",
+"luecke": null,
+"d": "2026-12-29"
+},
+{
+"wort": "Fahrkarte",
+"falsch": [
+"Farkarte",
+"Fahrkarthe"
+],
+"regel": "Fahrkarte kommt von 'fahren' mit h",
+"luecke": {
+"anzeige": "Fa__rkarte",
+"loesung": "h",
+"optionen": [
+"h",
+"-"
+]
+},
+"d": "2026-12-29"
 }
 ],
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
-"plusminus",
-"einmaleins",
+"schriftlich",
 "runden",
-"schriftlich"
+"abstand",
+"vergleichen"
 ]
 }
