@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-29",
+"stand": "2026-12-30",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -1443,6 +1443,69 @@
 "de": "kochen",
 "emoji": "🍳",
 "satz": "My mother likes to cook dinner."
+},
+{
+"d": "2026-12-30",
+"en": "the ticket office",
+"de": "der Fahrkartenschalter",
+"emoji": "🎫",
+"satz": "She buys a ticket at the ticket office."
+},
+{
+"d": "2026-12-30",
+"en": "to depart",
+"de": "abfahren",
+"emoji": "🚂",
+"satz": "The train departs at nine o'clock."
+},
+{
+"d": "2026-12-30",
+"en": "the announcement",
+"de": "die Durchsage",
+"emoji": "📢",
+"satz": "We listen to the announcement at the station."
+},
+{
+"d": "2026-12-30",
+"en": "the timetable",
+"de": "der Fahrplan",
+"emoji": "🗓️",
+"satz": "He checks the timetable for the next train."
+},
+{
+"d": "2026-12-30",
+"en": "to board",
+"de": "einsteigen",
+"emoji": "🚆",
+"satz": "The passengers board the train quickly."
+},
+{
+"d": "2026-12-30",
+"en": "the delay",
+"de": "die Verspätung",
+"emoji": "⏰",
+"satz": "There is a delay of ten minutes."
+},
+{
+"d": "2026-12-30",
+"en": "the conductor",
+"de": "der Schaffner",
+"emoji": "👨‍✈️",
+"satz": "The conductor checks every ticket."
+},
+{
+"d": "2026-12-30",
+"en": "to wait for",
+"de": "warten auf",
+"emoji": "⌛",
+"satz": "They wait for the train at the station."
+},
+{
+"d": "2026-12-30",
+"en": "the luggage",
+"de": "das Gepäck",
+"emoji": "🧳",
+"satz": "He carries his luggage to the platform."
 }
 ],
 "hausaufgaben": [],
@@ -4010,9 +4073,9 @@
 "wortarten": [],
 "quiz": [],
 "mathe_themen": [
-"schriftlich",
 "runden",
-"abstand",
-"vergleichen"
+"stellenwert",
+"vergleichen",
+"schriftlich"
 ]
 }
