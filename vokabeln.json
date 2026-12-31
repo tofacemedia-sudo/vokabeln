@@ -1504,5 +1504,75 @@
 "de": "das Gepäck",
 "emoji": "🧳",
 "satz": "He carries his luggage to the platform."
+},
+{
+"d": "2026-12-31",
+"en": "the shield",
+"de": "der Schild",
+"emoji": "🛡️",
+"satz": "The knight holds a big shield."
+},
+{
+"d": "2026-12-31",
+"en": "the armour",
+"de": "die Rüstung",
+"emoji": "🥋",
+"satz": "The knight wears shiny armour."
+},
+{
+"d": "2026-12-31",
+"en": "the horse",
+"de": "das Pferd",
+"emoji": "🐴",
+"satz": "The knight rides a fast horse."
+},
+{
+"d": "2026-12-31",
+"en": "the banner",
+"de": "die Fahne",
+"emoji": "🚩",
+"satz": "The banner waves on the tower."
+},
+{
+"d": "2026-12-31",
+"en": "the trainer",
+"de": "der Trainer",
+"emoji": "🧑‍🏫",
+"satz": "The trainer helps the young players."
+},
+{
+"d": "2026-12-31",
+"en": "the acrobat",
+"de": "der Akrobat",
+"emoji": "🤸",
+"satz": "The acrobat jumps very high."
+},
+{
+"d": "2026-12-31",
+"en": "the ring",
+"de": "der Ring (Manege/Zirkusring)",
+"emoji": "⭕",
+"satz": "The clown stands in the middle of the ring."
+},
+{
+"d": "2026-12-31",
+"en": "to perform",
+"de": "auftreten, vorführen",
+"emoji": "🎭",
+"satz": "The acrobat performs a dangerous trick."
+},
+{
+"d": "2026-12-31",
+"en": "brave",
+"de": "mutig",
+"emoji": "🦁",
+"satz": "The knight is very brave."
+},
+{
+"d": "2026-12-31",
+"en": "to protect",
+"de": "beschützen",
+"emoji": "🛡️",
+"satz": "The knight wants to protect the castle."
 }
 ]
