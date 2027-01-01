@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-31",
+"stand": "2027-01-01",
 "vokabeln": [
 {
 "d": "2026-12-02",
@@ -1576,6 +1576,69 @@
 "de": "beschützen",
 "emoji": "🛡️",
 "satz": "The knight wants to protect the castle."
+},
+{
+"d": "2027-01-01",
+"en": "the kitten",
+"de": "das Kätzchen",
+"emoji": "🐱",
+"satz": "The kitten sleeps on the warm blanket."
+},
+{
+"d": "2027-01-01",
+"en": "the puppy",
+"de": "der Welpe",
+"emoji": "🐶",
+"satz": "My puppy likes to play in the garden."
+},
+{
+"d": "2027-01-01",
+"en": "the cage",
+"de": "der Käfig",
+"emoji": "🔲",
+"satz": "The hamster runs in a wheel inside the cage."
+},
+{
+"d": "2027-01-01",
+"en": "to feed",
+"de": "füttern",
+"emoji": "🍖",
+"satz": "I feed my rabbit every morning."
+},
+{
+"d": "2027-01-01",
+"en": "the fur",
+"de": "das Fell",
+"emoji": "🐾",
+"satz": "The dog has soft brown fur."
+},
+{
+"d": "2027-01-01",
+"en": "to bark",
+"de": "bellen",
+"emoji": "🐕",
+"satz": "The dog barks at the postman."
+},
+{
+"d": "2027-01-01",
+"en": "the vet",
+"de": "der Tierarzt",
+"emoji": "🩺",
+"satz": "We take our cat to the vet every year."
+},
+{
+"d": "2027-01-01",
+"en": "the cage bird",
+"de": "der Vogel (Haustier)",
+"emoji": "🐦",
+"satz": "Our bird sings every morning."
+},
+{
+"d": "2027-01-01",
+"en": "to stroke",
+"de": "streicheln",
+"emoji": "✋",
+"satz": "She likes to stroke the cat."
 }
 ],
 "hausaufgaben": [],
@@ -4197,6 +4260,6 @@
 "plusminus",
 "schriftlich",
 "runden",
-"einmaleins"
+"klammern"
 ]
 }
