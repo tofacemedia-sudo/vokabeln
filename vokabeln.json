@@ -1637,5 +1637,40 @@
 "de": "streicheln",
 "emoji": "✋",
 "satz": "She likes to stroke the cat."
+},
+{
+"d": "2027-01-02",
+"en": "the band",
+"de": "die Band",
+"emoji": "🎸",
+"satz": "The band plays loud music at the party."
+},
+{
+"d": "2027-01-02",
+"en": "the drum",
+"de": "die Trommel",
+"emoji": "🥁",
+"satz": "He hits the drum every evening."
+},
+{
+"d": "2027-01-02",
+"en": "the microphone",
+"de": "das Mikrofon",
+"emoji": "🎤",
+"satz": "The singer holds the microphone in her hand."
+},
+{
+"d": "2027-01-02",
+"en": "the concert",
+"de": "das Konzert",
+"emoji": "🎶",
+"satz": "We go to a concert on Saturday."
+},
+{
+"d": "2027-01-02",
+"en": "to dance",
+"de": "tanzen",
+"emoji": "💃",
+"satz": "They dance together at the birthday party."
 }
 ]
